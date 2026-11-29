@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import {
   ArrowUpRight,
   Check,
@@ -31,12 +32,27 @@ export function ConnectTicketSection({
 }) {
   const [copied, setCopied] = useState(false);
   const [downloading, setDownloading] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   async function handleCopyEmail() {
     try {
       await navigator.clipboard.writeText(PROFILE.email);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2500);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        copyTimerRef.current = null;
+        setCopied(false);
+      }, 2500);
     } catch {
       window.location.href = `mailto:${PROFILE.email}`;
     }
@@ -49,7 +65,9 @@ export function ConnectTicketSection({
     { icon: DiscordIcon, label: 'Discord', value: 'juleskuy', href: PROFILE.discord },
   ];
 
-  const resumeParts = (downloading ? '...' : copy.downloadResume).split(' ');
+  const resumeParts = (
+    downloading ? (locale === 'id' ? 'Membuat PDF' : 'Generating PDF') : copy.downloadResume
+  ).split(' ');
   const resumeLeft = resumeParts[0] || 'Download';
   const resumeRight = resumeParts.slice(1).join(' ') || 'Resume PDF';
 
@@ -91,7 +109,7 @@ export function ConnectTicketSection({
                   <div className="flex items-center gap-[14px]">
                     <Mail className="h-[18px] w-[18px] shrink-0 text-[#9285ff]" aria-hidden="true" />
                     <div>
-                      <p className="font-mono text-ui text-white/45 uppercase">Email</p>
+                      <p className="font-mono text-ui text-white/60 uppercase">Email</p>
                       <a
                         href={`mailto:${PROFILE.email}`}
                         className="font-mono text-body-10 text-white hover:text-[#9285ff]"
@@ -128,7 +146,7 @@ export function ConnectTicketSection({
                   >
                     <Phone className="h-[18px] w-[18px] shrink-0 text-[#9285ff]" aria-hidden="true" />
                     <div>
-                      <p className="font-mono text-ui text-white/45 uppercase">{copy.whatsappLabel}</p>
+                      <p className="font-mono text-ui text-white/60 uppercase">{copy.whatsappLabel}</p>
                       <p className="font-mono text-caption-20 text-white">{PROFILE.phone}</p>
                     </div>
                   </a>
@@ -136,7 +154,7 @@ export function ConnectTicketSection({
                   <div className="flex items-center gap-[14px] rounded-[8px] border border-white/12 bg-white/[0.03] p-[16px]">
                     <MapPin className="h-[18px] w-[18px] shrink-0 text-[#9285ff]" aria-hidden="true" />
                     <div>
-                      <p className="font-mono text-ui text-white/45 uppercase">{copy.locationLabel}</p>
+                      <p className="font-mono text-ui text-white/60 uppercase">{copy.locationLabel}</p>
                       <p className="font-mono text-caption-20 text-white">{PROFILE.location}</p>
                     </div>
                   </div>
@@ -156,7 +174,7 @@ export function ConnectTicketSection({
                         <ArrowUpRight className="h-[13px] w-[13px] text-white/30 group-hover:text-white" aria-hidden="true" />
                       </div>
                       <div className="font-mono uppercase">
-                        <p className="text-[10px] text-white/45">{item.label}</p>
+                        <p className="text-[10px] text-white/60">{item.label}</p>
                         <p className="truncate text-ui text-white">{item.value}</p>
                       </div>
                     </a>
@@ -185,7 +203,7 @@ export function ConnectTicketSection({
               <div className="space-y-[24px]">
                 <div className="flex items-center justify-between border-b border-dashed border-white/20 pb-[14px] font-mono text-caption-10 uppercase">
                   <span className="text-[#9285ff]">{copy.rightHeader}</span>
-                  <span className="text-white/45">{copy.rightTag}</span>
+                  <span className="text-white/60">{copy.rightTag}</span>
                 </div>
 
                 <div className="space-y-[12px] rounded-[8px] border border-white/12 bg-white/[0.03] p-[18px]">
@@ -226,15 +244,15 @@ export function ConnectTicketSection({
                 </div>
               </div>
 
-              <div className="border-t border-dashed border-white/15 pt-[16px] font-mono text-ui text-white/55 uppercase">
-                <a
+              <div className="border-t border-dashed border-white/15 pt-[16px] font-mono text-ui text-white/60 uppercase">
+                <Link
                   href={`/${locale}/portfolio`}
                   className="odometer-trigger inline-flex items-center gap-[6px] text-white underline decoration-dashed underline-offset-4 hover:text-[#9285ff]"
                 >
                   <OdometerText
                     text={locale === 'id' ? 'Lihat arsip 12 proyek →' : 'Inspect all 12 projects →'}
                   />
-                </a>
+                </Link>
               </div>
             </div>
           </div>

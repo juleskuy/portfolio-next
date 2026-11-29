@@ -158,7 +158,10 @@ export function EditorialFooter({
 
         <div className="flex flex-col gap-[8px] border-t border-[#111116]/15 pt-[24px] font-mono text-caption-20 uppercase lg:flex-row lg:items-center lg:justify-between">
           <p>
-            © <span className="inline-block w-[4ch] tabular-nums">{new Date().getFullYear()}</span>{' '}
+            ©{' '}
+            <span suppressHydrationWarning className="inline-block w-[4ch] tabular-nums">
+              {new Date().getFullYear()}
+            </span>{' '}
             Zulfan Nurrahman (juleskuy) — Bandung, ID · {copy.replySla}
           </p>
           <a

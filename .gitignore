@@ -4,4 +4,5 @@ out/
 .env.local
 .env*.local
 *.tsbuildinfo
+next-env.d.ts
 .playwright-mcp/

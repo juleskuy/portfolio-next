@@ -213,7 +213,7 @@ function AsciiShowcaseOverlay({
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-10 size-full transition-opacity duration-500 ease-out group-hover:opacity-0 group-focus-visible:opacity-0 motion-reduce:transition-none"
+      className="pointer-events-none absolute inset-0 z-10 size-full transition-opacity duration-500 ease-out group-hover:opacity-0 group-focus-within:opacity-0 motion-reduce:transition-none"
     />
   );
 }
@@ -417,7 +417,7 @@ export function PortfolioSection({
       <div className="mx-auto flex max-w-[1440px] flex-col gap-[80px]">
         <div className="flex flex-col justify-between gap-[24px] lg:flex-row lg:items-end">
           <div className="flex max-w-[640px] flex-col gap-[16px]">
-            <p className="font-mono text-caption-10 text-white/45 uppercase">{copy.eyebrow}</p>
+            <p className="font-mono text-caption-10 text-white/60 uppercase">{copy.eyebrow}</p>
             <SplitLineReveal
               as={headingAs}
               text={copy.heading}
@@ -494,7 +494,7 @@ export function PortfolioSection({
                         backgroundSize: '14px 14px',
                       }}
                     >
-                      <div className="flex items-center justify-between text-ui text-white/45 uppercase">
+                      <div className="flex items-center justify-between text-ui text-white/60 uppercase">
                         <span>
                           {String(idx + 1).padStart(3, '0')} / {project.categoryLabel[locale]}
                         </span>
@@ -515,7 +515,7 @@ export function PortfolioSection({
 
                 <div className="flex flex-wrap items-baseline justify-between gap-[8px]">
                   <h3 className="font-mono text-caption-20 text-white uppercase">{project.name}</h3>
-                  <span className="font-mono text-caption-10 text-white/50 uppercase">
+                  <span className="font-mono text-caption-10 text-white/60 uppercase">
                     {project.metric[locale]}
                   </span>
                 </div>
@@ -542,7 +542,7 @@ export function PortfolioSection({
                     </a>
                   ) : null}
                   {!targetHref ? (
-                    <span className="text-white/40">
+                    <span className="text-white/60">
                       {locale === 'id' ? 'Sistem Privat Produksi' : 'Private Production System'}
                     </span>
                   ) : null}
@@ -596,7 +596,7 @@ export function PortfolioSection({
             }
           }}
         >
-          <p className="mb-[16px] text-center font-mono text-caption-10 text-white/45 uppercase">
+          <p className="mb-[16px] text-center font-mono text-caption-10 text-white/60 uppercase">
             {copy.outcomesTitle}
           </p>
 
@@ -773,7 +773,7 @@ export function PortfolioSection({
               [&gt;]
             </button>
           </div>
-          <p className="sr-only">
+          <p aria-live="polite" className="sr-only">
             Slide {slide + 1} of {OUTCOME_SLIDES.length}
           </p>
         </div>
@@ -792,7 +792,7 @@ export function PortfolioSection({
             className="pointer-events-none fixed top-0 left-0 z-50 hidden w-[292px] will-change-transform lg:block"
           >
             <CheckerFrame innerClassName="bg-[#1a1a22]/95 p-[12px] backdrop-blur-sm">
-              <div className="flex items-center justify-between gap-[8px] border-b border-white/10 pb-[6px] font-mono text-[10px] text-white/45 uppercase">
+              <div className="flex items-center justify-between gap-[8px] border-b border-white/10 pb-[6px] font-mono text-[10px] text-white/60 uppercase">
                 <span>{hoveredProject.categoryLabel[locale]}</span>
                 <span className="text-[#9285ff]">{hoveredProject.metric[locale]}</span>
               </div>

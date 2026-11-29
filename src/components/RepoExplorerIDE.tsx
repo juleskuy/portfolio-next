@@ -195,6 +195,146 @@ function renderHighlightedLine(line: string) {
   );
 }
 
+function buildAllDirs(allFiles: RepoFileNode[]): Set<string> {
+  const set = new Set<string>(['']);
+  for (const f of allFiles) {
+    const parts = f.path.split('/');
+    for (let i = 1; i < parts.length; i++) {
+      set.add(parts.slice(0, i).join('/'));
+    }
+  }
+  return set;
+}
+
+function listRepoDirectory(
+  segments: string[],
+  allFiles: RepoFileNode[]
+): Array<{ name: string; type: 'dir' | 'file'; path: string }> {
+  const prefix = segments.length ? `${segments.join('/')}/` : '';
+  const entries = new Map<string, { name: string; type: 'dir' | 'file'; path: string }>();
+
+  for (const f of allFiles) {
+    if (!f.path.startsWith(prefix)) continue;
+    const rest = f.path.slice(prefix.length);
+    const slash = rest.indexOf('/');
+    if (slash === -1) {
+      entries.set(rest, { name: rest, type: 'file', path: f.path });
+    } else {
+      const dirName = rest.slice(0, slash);
+      const dirPath = prefix + dirName;
+      if (!entries.has(dirName)) {
+        entries.set(dirName, { name: dirName, type: 'dir', path: dirPath });
+      }
+    }
+  }
+  return [...entries.values()].sort((a, b) =>
+    a.type === b.type ? a.name.localeCompare(b.name) : a.type === 'dir' ? -1 : 1
+  );
+}
+
+function resolveRepoPath(
+  raw: string,
+  baseSegments: string[],
+  allFiles: RepoFileNode[],
+  allDirs: Set<string>
+):
+  | { type: 'dir'; segments: string[] }
+  | { type: 'file'; segments: string[]; file: RepoFileNode }
+  | { type: 'error'; message: string } {
+  const cleaned = raw.trim();
+  if (!cleaned || cleaned === '~' || cleaned === '/') {
+    return { type: 'dir', segments: [] };
+  }
+  const isAbs = cleaned.startsWith('~/') || cleaned.startsWith('/');
+  const segs = isAbs ? [] : [...baseSegments];
+  const parts = (isAbs ? cleaned.replace(/^~?\//, '') : cleaned).split('/').filter(Boolean);
+
+  for (let i = 0; i < parts.length; i++) {
+    const part = parts[i];
+    if (part === '.') continue;
+    if (part === '..') {
+      segs.pop();
+      continue;
+    }
+    const candidatePath = [...segs, part].join('/');
+    const exactFile = allFiles.find((f) => f.path.toLowerCase() === candidatePath.toLowerCase());
+    if (exactFile) {
+      if (i < parts.length - 1) {
+        return { type: 'error', message: `${part}: Not a directory` };
+      }
+      return { type: 'file', segments: exactFile.path.split('/'), file: exactFile };
+    }
+    if (allDirs.has(candidatePath)) {
+      segs.push(part);
+      continue;
+    }
+    const matchedDir = [...allDirs].find((d) => d.toLowerCase() === candidatePath.toLowerCase());
+    if (matchedDir) {
+      segs.splice(0, segs.length, ...matchedDir.split('/').filter(Boolean));
+      continue;
+    }
+    return { type: 'error', message: `${raw}: No such file or directory` };
+  }
+  return { type: 'dir', segments: segs };
+}
+
+export function completeShellPath(
+  rawInput: string,
+  cwdSegments: string[],
+  allFiles: RepoFileNode[],
+  allDirs?: Set<string>
+): string | null {
+  const trimmedStart = rawInput.trimStart();
+  if (!trimmedStart) return null;
+
+  const parts = trimmedStart.split(/\s+/);
+  if (parts.length <= 1) {
+    const frag = (parts[0] ?? '').toLowerCase();
+    const matches = SHELL_COMMANDS.filter((c) => c.startsWith(frag));
+    if (matches.length === 1) return `${matches[0]} `;
+    return null;
+  }
+
+  const arg = parts[parts.length - 1] ?? '';
+  const prefixBeforeArg = rawInput.slice(0, rawInput.length - arg.length);
+  const lastSlash = arg.lastIndexOf('/');
+  const dirPart = lastSlash === -1 ? '' : arg.slice(0, lastSlash + 1);
+  const frag = lastSlash === -1 ? arg : arg.slice(lastSlash + 1);
+
+  const dirs = allDirs ?? buildAllDirs(allFiles);
+  let targetSegments = cwdSegments;
+  if (dirPart) {
+    const res = resolveRepoPath(dirPart, cwdSegments, allFiles, dirs);
+    if (res.type !== 'dir') return null;
+    targetSegments = res.segments;
+  }
+
+  const entries = listRepoDirectory(targetSegments, allFiles);
+  const matches = entries.filter((entry) =>
+    entry.name.toLowerCase().startsWith(frag.toLowerCase())
+  );
+  if (matches.length === 0) return null;
+
+  if (matches.length === 1) {
+    const match = matches[0];
+    return `${prefixBeforeArg}${dirPart}${match.name}${match.type === 'dir' ? '/' : ''}`;
+  }
+
+  let lcp = matches[0].name;
+  for (let i = 1; i < matches.length; i++) {
+    const name = matches[i].name;
+    let j = 0;
+    while (j < lcp.length && j < name.length && lcp[j].toLowerCase() === name[j].toLowerCase()) {
+      j++;
+    }
+    lcp = lcp.slice(0, j);
+  }
+  if (lcp.length > frag.length) {
+    return `${prefixBeforeArg}${dirPart}${lcp}`;
+  }
+  return null;
+}
+
 export function RepoExplorerIDE({
   locale,
   copy,
@@ -232,6 +372,9 @@ export function RepoExplorerIDE({
   ]);
 
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const searchDialogRef = useRef<HTMLDivElement>(null);
+  const previousSearchFocusRef = useRef<HTMLElement | null>(null);
+  const wasSearchOpenRef = useRef(false);
   const terminalScrollRef = useRef<HTMLDivElement>(null);
   const codeScrollRef = useRef<HTMLDivElement>(null);
   const minimapRef = useRef<HTMLButtonElement>(null);
@@ -255,38 +398,10 @@ export function RepoExplorerIDE({
     }
   }, [terminalHistory]);
 
-  const allDirs = useMemo(() => {
-    const set = new Set<string>(['']);
-    for (const f of allFiles) {
-      const parts = f.path.split('/');
-      for (let i = 1; i < parts.length; i++) {
-        set.add(parts.slice(0, i).join('/'));
-      }
-    }
-    return set;
-  }, [allFiles]);
+  const allDirs = useMemo(() => buildAllDirs(allFiles), [allFiles]);
 
   function listDirectory(segments: string[]): Array<{ name: string; type: 'dir' | 'file'; path: string }> {
-    const prefix = segments.length ? `${segments.join('/')}/` : '';
-    const entries = new Map<string, { name: string; type: 'dir' | 'file'; path: string }>();
-
-    for (const f of allFiles) {
-      if (!f.path.startsWith(prefix)) continue;
-      const rest = f.path.slice(prefix.length);
-      const slash = rest.indexOf('/');
-      if (slash === -1) {
-        entries.set(rest, { name: rest, type: 'file', path: f.path });
-      } else {
-        const dirName = rest.slice(0, slash);
-        const dirPath = prefix + dirName;
-        if (!entries.has(dirName)) {
-          entries.set(dirName, { name: dirName, type: 'dir', path: dirPath });
-        }
-      }
-    }
-    return [...entries.values()].sort((a, b) =>
-      a.type === b.type ? a.name.localeCompare(b.name) : a.type === 'dir' ? -1 : 1
-    );
+    return listRepoDirectory(segments, allFiles);
   }
 
   function resolvePath(
@@ -296,41 +411,7 @@ export function RepoExplorerIDE({
     | { type: 'dir'; segments: string[] }
     | { type: 'file'; segments: string[]; file: RepoFileNode }
     | { type: 'error'; message: string } {
-    const cleaned = raw.trim();
-    if (!cleaned || cleaned === '~' || cleaned === '/') {
-      return { type: 'dir', segments: [] };
-    }
-    const isAbs = cleaned.startsWith('~/') || cleaned.startsWith('/');
-    const segs = isAbs ? [] : [...baseSegments];
-    const parts = (isAbs ? cleaned.replace(/^~?\//, '') : cleaned).split('/').filter(Boolean);
-
-    for (let i = 0; i < parts.length; i++) {
-      const part = parts[i];
-      if (part === '.') continue;
-      if (part === '..') {
-        segs.pop();
-        continue;
-      }
-      const candidatePath = [...segs, part].join('/');
-      const exactFile = allFiles.find((f) => f.path.toLowerCase() === candidatePath.toLowerCase());
-      if (exactFile) {
-        if (i < parts.length - 1) {
-          return { type: 'error', message: `${part}: Not a directory` };
-        }
-        return { type: 'file', segments: exactFile.path.split('/'), file: exactFile };
-      }
-      if (allDirs.has(candidatePath)) {
-        segs.push(part);
-        continue;
-      }
-      const matchedDir = [...allDirs].find((d) => d.toLowerCase() === candidatePath.toLowerCase());
-      if (matchedDir) {
-        segs.splice(0, segs.length, ...matchedDir.split('/').filter(Boolean));
-        continue;
-      }
-      return { type: 'error', message: `${raw}: No such file or directory` };
-    }
-    return { type: 'dir', segments: segs };
+    return resolveRepoPath(raw, baseSegments, allFiles, allDirs);
   }
 
   const groupedFolders = useMemo(() => {
@@ -366,14 +447,38 @@ export function RepoExplorerIDE({
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (!searchOpen && document.querySelector('[aria-modal="true"]')) return;
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setSearchOpen((prev) => !prev);
       } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'j') {
+        if (searchOpen) return;
         e.preventDefault();
         setTerminalOpen((prev) => !prev);
       } else if (e.key === 'Escape' && searchOpen) {
         setSearchOpen(false);
+      } else if (e.key === 'Tab' && searchOpen && searchDialogRef.current) {
+        const focusables = Array.from(
+          searchDialogRef.current.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        );
+        if (focusables.length === 0) {
+          e.preventDefault();
+          return;
+        }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement;
+        if (e.shiftKey) {
+          if (active === first || !searchDialogRef.current.contains(active)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (active === last || !searchDialogRef.current.contains(active)) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -404,12 +509,24 @@ export function RepoExplorerIDE({
   }, []);
 
   useEffect(() => {
-    if (searchOpen) {
+    if (searchOpen && !wasSearchOpenRef.current) {
+      wasSearchOpenRef.current = true;
+      previousSearchFocusRef.current =
+        document.activeElement instanceof HTMLElement ? document.activeElement : null;
       const raf = requestAnimationFrame(() => {
         setActiveSearchIdx(0);
         searchInputRef.current?.focus();
       });
       return () => cancelAnimationFrame(raf);
+    }
+
+    if (!searchOpen && wasSearchOpenRef.current) {
+      wasSearchOpenRef.current = false;
+      const prev = previousSearchFocusRef.current;
+      previousSearchFocusRef.current = null;
+      if (prev?.isConnected) {
+        prev.focus();
+      }
     }
   }, [searchOpen]);
 
@@ -730,12 +847,8 @@ export function RepoExplorerIDE({
 
     if (e.key === 'Tab') {
       e.preventDefault();
-      const parts = terminalInput.split(/\s+/);
-      if (parts.length <= 1) {
-        const frag = (parts[0] ?? '').toLowerCase();
-        const matches = SHELL_COMMANDS.filter((c) => c.startsWith(frag));
-        if (matches.length === 1) setTerminalInput(`${matches[0]} `);
-      }
+      const completed = completeShellPath(terminalInput, cwdSegments, allFiles, allDirs);
+      if (completed !== null) setTerminalInput(completed);
     }
   }
 
@@ -842,7 +955,7 @@ export function RepoExplorerIDE({
                     className={`relative cursor-pointer rounded-[4px] px-[8px] py-[4px] font-mono text-caption-10 tracking-wide uppercase transition-colors lg:py-[2px] ${
                       edition === 'portfolio-dossier'
                         ? 'bg-white/15 text-white'
-                        : 'text-white/45 hover:text-white'
+                        : 'text-white/60 hover:text-white'
                     }`}
                   >
                     Portfolio Dossier
@@ -853,7 +966,7 @@ export function RepoExplorerIDE({
                     className={`relative cursor-pointer rounded-[4px] px-[8px] py-[4px] font-mono text-caption-10 tracking-wide uppercase transition-colors lg:py-[2px] ${
                       edition === 'production-blueprints'
                         ? 'bg-white/15 text-white'
-                        : 'text-white/45 hover:text-white'
+                        : 'text-white/60 hover:text-white'
                     }`}
                   >
                     Production Stack
@@ -861,7 +974,7 @@ export function RepoExplorerIDE({
                 </div>
               </div>
 
-              <span className="hidden max-w-1/3 truncate font-mono text-caption-10 tracking-wide text-white/40 uppercase lg:block">
+              <span className="hidden max-w-1/3 truncate font-mono text-caption-10 tracking-wide text-white/60 uppercase lg:block">
                 {copy.hint}
               </span>
 
@@ -873,11 +986,11 @@ export function RepoExplorerIDE({
                   className={`flex h-[32px] cursor-pointer items-center justify-center gap-[6px] rounded-[4px] px-[8px] transition-colors lg:h-[24px] ${
                     terminalOpen
                       ? 'bg-white/10 text-white'
-                      : 'text-white/45 hover:bg-white/10 hover:text-white'
+                      : 'text-white/60 hover:bg-white/10 hover:text-white'
                   }`}
                 >
                   <TerminalIcon className="h-[13px] w-[13px]" aria-hidden="true" />
-                  <kbd className="hidden rounded-[4px] border border-white/15 px-[5px] py-[1px] font-mono text-[11px] leading-none text-white/55 sm:inline-block">
+                  <kbd className="hidden rounded-[4px] border border-white/15 px-[5px] py-[1px] font-mono text-[11px] leading-none text-white/60 sm:inline-block">
                     Ctrl J
                   </kbd>
                 </button>
@@ -886,10 +999,10 @@ export function RepoExplorerIDE({
                   type="button"
                   aria-label={copy.searchFiles}
                   onClick={() => setSearchOpen(true)}
-                  className="flex h-[32px] cursor-pointer items-center justify-center gap-[6px] rounded-[4px] px-[8px] text-white/45 transition-colors hover:bg-white/10 hover:text-white lg:h-[24px]"
+                  className="flex h-[32px] cursor-pointer items-center justify-center gap-[6px] rounded-[4px] px-[8px] text-white/60 transition-colors hover:bg-white/10 hover:text-white lg:h-[24px]"
                 >
                   <Search className="h-[13px] w-[13px]" aria-hidden="true" />
-                  <kbd className="hidden rounded-[4px] border border-white/15 px-[5px] py-[1px] font-mono text-[11px] leading-none text-white/55 sm:inline-block">
+                  <kbd className="hidden rounded-[4px] border border-white/15 px-[5px] py-[1px] font-mono text-[11px] leading-none text-white/60 sm:inline-block">
                     Ctrl K
                   </kbd>
                 </button>
@@ -904,7 +1017,7 @@ export function RepoExplorerIDE({
                   mobileFilesOpen ? 'absolute inset-y-0 left-0 z-20 flex bg-[#111116] shadow-2xl' : 'hidden lg:flex'
                 } shrink-0 flex-col border-r border-white/10 lg:static`}
               >
-                <div className="flex items-center justify-between border-b border-white/10 px-[14px] py-[10px] font-mono text-caption-10 tracking-wide text-white/40 uppercase">
+                <div className="flex items-center justify-between border-b border-white/10 px-[14px] py-[10px] font-mono text-caption-10 tracking-wide text-white/60 uppercase">
                   <span className="truncate">{snapshot.repoName}</span>
                   <button
                     type="button"
@@ -981,9 +1094,9 @@ export function RepoExplorerIDE({
               </button>
 
               <div className="flex min-w-0 flex-1 flex-col">
-                <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-[16px] py-[10px] font-mono text-caption-10 tracking-wide text-white/45 uppercase">
+                <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-[16px] py-[10px] font-mono text-caption-10 tracking-wide text-white/60 uppercase">
                   <span className="truncate text-white/80">{activeFile.path}</span>
-                  <span className="hidden text-white/35 sm:inline">{activeFile.language}</span>
+                  <span className="hidden text-white/60 sm:inline">{activeFile.language}</span>
                 </div>
 
                 <div className="flex min-h-0 flex-1 bg-black/30">
@@ -1079,7 +1192,7 @@ export function RepoExplorerIDE({
                       style={{ height: `${terminalHeight}px` }}
                       className="flex min-h-[128px] shrink-0 flex-col border-t border-white/10 bg-[#1a1a22] lg:border-t-0"
                     >
-                      <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-[16px] py-[6px] font-mono text-caption-10 tracking-wide text-white/40 uppercase">
+                      <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-[16px] py-[6px] font-mono text-caption-10 tracking-wide text-white/60 uppercase">
                         <span>Terminal</span>
                         <div className="flex items-center gap-[6px]">
                           {['cv', 'stack', 'git', 'help'].map((quick) => (
@@ -1137,10 +1250,10 @@ export function RepoExplorerIDE({
               </div>
             </div>
 
-            <div className="flex h-[28px] shrink-0 items-center justify-between gap-[12px] border-t border-white/10 px-[16px] font-mono text-caption-10 tracking-wide text-white/45 uppercase">
+            <div className="flex h-[28px] shrink-0 items-center justify-between gap-[12px] border-t border-white/10 px-[16px] font-mono text-caption-10 tracking-wide text-white/60 uppercase">
               <div className="flex min-w-0 items-center gap-[10px]">
                 <span className="flex shrink-0 items-center gap-[5px]">
-                  <span className="text-white/30">⎇</span>
+                  <span className="text-white/60">⎇</span>
                   <span>{snapshot.branch}</span>
                 </span>
                 <span className="hidden h-[10px] w-px shrink-0 bg-white/10 sm:block" />
@@ -1156,7 +1269,7 @@ export function RepoExplorerIDE({
                 onClick={() => runVirtualCommand('git')}
                 className="flex shrink-0 cursor-pointer items-center gap-[6px] rounded-[4px] px-[6px] py-[2px] leading-none transition-colors hover:bg-white/10 hover:text-white"
               >
-                <GitBranch className="h-[12px] w-[12px] text-white/35" aria-hidden="true" />
+                <GitBranch className="h-[12px] w-[12px] text-white/60" aria-hidden="true" />
                 <span>{snapshot.commitCount} commits</span>
               </button>
             </div>
@@ -1164,6 +1277,7 @@ export function RepoExplorerIDE({
             <AnimatePresence>
               {searchOpen ? (
                 <motion.div
+                  ref={searchDialogRef}
                   role="dialog"
                   aria-modal="true"
                   aria-label="Search project files"
@@ -1185,7 +1299,7 @@ export function RepoExplorerIDE({
                   >
                     <CheckerFrame innerClassName="bg-[#111116]">
                       <div className="flex items-center gap-[8px] border-b border-white/10 px-[14px] py-[10px]">
-                        <Search className="h-[14px] w-[14px] text-white/45" aria-hidden="true" />
+                        <Search className="h-[14px] w-[14px] text-white/60" aria-hidden="true" />
                         <input
                           ref={searchInputRef}
                           type="text"
@@ -1197,7 +1311,9 @@ export function RepoExplorerIDE({
                           onKeyDown={(e) => {
                             if (e.key === 'ArrowDown') {
                               e.preventDefault();
-                              setActiveSearchIdx((i) => Math.min(filteredFiles.length - 1, i + 1));
+                              if (filteredFiles.length > 0) {
+                                setActiveSearchIdx((i) => Math.min(filteredFiles.length - 1, i + 1));
+                              }
                             } else if (e.key === 'ArrowUp') {
                               e.preventDefault();
                               setActiveSearchIdx((i) => Math.max(0, i - 1));
@@ -1208,13 +1324,13 @@ export function RepoExplorerIDE({
                             }
                           }}
                           placeholder="Search project files..."
-                          className="flex-1 bg-transparent font-mono text-caption-10 text-white caret-[#9285ff] outline-none placeholder:text-white/35"
+                          className="flex-1 bg-transparent font-mono text-caption-10 text-white caret-[#9285ff] outline-none placeholder:text-white/60"
                         />
                         <button
                           type="button"
                           onClick={() => setSearchOpen(false)}
                           aria-label="Close file search"
-                          className="cursor-pointer rounded-[4px] p-[4px] text-white/50 hover:text-white"
+                          className="cursor-pointer rounded-[4px] p-[4px] text-white/60 hover:text-white"
                         >
                           <X className="h-[14px] w-[14px]" />
                         </button>
@@ -1225,7 +1341,7 @@ export function RepoExplorerIDE({
                         className="scrollbar-thin max-h-[280px] overflow-y-auto p-[6px] font-mono text-caption-10"
                       >
                         {filteredFiles.length === 0 ? (
-                          <li className="px-[12px] py-[24px] text-center text-white/45">
+                          <li className="px-[12px] py-[24px] text-center text-white/60">
                             No matching files in {snapshot.repoName}
                           </li>
                         ) : (
@@ -1244,7 +1360,7 @@ export function RepoExplorerIDE({
                                 }`}
                               >
                                 <span className="font-semibold text-white">{file.name}</span>
-                                <span className="truncate text-[11px] text-white/40">{file.path}</span>
+                                <span className="truncate text-[11px] text-white/60">{file.path}</span>
                               </button>
                             </li>
                           ))

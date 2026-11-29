@@ -16,7 +16,9 @@ export default function RootRedirectPage() {
 
   return (
     <main className="flex min-h-svh flex-col items-center justify-center bg-[#111116] px-[16px] font-mono text-caption-10 text-white uppercase">
-      <meta httpEquiv="refresh" content="0;url=/en" />
+      <noscript>
+        <meta httpEquiv="refresh" content="1;url=/en" />
+      </noscript>
       <p>Routing to juleskuy.cloud/en ...</p>
       <div className="mt-[12px] flex gap-[16px] text-[#9285ff]">
         <Link href="/en" className="underline">

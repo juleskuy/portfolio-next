@@ -20,9 +20,7 @@ export function unlockBiosAudio(): void {
   }
 }
 
-export function playBiosPostBeep(): void {
-  const ctx = sharedAudioCtx;
-  if (!ctx || ctx.state !== 'running') return;
+export function schedulePostBeep(ctx: AudioContext): void {
   try {
     const now = ctx.currentTime;
     const osc = ctx.createOscillator();
@@ -39,5 +37,22 @@ export function playBiosPostBeep(): void {
     osc.stop(now + 0.22);
   } catch {
     // Ignore transient oscillator errors
+  }
+}
+
+export function playBiosPostBeep(): void {
+  const ctx = sharedAudioCtx;
+  if (!ctx) return;
+  if (ctx.state === 'running') {
+    schedulePostBeep(ctx);
+    return;
+  }
+  if (ctx.state === 'suspended') {
+    void ctx
+      .resume()
+      .then(() => {
+        if (ctx.state === 'running') schedulePostBeep(ctx);
+      })
+      .catch(() => undefined);
   }
 }

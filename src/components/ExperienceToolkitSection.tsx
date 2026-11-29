@@ -23,7 +23,7 @@ export function ExperienceToolkitSection({
 
       <div className="pointer-events-none mx-auto grid max-w-[1440px] grid-cols-1 gap-[16px] lg:grid-cols-12">
         <div className="pointer-events-auto flex flex-col gap-[24px] lg:col-span-5">
-          <p className="font-mono text-caption-10 text-white/45 uppercase">{copy.eyebrow}</p>
+          <p className="font-mono text-caption-10 text-white/60 uppercase">{copy.eyebrow}</p>
           <SplitLineReveal
             as="h2"
             text={copy.heading}
@@ -44,7 +44,7 @@ export function ExperienceToolkitSection({
             >
               <div className="flex flex-wrap items-baseline justify-between gap-[8px] border-b border-dashed border-white/15 pb-[10px]">
                 <h3 className="font-mono text-caption-20 font-medium text-white uppercase">
-                  <span className="text-white/45">{String(idx + 1).padStart(3, '0')} / </span>
+                  <span className="text-white/60">{String(idx + 1).padStart(3, '0')} / </span>
                   {exp.role[locale]}
                 </h3>
                 <span className="font-mono text-ui text-[#9285ff] uppercase">
@@ -102,7 +102,7 @@ export function ExperienceToolkitSection({
         <div className="pointer-events-auto col-span-1 mt-[64px] space-y-[28px] border-t border-white/15 pt-[48px] lg:col-span-12">
           <div className="grid grid-cols-1 gap-[16px] lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-6">
-              <p className="mb-[10px] font-mono text-caption-10 text-white/45 uppercase">
+              <p className="mb-[10px] font-mono text-caption-10 text-white/60 uppercase">
                 {copy.toolkitEyebrow}
               </p>
               <SplitLineReveal
@@ -127,7 +127,7 @@ export function ExperienceToolkitSection({
                     <div>
                       <div className="flex items-center justify-between font-mono text-caption-10 uppercase">
                         <span className="text-[#9285ff]">{layer.group}</span>
-                        <span className="text-white/35 tabular-nums">{layer.index}</span>
+                        <span className="text-white/60 tabular-nums">{layer.index}</span>
                       </div>
                       <p className="mt-[8px] text-caption-10 text-[#d8dae3]/65">
                         {layer.role[locale]}
