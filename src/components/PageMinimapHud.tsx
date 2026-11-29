@@ -1,9 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
 export function PageMinimapHud() {
-  const [hidden, setHidden] = useState(false);
   const baseCanvasRef = useRef<HTMLCanvasElement>(null);
   const scanCanvasRef = useRef<HTMLCanvasElement>(null);
   const baseWrapRef = useRef<HTMLDivElement>(null);
@@ -137,10 +136,6 @@ export function PageMinimapHud() {
       if (!scrollRaf) scrollRaf = requestAnimationFrame(syncTransform);
     };
 
-    const onBleed = (e: Event) => {
-      setHidden(Boolean((e as CustomEvent<boolean>).detail));
-    };
-
     schedulePaint(80, true);
     const ro = new ResizeObserver(() => schedulePaint(450, false));
     ro.observe(document.body);
@@ -148,23 +143,19 @@ export function PageMinimapHud() {
     const onResize = () => schedulePaint(250, true);
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize, { passive: true });
-    window.addEventListener('jule:repo-bleed', onBleed);
     return () => {
       ro.disconnect();
       window.clearTimeout(paintTimer);
       if (scrollRaf) cancelAnimationFrame(scrollRaf);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
-      window.removeEventListener('jule:repo-bleed', onBleed);
     };
   }, []);
 
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none fixed top-[16px] right-[16px] z-30 hidden aspect-video h-[54px] transition-all duration-300 lg:block ${
-        hidden ? '-translate-y-4 opacity-0' : 'translate-y-0 opacity-100'
-      }`}
+      className="pointer-events-none fixed top-[16px] right-[16px] z-30 hidden aspect-video h-[54px] transition-all duration-300 lg:block"
     >
       <div className="relative h-full w-full overflow-hidden rounded-[3px] bg-[#111116]/92 ring-1 ring-white/15 ring-inset">
         <div

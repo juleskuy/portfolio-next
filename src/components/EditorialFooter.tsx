@@ -8,17 +8,14 @@ import { STUDIO_URL } from '@/lib/request-security';
 import { BrandMark } from './BrandMark';
 import { OdometerText } from './OdometerText';
 import { SeamTransition } from './SeamTransition';
-import { FooterResurfaceStage } from './ScrollChoreography';
 
 export function EditorialFooter({
   locale,
   copy,
-  showFinalCta = true,
-  aboveSurface = 'dark',
+  aboveSurface = 'light',
 }: {
   locale: Locale;
   copy: Messages['footer'];
-  showFinalCta?: boolean;
   aboveSurface?: 'dark' | 'light';
 }) {
   useEffect(() => {
@@ -28,14 +25,10 @@ export function EditorialFooter({
     );
   }, []);
 
-  const ctaParts = copy.finalCta.split(' ');
-  const ctaLeft = ctaParts[0] || (locale === 'id' ? 'Hubungi' : 'Connect');
-  const ctaRight = ctaParts.slice(1).join(' ') || (locale === 'id' ? 'Jule' : 'with Jule');
-
   const navLinks = [
-    { href: `/${locale}#impact`, label: locale === 'id' ? 'Dampak' : 'Impact' },
+    { href: `/${locale}#about`, label: locale === 'id' ? 'Tentang' : 'About' },
     { href: `/${locale}#experience`, label: locale === 'id' ? 'Pengalaman' : 'Experience' },
-    { href: `/${locale}#the-repo`, label: 'IDE Shell' },
+    { href: `/${locale}#toolkit`, label: locale === 'id' ? 'Keahlian' : 'Toolkit' },
     { href: `/${locale}/portfolio`, label: locale === 'id' ? '12 Proyek' : '12 Projects' },
     { href: `/${locale}#connect`, label: locale === 'id' ? 'Kontak & CV' : 'Contact & CV' },
   ];
@@ -55,30 +48,16 @@ export function EditorialFooter({
   ];
 
   return (
-    <footer className="bg-[#f4f4f7] text-[#111116]">
-      {showFinalCta ? (
-        <div className="relative isolate bg-[#111116]">
-          <FooterResurfaceStage
-            locale={locale}
-            eyebrow={copy.finalEyebrow}
-            headline={copy.finalHeadline}
-            ctaLeft={ctaLeft}
-            ctaRight={ctaRight}
-            aboveSurface={aboveSurface}
-          />
-          <div className="pointer-events-none relative z-20 -mt-[140px] -mb-px lg:-mt-[220px]">
-            <SeamTransition from="transparent" to="light" />
-          </div>
-        </div>
-      ) : aboveSurface === 'dark' ? (
+    <footer className="border-t border-[#111116]/12 bg-[#f4f4f7] text-[#111116]">
+      {aboveSurface === 'dark' ? (
         <div className="pointer-events-none relative z-20 -mt-[140px] -mb-px lg:-mt-[220px]">
           <SeamTransition from="transparent" to="light" />
         </div>
       ) : null}
 
-      <div className="flex flex-col gap-[64px] px-[16px] pt-[40px] pb-[84px] lg:gap-[96px] lg:px-[80px] lg:pb-[112px]">
-        <div className="grid grid-cols-1 gap-x-[16px] gap-y-[48px] lg:grid-cols-12">
-          <div className="flex flex-col items-start gap-[28px] lg:col-span-5">
+      <div className="flex flex-col gap-[56px] px-[16px] pt-[56px] pb-[64px] lg:gap-[72px] lg:px-[80px] lg:pt-[72px] lg:pb-[88px]">
+        <div className="grid grid-cols-1 gap-x-[16px] gap-y-[40px] lg:grid-cols-12">
+          <div className="flex flex-col items-start gap-[24px] lg:col-span-5">
             <Link
               href={`/${locale}`}
               aria-label="juleskuy Home"
@@ -88,19 +67,19 @@ export function EditorialFooter({
               <span>juleskuy</span>
             </Link>
 
-            <p className="text-body-10 max-w-[400px] text-[#575a6b]">
-              {PROFILE.about[locale]}
-            </p>
+            <p className="text-body-10 max-w-[420px] text-[#575a6b]">{PROFILE.about[locale]}</p>
 
             <div className="space-y-[4px] font-mono text-caption-10 text-[#111116] uppercase">
-              <p>{PROFILE.coords} · {PROFILE.location}</p>
+              <p>
+                {PROFILE.coords} · {PROFILE.location}
+              </p>
               <p className="text-[#4e3bc9]">{PROFILE.email}</p>
             </div>
           </div>
 
           <nav
             aria-label="Footer"
-            className="grid grid-cols-2 gap-x-[16px] gap-y-[40px] font-mono text-caption-20 uppercase sm:grid-cols-3 lg:col-span-5 lg:col-start-8"
+            className="grid grid-cols-2 gap-x-[16px] gap-y-[36px] font-mono text-caption-20 uppercase sm:grid-cols-3 lg:col-span-5 lg:col-start-8"
           >
             <div className="flex flex-col gap-[16px]">
               <p className="text-[#575a6b] normal-case">{copy.navigationLabel}</p>

@@ -32,7 +32,6 @@ export function ProfileReadmeModal({
   const prefersReduced = useReducedMotion();
   const [open, setOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<'001' | '002' | '003'>('001');
-  const [repoBleed, setRepoBleed] = useState(false);
   const [downloading, setDownloading] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -40,14 +39,9 @@ export function ProfileReadmeModal({
   const wasOpenRef = useRef(false);
 
   useEffect(() => {
-    const onBleed = (e: Event) => {
-      setRepoBleed(Boolean((e as CustomEvent<boolean>).detail));
-    };
     const onOpen = () => setOpen(true);
-    window.addEventListener('jule:repo-bleed', onBleed);
     window.addEventListener('jule:open-readme', onOpen);
     return () => {
-      window.removeEventListener('jule:repo-bleed', onBleed);
       window.removeEventListener('jule:open-readme', onOpen);
     };
   }, []);
@@ -142,13 +136,7 @@ export function ProfileReadmeModal({
 
   return (
     <>
-      <div
-        className={`fixed right-[16px] bottom-[16px] z-40 hidden transition-all duration-300 lg:block ${
-          repoBleed && !open
-            ? 'invisible pointer-events-none translate-y-[120%] opacity-0'
-            : 'translate-y-0 opacity-100'
-        }`}
-      >
+      <div className="fixed right-[16px] bottom-[16px] z-40 hidden lg:block">
         <button
           type="button"
           onClick={() => setOpen(true)}

@@ -19,7 +19,6 @@ interface FloatingNavDockProps {
 export function FloatingNavDock({ locale, labels, statusTicker }: FloatingNavDockProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeAnchor, setActiveAnchor] = useState<string | null>(null);
-  const [repoBleed, setRepoBleed] = useState(false);
   const pathname = usePathname() || `/${locale}`;
 
   const otherLocale: Locale = locale === 'en' ? 'id' : 'en';
@@ -31,14 +30,6 @@ export function FloatingNavDock({ locale, labels, statusTicker }: FloatingNavDoc
   }, [locale]);
 
   useEffect(() => {
-    const onBleed = (e: Event) => {
-      setRepoBleed(Boolean((e as CustomEvent<boolean>).detail));
-    };
-    window.addEventListener('jule:repo-bleed', onBleed);
-    return () => window.removeEventListener('jule:repo-bleed', onBleed);
-  }, []);
-
-  useEffect(() => {
     if (!menuOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setMenuOpen(false);
@@ -48,7 +39,7 @@ export function FloatingNavDock({ locale, labels, statusTicker }: FloatingNavDoc
   }, [menuOpen]);
 
   useEffect(() => {
-    const sectionIds = ['experience', 'the-repo', 'showcase', 'connect'];
+    const sectionIds = ['about', 'experience', 'toolkit', 'showcase', 'connect'];
     const sections = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el));
@@ -105,8 +96,9 @@ export function FloatingNavDock({ locale, labels, statusTicker }: FloatingNavDoc
   }, [pathname]);
 
   const links = [
+    { label: labels.about, href: `/${locale}#about`, anchor: '#about' },
     { label: labels.experience, href: `/${locale}#experience`, anchor: '#experience' },
-    { label: labels.repo, href: `/${locale}#the-repo`, anchor: '#the-repo' },
+    { label: labels.toolkit, href: `/${locale}#toolkit`, anchor: '#toolkit' },
     { label: labels.work, href: `/${locale}#showcase`, anchor: '#showcase' },
     { label: labels.connect, href: `/${locale}#connect`, anchor: '#connect' },
     { label: labels.archive, href: `/${locale}/portfolio`, anchor: null },
@@ -114,13 +106,9 @@ export function FloatingNavDock({ locale, labels, statusTicker }: FloatingNavDoc
 
   return (
     <header
-      className={`pointer-events-none fixed inset-x-0 top-0 z-40 flex justify-start p-[8px] transition-all duration-300 lg:justify-center lg:p-[16px] ${
-        repoBleed && !menuOpen
-          ? 'invisible -translate-y-[120%] opacity-0'
-          : 'translate-y-0 opacity-100'
-      }`}
+      className="pointer-events-none fixed inset-x-0 top-0 z-40 flex translate-y-0 justify-start p-[8px] opacity-100 transition-all duration-300 lg:justify-center lg:p-[16px]"
     >
-      <nav aria-label="Primary" className={repoBleed && !menuOpen ? 'pointer-events-none' : 'pointer-events-auto'}>
+      <nav aria-label="Primary" className="pointer-events-auto">
         <CheckerFrame innerClassName="p-[4px]">
           <div className="hidden flex-col gap-[4px] lg:flex">
             <ul className="relative flex items-center font-mono text-caption-10 uppercase">
