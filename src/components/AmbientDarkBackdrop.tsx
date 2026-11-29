@@ -224,7 +224,11 @@ function createAsciiLogo3D(sizeCss: number): AsciiLogo3DRenderer | null {
 
   const vs = compile(gl.VERTEX_SHADER, ASCII_LOGO_VERT);
   const fs = compile(gl.FRAGMENT_SHADER, ASCII_LOGO_FRAG);
-  if (!vs || !fs) return null;
+  if (!vs || !fs) {
+    if (vs) gl.deleteShader(vs);
+    if (fs) gl.deleteShader(fs);
+    return null;
+  }
 
   const prog = gl.createProgram();
   if (!prog) return null;
@@ -699,7 +703,7 @@ export function AmbientDarkBackdrop({
     };
 
     const onPointerMove = (e: PointerEvent) => {
-      if (!interactive || !visible || e.pointerType !== 'mouse') return;
+      if (!interactive || reduced || !visible || e.pointerType !== 'mouse') return;
       const rect = canvas.getBoundingClientRect();
       const inside =
         e.clientX >= rect.left &&

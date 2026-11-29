@@ -7,6 +7,45 @@ import type { Locale } from '@/lib/i18n-types';
 import { playBiosPostBeep, unlockBiosAudio } from '@/lib/bios-audio';
 import { STUDIO_URL } from '@/lib/request-security';
 
+const BIOS_NON_REBOOT_KEYS = new Set([
+  'Tab',
+  'Shift',
+  'CapsLock',
+  'AltGraph',
+  'Control',
+  'Meta',
+  'Alt',
+  'ArrowUp',
+  'ArrowDown',
+  'ArrowLeft',
+  'ArrowRight',
+  'PageUp',
+  'PageDown',
+  'Home',
+  'End',
+  'Escape',
+  'F1',
+  'F11',
+  'Delete',
+]);
+
+export function shouldBiosKeyTriggerReboot(
+  key: string,
+  mode: 'post' | 'setup' | 'boot',
+  targetIsInteractive: boolean
+): boolean {
+  if (BIOS_NON_REBOOT_KEYS.has(key)) {
+    return false;
+  }
+  if (mode === 'post') {
+    if (targetIsInteractive && (key === 'Enter' || key === ' ')) {
+      return false;
+    }
+    return true;
+  }
+  return key === 'Enter' && !targetIsInteractive;
+}
+
 export function Bios404Screen({
   locale = 'en',
   variant = '404',
@@ -36,14 +75,20 @@ export function Bios404Screen({
         e.preventDefault();
         playBiosPostBeep();
         setMode('setup');
-      } else if (e.key === 'Escape' || e.key === 'F11') {
+        return;
+      }
+      if (e.key === 'Escape' || e.key === 'F11') {
         e.preventDefault();
         playBiosPostBeep();
         setMode('boot');
-      } else if (mode === 'post' && !e.metaKey && !e.ctrlKey && !e.altKey) {
-        e.preventDefault();
-        handleReboot();
-      } else if (e.key === 'Enter') {
+        return;
+      }
+      if (e.metaKey || e.ctrlKey || e.altKey) {
+        return;
+      }
+      const targetIsInteractive =
+        e.target instanceof HTMLElement && Boolean(e.target.closest('a, button'));
+      if (shouldBiosKeyTriggerReboot(e.key, mode, targetIsInteractive)) {
         e.preventDefault();
         handleReboot();
       }
