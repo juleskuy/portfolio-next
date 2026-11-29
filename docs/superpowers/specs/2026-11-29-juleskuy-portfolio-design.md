@@ -73,7 +73,7 @@ Ported and tailored from `juleprod`:
 Combines verified details from `portfolio-next/src/data/portfolio.ts` and `juleprod`:
 - **Identity**: `Zulfan Nurrahman` (`juleskuy` / `Jule`), `Full-Stack & Front-End Web Developer`, Bandung, West Java, Indonesia (`6.9175° S · 107.6191° E`).
 - **Contacts & Socials**:
-  - Email: `zulfann2299@gmail.com`
+  - Email: `info@juleprod.cloud`
   - WhatsApp / Phone: `+62 812 2217 9661` (`https://wa.me/6281222179661`)
   - Website: `https://juleskuy.cloud`
   - Studio: `https://juleprod.cloud`
