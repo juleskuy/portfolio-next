@@ -33,10 +33,10 @@ export function HeroSection({
               />
             </CheckerFrame>
             <span
-              title={copy.greeting}
               className="absolute -right-[6px] -bottom-[6px] flex h-[22px] w-[22px] items-center justify-center rounded-full border-2 border-[#f4f4f7] bg-[#111116]"
             >
-              <span className="h-[8px] w-[8px] rounded-full bg-[#4ade80]" />
+              <span aria-hidden="true" className="h-[8px] w-[8px] rounded-full bg-[#4ade80]" />
+              <span className="sr-only">{copy.greeting}</span>
             </span>
           </div>
         </MotionReveal>

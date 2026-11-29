@@ -3,7 +3,6 @@ import type { Messages } from '@/lib/i18n-types';
 export const enMessages: Messages = {
   brand: {
     name: 'juleskuy',
-    fullName: 'Zulfan Nurrahman',
     role: 'Full-Stack & Front-End Web Developer',
     location: 'Bandung, West Java, Indonesia',
     statusTicker:
@@ -42,7 +41,6 @@ export const enMessages: Messages = {
     heading: 'Five roles shipped across web, backend, and UI.',
     subcopy:
       'Hands-on delivery from database schema and REST APIs to responsive interfaces and production optimization.',
-    workTitle: 'Work Experience',
     educationTitle: 'Education',
     toolkitEyebrow: '003 / Technical Toolkit',
     toolkitHeading: 'Production stack from frontend UI to SQL.',

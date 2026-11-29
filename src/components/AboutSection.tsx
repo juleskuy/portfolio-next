@@ -35,16 +35,16 @@ export function AboutSection({
                 </p>
               </div>
 
-              <div className="grid grid-cols-3 gap-[10px] sm:gap-[12px] lg:col-span-5">
+              <div className="grid grid-cols-1 gap-[10px] sm:grid-cols-3 sm:gap-[12px] lg:col-span-5">
                 {ABOUT_STATS.map((stat) => (
                   <div
                     key={stat.key}
-                    className="flex flex-col justify-between gap-[10px] rounded-[6px] border border-white/12 bg-white/[0.03] p-[14px] text-center sm:p-[18px]"
+                    className="flex items-center justify-between gap-[12px] rounded-[6px] border border-white/12 bg-white/[0.03] px-[18px] py-[14px] sm:flex-col sm:justify-between sm:p-[18px] sm:text-center"
                   >
                     <p className="font-mono text-[28px] font-semibold leading-none tracking-tight text-white tabular-nums sm:text-[34px]">
                       {stat.value}
                     </p>
-                    <p className="font-mono text-[10px] leading-snug text-white/60 uppercase sm:text-ui">
+                    <p className="font-mono text-ui leading-snug text-white/60 uppercase sm:text-[11px]">
                       {stat.label[locale]}
                     </p>
                   </div>

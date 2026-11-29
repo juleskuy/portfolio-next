@@ -194,7 +194,7 @@ export function ProfileReadmeModal({
                           <p className="font-mono text-caption-10 font-semibold text-white uppercase">
                             {title}
                           </p>
-                          <p className="font-mono text-ui text-white/45">{subtitle}</p>
+                          <p className="font-mono text-ui text-white/60">{subtitle}</p>
                         </div>
                         <button
                           ref={closeButtonRef}

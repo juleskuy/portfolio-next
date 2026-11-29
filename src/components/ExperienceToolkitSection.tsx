@@ -17,7 +17,7 @@ export function ExperienceToolkitSection({
   return (
     <section
       id="experience"
-      className="relative isolate scroll-mt-[72px] bg-[#111116] px-[16px] pt-[112px] pb-[72px] text-white lg:px-[80px] lg:pt-[148px] lg:pb-[96px]"
+      className="relative isolate scroll-mt-[72px] bg-[#111116] px-[16px] pt-[180px] pb-[72px] text-white lg:px-[80px] lg:pt-[260px] lg:pb-[96px]"
     >
       <AmbientDarkBackdrop interactive centerPiece="logo3d" />
 

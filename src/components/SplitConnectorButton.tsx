@@ -93,20 +93,20 @@ export function SplitConnectorButton({
 
   const widthClass = fullWidth ? 'w-full' : fullWidthMobile ? 'w-full lg:w-fit' : 'w-fit';
 
-  const baseClass = `odometer-trigger relative inline-flex ${widthClass} min-w-0 shrink-0 cursor-pointer items-center justify-center whitespace-nowrap font-mono text-body-10 uppercase disabled:pointer-events-none disabled:opacity-50 ${palette} ${className}`;
+  const baseClass = `odometer-trigger relative inline-flex ${widthClass} min-w-0 shrink-0 cursor-pointer items-center justify-center whitespace-nowrap font-mono text-caption-20 sm:text-body-10 uppercase disabled:pointer-events-none disabled:opacity-50 ${palette} ${className}`;
 
   const inner = (
     <>
       <span
         data-text=""
-        className="inline-flex h-[48px] items-center rounded-[8px] px-[20px] transition-colors lg:px-[24px]"
+        className="inline-flex h-[48px] items-center rounded-[8px] px-[14px] transition-colors sm:px-[20px] lg:px-[24px]"
       >
         <OdometerText text={leftText} animate={!disabled} />
       </span>
       <HorizontalConnector />
       <span
         data-text=""
-        className={`inline-flex h-[48px] items-center rounded-[8px] px-[20px] transition-colors lg:px-[24px] ${
+        className={`inline-flex h-[48px] items-center rounded-[8px] px-[14px] transition-colors sm:px-[20px] lg:px-[24px] ${
           fullWidth
             ? 'flex-1 justify-center'
             : fullWidthMobile

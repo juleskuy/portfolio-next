@@ -57,10 +57,8 @@
   --fluid-max-w: 1600;
   --fluid-slope: calc((100vw - 375px) / (1600 - 375));
 
-  --text-display-10: clamp(112px, calc(112px + (240 - 112) * var(--fluid-slope)), 240px);
   --text-headline-20: clamp(38px, calc(38px + (76 - 38) * var(--fluid-slope)), 76px);
   --text-headline-10: clamp(30px, calc(30px + (48 - 30) * var(--fluid-slope)), 48px);
-  --text-body-30: clamp(16px, calc(16px + (24 - 16) * var(--fluid-slope)), 24px);
   --text-body-20: clamp(14px, calc(14px + (18 - 14) * var(--fluid-slope)), 18px);
   --text-body-10: clamp(14px, calc(14px + (16 - 14) * var(--fluid-slope)), 16px);
   --text-caption-20: clamp(13px, calc(13px + (15 - 13) * var(--fluid-slope)), 15px);
@@ -109,13 +107,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-.text-display-10 {
-  font-size: var(--text-display-10);
-  line-height: 0.84;
-  letter-spacing: -0.045em;
-  font-weight: 500;
-}
-
 .text-headline-20 {
   font-size: var(--text-headline-20);
   line-height: 1;
@@ -128,11 +119,6 @@ body {
   line-height: 1.1;
   letter-spacing: -0.02em;
   font-weight: 500;
-}
-
-.text-body-30 {
-  font-size: var(--text-body-30);
-  line-height: 1.25;
 }
 
 .text-body-20 {
@@ -163,10 +149,6 @@ body {
 :focus-visible {
   outline: 2px solid #9285ff;
   outline-offset: 2px;
-}
-
-#repo-terminal-input:focus-visible {
-  outline: none;
 }
 
 .checker-frame {
@@ -351,54 +333,13 @@ body {
   animation: marqyL 22s linear infinite;
 }
 
-@keyframes ledgerSweep {
-  0% {
-    left: 2%;
-  }
-  50% {
-    left: 88%;
-  }
-  100% {
-    left: 2%;
-  }
-}
-
-.animate-ledger-sweep {
-  animation: ledgerSweep 4.5s ease-in-out infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .animate-status-ping,
   .animate-hero-scroll-cue,
   .animate-minimap-scan,
   .animate-minimap-scan-counter,
-  .animate-cursor-blink,
-  .animate-ledger-sweep {
+  .animate-cursor-blink {
     animation: none;
   }
-}
-
-.scrollbar-thin {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
-}
-.scrollbar-thin::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-.scrollbar-thin::-webkit-scrollbar-track {
-  background: transparent;
-}
-.scrollbar-thin::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.22);
-  border-radius: 4px;
-}
-
-.no-scrollbar {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
 }

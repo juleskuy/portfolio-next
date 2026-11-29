@@ -48,7 +48,11 @@ export function EditorialFooter({
   ];
 
   return (
-    <footer className="border-t border-[#111116]/12 bg-[#f4f4f7] text-[#111116]">
+    <footer
+      className={`${
+        aboveSurface === 'light' ? 'border-t border-[#111116]/12 ' : ''
+      }bg-[#f4f4f7] text-[#111116]`}
+    >
       {aboveSurface === 'dark' ? (
         <div className="pointer-events-none relative z-20 -mt-[140px] -mb-px lg:-mt-[220px]">
           <SeamTransition from="transparent" to="light" />

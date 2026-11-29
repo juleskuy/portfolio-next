@@ -8,7 +8,6 @@ export function isLocale(value: string): value is Locale {
 export interface Messages {
   brand: {
     name: string;
-    fullName: string;
     role: string;
     location: string;
     statusTicker: string;
@@ -44,7 +43,6 @@ export interface Messages {
     eyebrow: string;
     heading: string;
     subcopy: string;
-    workTitle: string;
     educationTitle: string;
     toolkitEyebrow: string;
     toolkitHeading: string;

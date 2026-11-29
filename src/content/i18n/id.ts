@@ -3,7 +3,6 @@ import type { Messages } from '@/lib/i18n-types';
 export const idMessages: Messages = {
   brand: {
     name: 'juleskuy',
-    fullName: 'Zulfan Nurrahman',
     role: 'Full-Stack & Front-End Web Developer',
     location: 'Bandung, Jawa Barat, Indonesia',
     statusTicker:
@@ -42,7 +41,6 @@ export const idMessages: Messages = {
     heading: 'Lima pengalaman lintas web, backend, dan antarmuka.',
     subcopy:
       'Eksekusi langsung dari perancangan skema database dan REST API hingga antarmuka responsif dan optimasi produksi.',
-    workTitle: 'Pengalaman Kerja',
     educationTitle: 'Pendidikan',
     toolkitEyebrow: '003 / Keahlian Teknis',
     toolkitHeading: 'Stack produksi dari UI frontend hingga SQL.',

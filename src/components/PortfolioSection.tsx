@@ -253,13 +253,15 @@ export function PortfolioSection({
     }
   }
 
+  const CardHeading = headingAs === 'h1' ? 'h2' : 'h3';
+
   return (
     <section
       id="showcase"
-      className={`relative isolate overflow-x-clip bg-[#111116] px-[16px] text-white lg:px-[80px] ${
+      className={`relative isolate scroll-mt-[84px] overflow-x-clip bg-[#111116] px-[16px] text-white lg:px-[80px] ${
         headingAs === 'h1'
-          ? 'pt-[136px] pb-[120px] lg:pt-[160px] lg:pb-[160px]'
-          : 'pt-[72px] pb-[112px] lg:pt-[96px] lg:pb-[148px]'
+          ? 'pt-[136px] pb-[180px] lg:pt-[160px] lg:pb-[260px]'
+          : 'pt-[72px] pb-[180px] lg:pt-[96px] lg:pb-[260px]'
       }`}
     >
       <AmbientDarkBackdrop />
@@ -364,7 +366,9 @@ export function PortfolioSection({
                 </InnerParallaxFrame>
 
                 <div className="flex flex-wrap items-baseline justify-between gap-[8px]">
-                  <h3 className="font-mono text-caption-20 text-white uppercase">{project.name}</h3>
+                  <CardHeading className="font-mono text-caption-20 text-white uppercase">
+                    {project.name}
+                  </CardHeading>
                   <span className="font-mono text-caption-10 text-white/60 uppercase">
                     {project.metric[locale]}
                   </span>
