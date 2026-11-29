@@ -36,12 +36,12 @@ export const PROFILE = {
   handle: 'juleskuy',
   nickname: 'Jule',
   title: {
-    en: 'Full-Stack & Front-End Web Developer',
-    id: 'Full-Stack & Front-End Web Developer',
+    en: 'Full-Stack Web Developer',
+    id: 'Full-Stack Web Developer',
   },
   about: {
-    en: 'Dynamic Full-Stack & Front-End Web Developer based in Bandung, Indonesia (S.Kom., UNIKOM). Shipping scalable, interactive, user-centric web applications, REST APIs, and edge-deployed platforms since 2020 with strict attention to Core Web Vitals, accessibility, and long-term maintainability.',
-    id: 'Full-Stack & Front-End Web Developer berbasis di Bandung, Indonesia (S.Kom., UNIKOM). Membangun aplikasi web interaktif, REST API, dan platform edge berperforma tinggi sejak 2020 dengan fokus pada Core Web Vitals, aksesibilitas, dan kode yang mudah dirawat.',
+    en: 'Dynamic Full-Stack Web Developer based in Bandung, Indonesia (S.Kom., UNIKOM). Shipping scalable, interactive, user-centric web applications, REST APIs, and edge-deployed platforms since 2020 with strict attention to Core Web Vitals, accessibility, and long-term maintainability.',
+    id: 'Full-Stack Web Developer berbasis di Bandung, Indonesia (S.Kom., UNIKOM). Membangun aplikasi web interaktif, REST API, dan platform edge berperforma tinggi sejak 2020 dengan fokus pada Core Web Vitals, aksesibilitas, dan kode yang mudah dirawat.',
   },
   email: 'info@juleprod.cloud',
   phone: '+62 812 2217 9661',
@@ -96,8 +96,8 @@ export const EXPERIENCES: ExperienceItem[] = [
   {
     id: 'pancaran-kasih-2025',
     role: {
-      en: 'Front-End Web Developer (Freelance)',
-      id: 'Front-End Web Developer (Freelance)',
+      en: 'Full-Stack Web Developer (Freelance)',
+      id: 'Full-Stack Web Developer (Freelance)',
     },
     company: 'Pancaran Kasih Abadi',
     location: 'Bekasi',
@@ -123,8 +123,8 @@ export const EXPERIENCES: ExperienceItem[] = [
   {
     id: 'rensa-fullstack-2025',
     role: {
-      en: 'Full Stack Web Developer (Freelance)',
-      id: 'Full Stack Web Developer (Freelance)',
+      en: 'Full-Stack Web Developer (Freelance)',
+      id: 'Full-Stack Web Developer (Freelance)',
     },
     company: 'Rensa ID',
     location: 'Bandung',
@@ -136,7 +136,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     deliverables: {
       en: [
         'Developed responsive Laravel landing pages achieving a 2.5% conversion rate and sub-2s loads.',
-        'Built Vuex-powered admin dashboard bridging frontend views with backend catalog APIs.',
+        'Built Vuex-powered admin dashboard bridging web views with backend catalog APIs.',
         'Collaborated directly with stakeholders across 5+ on-schedule delivery milestones.',
       ],
       id: [
@@ -175,8 +175,8 @@ export const EXPERIENCES: ExperienceItem[] = [
   {
     id: 'pln-bandung-2020',
     role: {
-      en: 'Front-End Web Developer',
-      id: 'Front-End Web Developer',
+      en: 'Full-Stack Web Developer',
+      id: 'Full-Stack Web Developer',
     },
     company: 'PLN Kota Bandung',
     location: 'Bandung',
@@ -229,7 +229,7 @@ export const EDUCATION: EducationItem[] = [
 export const TOOLKIT_LAYERS: ToolkitLayer[] = [
   {
     index: '01',
-    group: 'FRONTEND',
+    group: 'WEB & CLIENT UI',
     role: {
       en: 'Edge UI, fluid typography & kinetic motion',
       id: 'UI edge, tipografi fluida & gerak kinetik',

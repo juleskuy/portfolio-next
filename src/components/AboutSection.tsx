@@ -13,7 +13,7 @@ export function AboutSection({
   return (
     <section
       id="about"
-      className="scroll-mt-[84px] bg-[#f4f4f7] px-[16px] pt-[24px] pb-[88px] text-[#111116] lg:px-[80px] lg:pt-[40px] lg:pb-[120px]"
+      className="scroll-mt-[84px] bg-[#f4f4f7] px-[16px] pt-[72px] pb-[88px] text-[#111116] lg:px-[80px] lg:pt-[96px] lg:pb-[120px]"
     >
       <div className="mx-auto max-w-[1040px]">
         <MotionReveal>

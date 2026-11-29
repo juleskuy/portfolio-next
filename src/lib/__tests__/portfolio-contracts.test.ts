@@ -35,6 +35,17 @@ describe('Juleskuy Portfolio Contracts', () => {
     expect(TOOLKIT_LAYERS).toHaveLength(4);
     expect(ABOUT_STATS).toHaveLength(3);
     expect(ABOUT_STATS.map((s) => s.value)).toEqual(['4+', '12+', '15+']);
+    expect(PROFILE.title.en).toBe('Full-Stack Web Developer');
+    expect(PROFILE.title.id).toBe('Full-Stack Web Developer');
+
+    const serialized = JSON.stringify({
+      PROFILE,
+      EXPERIENCES,
+      TOOLKIT_LAYERS,
+      en: getDictionary('en'),
+      id: getDictionary('id'),
+    });
+    expect(serialized).not.toMatch(/front[\s-]?end/i);
   });
 
   it('contains all 12 projects with valid safeHref targets and unique IDs', () => {

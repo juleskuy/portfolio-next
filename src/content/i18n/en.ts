@@ -3,10 +3,10 @@ import type { Messages } from '@/lib/i18n-types';
 export const enMessages: Messages = {
   brand: {
     name: 'juleskuy',
-    role: 'Full-Stack & Front-End Web Developer',
+    role: 'Full-Stack Web Developer',
     location: 'Bandung, West Java, Indonesia',
     statusTicker:
-      'Zulfan Nurrahman (juleskuy) · Available for Full-Stack & Front-End Roles / Freelance · Bandung, ID (UTC+7)',
+      'Zulfan Nurrahman (juleskuy) · Available for Full-Stack Roles / Freelance · Bandung, ID (UTC+7)',
   },
   nav: {
     about: 'About',
@@ -24,7 +24,7 @@ export const enMessages: Messages = {
     eyebrow: '@juleskuy · Bandung, Indonesia',
     headline: 'Zulfan Nurrahman',
     subcopy:
-      'Full-Stack & Front-End Web Developer building fast, maintainable Next.js, React, and Laravel web applications since 2020.',
+      'Full-Stack Web Developer building fast, maintainable Next.js, React, and Laravel web applications since 2020.',
     downloadCv: 'Download CV',
     generatingCv: 'Generating PDF',
     quickBio: 'Quick bio',
@@ -43,7 +43,7 @@ export const enMessages: Messages = {
       'Hands-on delivery from database schema and REST APIs to responsive interfaces and production optimization.',
     educationTitle: 'Education',
     toolkitEyebrow: '003 / Technical Toolkit',
-    toolkitHeading: 'Production stack from frontend UI to SQL.',
+    toolkitHeading: 'Production stack from web interface to SQL.',
     toolkitSubcopy:
       'Chosen for runtime predictability, sub-second loads, and clean handover across teams.',
   },

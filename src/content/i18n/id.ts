@@ -3,10 +3,10 @@ import type { Messages } from '@/lib/i18n-types';
 export const idMessages: Messages = {
   brand: {
     name: 'juleskuy',
-    role: 'Full-Stack & Front-End Web Developer',
+    role: 'Full-Stack Web Developer',
     location: 'Bandung, Jawa Barat, Indonesia',
     statusTicker:
-      'Zulfan Nurrahman (juleskuy) · Terbuka untuk Peran Full-Stack & Front-End / Freelance · Bandung, ID (WIB)',
+      'Zulfan Nurrahman (juleskuy) · Terbuka untuk Peran Full-Stack & Freelance · Bandung, ID (WIB)',
   },
   nav: {
     about: 'Tentang',
@@ -24,7 +24,7 @@ export const idMessages: Messages = {
     eyebrow: '@juleskuy · Bandung, Indonesia',
     headline: 'Zulfan Nurrahman',
     subcopy:
-      'Full-Stack & Front-End Web Developer yang membangun aplikasi web Next.js, React, dan Laravel cepat serta terstruktur sejak 2020.',
+      'Full-Stack Web Developer yang membangun aplikasi web Next.js, React, dan Laravel cepat serta terstruktur sejak 2020.',
     downloadCv: 'Unduh CV',
     generatingCv: 'Membuat PDF',
     quickBio: 'Profil singkat',
@@ -43,7 +43,7 @@ export const idMessages: Messages = {
       'Eksekusi langsung dari perancangan skema database dan REST API hingga antarmuka responsif dan optimasi produksi.',
     educationTitle: 'Pendidikan',
     toolkitEyebrow: '003 / Keahlian Teknis',
-    toolkitHeading: 'Stack produksi dari UI frontend hingga SQL.',
+    toolkitHeading: 'Stack produksi dari antarmuka web hingga SQL.',
     toolkitSubcopy:
       'Dipilih berdasarkan stabilitas runtime, kecepatan muat optimal, dan kemudahan pemeliharaan tim.',
   },

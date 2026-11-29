@@ -15,11 +15,11 @@ export function HeroSection({
   return (
     <section
       id="hero"
-      className="relative flex min-h-[88svh] flex-col items-center justify-center bg-[#f4f4f7] px-[16px] pt-[124px] pb-[64px] text-center text-[#111116] lg:px-[80px] lg:pt-[144px] lg:pb-[84px]"
+      className="relative flex min-h-svh flex-col items-center justify-center bg-[#f4f4f7] px-[16px] pt-[104px] pb-[36px] text-center text-[#111116] lg:px-[80px] lg:pt-[116px] lg:pb-[44px]"
     >
       <div className="mx-auto flex w-full max-w-[760px] flex-col items-center">
         <MotionReveal delay={0.02} y={14}>
-          <div className="relative mb-[28px]">
+          <div className="relative mb-[22px]">
             <CheckerFrame
               className="rounded-[18px]"
               innerClassName="rounded-[14px] bg-[#111116] p-[4px]"
@@ -62,7 +62,7 @@ export function HeroSection({
 
         <a
           href="#about"
-          className="group mt-[48px] inline-flex items-center gap-[10px] py-[8px] font-mono text-caption-10 whitespace-nowrap text-[#575a6b] uppercase"
+          className="group mt-[36px] inline-flex items-center gap-[10px] py-[8px] font-mono text-caption-10 whitespace-nowrap text-[#575a6b] uppercase"
         >
           <span className="relative block h-[20px] w-[20px] text-[#111116]" aria-hidden="true">
             <span
