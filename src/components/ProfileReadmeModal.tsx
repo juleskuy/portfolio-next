@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { X, ArrowUpRight, FileDown } from 'lucide-react';
@@ -34,6 +34,9 @@ export function ProfileReadmeModal({
   const [activeSection, setActiveSection] = useState<'001' | '002' | '003'>('001');
   const [repoBleed, setRepoBleed] = useState(false);
   const [downloading, setDownloading] = useState(false);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const wasOpenRef = useRef(false);
 
   useEffect(() => {
     const onBleed = (e: Event) => {
@@ -49,12 +52,34 @@ export function ProfileReadmeModal({
   }, []);
 
   useEffect(() => {
+    if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setOpen(false);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, []);
+  }, [open]);
+
+  useEffect(() => {
+    if (open && !wasOpenRef.current) {
+      wasOpenRef.current = true;
+      previousFocusRef.current =
+        document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      const raf = requestAnimationFrame(() => {
+        closeButtonRef.current?.focus();
+      });
+      return () => cancelAnimationFrame(raf);
+    }
+
+    if (!open && wasOpenRef.current) {
+      wasOpenRef.current = false;
+      const prev = previousFocusRef.current;
+      previousFocusRef.current = null;
+      if (prev?.isConnected) {
+        prev.focus();
+      }
+    }
+  }, [open]);
 
   const sections = [
     {
@@ -93,7 +118,7 @@ export function ProfileReadmeModal({
       <div
         className={`fixed right-[16px] bottom-[16px] z-40 hidden transition-all duration-300 lg:block ${
           repoBleed && !open
-            ? 'pointer-events-none translate-y-[120%] opacity-0'
+            ? 'invisible pointer-events-none translate-y-[120%] opacity-0'
             : 'translate-y-0 opacity-100'
         }`}
       >
@@ -156,6 +181,7 @@ export function ProfileReadmeModal({
                           <p className="font-mono text-ui text-white/45">{subtitle}</p>
                         </div>
                         <button
+                          ref={closeButtonRef}
                           type="button"
                           aria-label="Close README dialog"
                           onClick={() => setOpen(false)}

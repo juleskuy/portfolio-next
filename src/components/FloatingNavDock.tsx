@@ -39,12 +39,13 @@ export function FloatingNavDock({ locale, labels, statusTicker }: FloatingNavDoc
   }, []);
 
   useEffect(() => {
+    if (!menuOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setMenuOpen(false);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+  }, [menuOpen]);
 
   useEffect(() => {
     const sectionIds = ['experience', 'the-repo', 'showcase', 'connect'];
@@ -114,7 +115,9 @@ export function FloatingNavDock({ locale, labels, statusTicker }: FloatingNavDoc
   return (
     <header
       className={`pointer-events-none fixed inset-x-0 top-0 z-40 flex justify-start p-[8px] transition-all duration-300 lg:justify-center lg:p-[16px] ${
-        repoBleed && !menuOpen ? '-translate-y-[120%] opacity-0' : 'translate-y-0 opacity-100'
+        repoBleed && !menuOpen
+          ? 'invisible -translate-y-[120%] opacity-0'
+          : 'translate-y-0 opacity-100'
       }`}
     >
       <nav aria-label="Primary" className={repoBleed && !menuOpen ? 'pointer-events-none' : 'pointer-events-auto'}>

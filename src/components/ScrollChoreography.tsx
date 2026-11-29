@@ -385,7 +385,7 @@ export function ImpactScrollLedger({
               <div
                 className="text-display-10 -ml-[6px] flex items-baseline font-medium text-[#111116] tabular-nums lg:-ml-[10px]"
                 role="img"
-                aria-label="65 percent faster production load times"
+                aria-label={odometerLabel}
               >
                 <span>~</span>
                 <span
@@ -681,6 +681,15 @@ export function FooterResurfaceStage({
   const trackRef = useRef<HTMLDivElement>(null);
   const desktopMotion = useDesktopMotion();
   const eyeProgressRef = useRef(1);
+  const [hasWebgl2, setHasWebgl2] = useState(true);
+
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => {
+      const canvas = document.createElement('canvas');
+      setHasWebgl2(Boolean(canvas.getContext('webgl2')));
+    });
+    return () => cancelAnimationFrame(raf);
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: trackRef,
@@ -721,6 +730,13 @@ export function FooterResurfaceStage({
             eyeProgressRef={eyeProgressRef}
           />
         </div>
+
+        {!hasWebgl2 ? (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-1/2 z-[1] h-[min(472px,88vw)] w-[min(472px,88vw)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f4f4f7]"
+          />
+        ) : null}
 
         <motion.div
           style={
