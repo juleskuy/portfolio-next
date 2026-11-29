@@ -17,7 +17,7 @@ export function ExperienceToolkitSection({
   return (
     <section
       id="experience"
-      className="relative isolate min-h-svh bg-[#111116] px-[16px] pt-[180px] pb-[180px] text-white lg:px-[80px] lg:pt-[260px] lg:pb-[260px]"
+      className="relative isolate scroll-mt-[72px] bg-[#111116] px-[16px] pt-[112px] pb-[72px] text-white lg:px-[80px] lg:pt-[148px] lg:pb-[96px]"
     >
       <AmbientDarkBackdrop interactive centerPiece="logo3d" />
 
@@ -99,7 +99,10 @@ export function ExperienceToolkitSection({
         </div>
 
         {/* 4-column Technical Toolkit Matrix inside CheckerFrame */}
-        <div className="pointer-events-auto col-span-1 mt-[64px] space-y-[28px] border-t border-white/15 pt-[48px] lg:col-span-12">
+        <div
+          id="toolkit"
+          className="pointer-events-auto col-span-1 mt-[64px] scroll-mt-[88px] space-y-[28px] border-t border-white/15 pt-[48px] lg:col-span-12"
+        >
           <div className="grid grid-cols-1 gap-[16px] lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-6">
               <p className="mb-[10px] font-mono text-caption-10 text-white/60 uppercase">

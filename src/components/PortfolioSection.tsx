@@ -35,39 +35,6 @@ export interface ProjectRecord {
 
 const PROJECTS = projectsRaw.projects as ProjectRecord[];
 
-const OUTCOME_SLIDES = [
-  {
-    project: 'SpendSense',
-    role: { en: 'Next.js · Firebase · AI Budget Advisor', id: 'Next.js · Firebase · Penasihat Budget AI' },
-    metric: '1,200+ MAU · 90+ PageSpeed',
-    initials: 'SS',
-    quote: {
-      en: 'Replaced manual spreadsheet budgeting with real-time Firebase sync (<500ms) and AI budget guidance — scaling cleanly past 1,200 monthly active users.',
-      id: 'Menggantikan pelacakan spreadsheet manual dengan sinkronisasi Firebase real-time (<500ms) dan saran budget AI — melayani lebih dari 1.200 pengguna aktif bulanan.',
-    },
-  },
-  {
-    project: 'Apotikita',
-    role: { en: 'Laravel · MySQL · Pharmacy Operations', id: 'Laravel · MySQL · Operasional Apotek' },
-    metric: '65% Load-Time Win · 3.2s → 1.1s',
-    initials: 'AP',
-    quote: {
-      en: 'Targeted query profiling, composite MySQL indexes, and eager loading cut pharmacy dashboard wait times from 3.2 seconds to 1.1 seconds without a risky rewrite.',
-      id: 'Profiling query terarah, indeks komposit MySQL, dan eager loading memangkas waktu muat dashboard apotek dari 3,2 detik menjadi 1,1 detik tanpa rewrite berisiko.',
-    },
-  },
-  {
-    project: 'Rensa ID',
-    role: { en: 'Laravel · Vue (Vuex) · REST API & CMS', id: 'Laravel · Vue (Vuex) · REST API & CMS' },
-    metric: '12–15 REST APIs · 100% Uptime',
-    initials: 'RN',
-    quote: {
-      en: 'Delivered an 8-module catalog CMS and 12–15 REST endpoints supporting web and mobile apps alongside a 1,500+ visitors/month landing page at 100% production uptime.',
-      id: 'Menghadirkan CMS katalog 8 modul dan 12–15 endpoint REST untuk aplikasi web dan mobile bersama landing page 1.500+ pengunjung/bulan dengan 100% uptime produksi.',
-    },
-  },
-];
-
 const ASCII_RAMP = ' .:-=+*#%@';
 
 function seedHash(str: string): number {
@@ -255,26 +222,7 @@ export function PortfolioSection({
 }) {
   const prefersReduced = useReducedMotion();
   const [category, setCategory] = useState<string>('all');
-  const [slide, setSlide] = useState(0);
   const [hoveredProject, setHoveredProject] = useState<ProjectRecord | null>(null);
-  const [isDraggingCarousel, setIsDraggingCarousel] = useState(false);
-
-  const carouselRef = useRef<HTMLDivElement>(null);
-  const rubberRef = useRef(0);
-  const [rubberOffset, setRubberOffset] = useState(0);
-  const dragStateRef = useRef({
-    active: false,
-    pointerId: -1,
-    startX: 0,
-    startScrollLeft: 0,
-    lastX: 0,
-    lastTime: 0,
-    velocity: 0,
-    moved: false,
-    startSlide: 0,
-  });
-  const glideRafRef = useRef(0);
-  const settleTimerRef = useRef(0);
 
   const rawX = useMotionValue(-400);
   const rawY = useMotionValue(-400);
@@ -292,108 +240,6 @@ export function PortfolioSection({
   const filtered = category === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === category);
   const visible = showLimit ? filtered.slice(0, showLimit) : filtered;
 
-  function getSlideCenterScrollLeft(track: HTMLDivElement, idx: number): number {
-    const nodes = track.querySelectorAll<HTMLElement>('[data-blossom-slide]');
-    const node = nodes[idx];
-    if (!node) return 0;
-    const trackRect = track.getBoundingClientRect();
-    const nodeRect = node.getBoundingClientRect();
-    const nodeLeftInTrack = nodeRect.left - trackRect.left + track.scrollLeft;
-    const raw = nodeLeftInTrack - (track.clientWidth - nodeRect.width) / 2;
-    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
-    return Math.min(maxScroll, Math.max(0, raw));
-  }
-
-  function animateCarouselTo(targetIdx: number) {
-    const clamped = Math.max(0, Math.min(OUTCOME_SLIDES.length - 1, targetIdx));
-    const track = carouselRef.current;
-    setSlide(clamped);
-    if (rubberRef.current !== 0) {
-      rubberRef.current = 0;
-      setRubberOffset(0);
-    }
-    if (!track) return;
-
-    if (glideRafRef.current) {
-      cancelAnimationFrame(glideRafRef.current);
-      glideRafRef.current = 0;
-    }
-
-    const targetLeft = getSlideCenterScrollLeft(track, clamped);
-    if (prefersReduced) {
-      track.scrollLeft = targetLeft;
-      return;
-    }
-
-    const startLeft = track.scrollLeft;
-    const distance = targetLeft - startLeft;
-    if (Math.abs(distance) < 0.5) {
-      track.scrollLeft = targetLeft;
-      return;
-    }
-
-    const duration = Math.min(520, Math.max(260, 260 + Math.abs(distance) * 0.25));
-    const startTime = performance.now();
-
-    const step = (now: number) => {
-      const t = Math.min(1, (now - startTime) / duration);
-      const eased = 1 - Math.pow(1 - t, 4);
-      track.scrollLeft = startLeft + distance * eased;
-      if (t < 1) glideRafRef.current = requestAnimationFrame(step);
-      else glideRafRef.current = 0;
-    };
-    glideRafRef.current = requestAnimationFrame(step);
-  }
-
-  useEffect(() => {
-    const track = carouselRef.current;
-    if (!track) return;
-    let raf = 0;
-
-    const findNearestIndex = () => {
-      const nodes = track.querySelectorAll<HTMLElement>('[data-blossom-slide]');
-      if (!nodes.length) return 0;
-      const trackCenter = track.getBoundingClientRect().left + track.clientWidth / 2;
-      let bestIdx = 0;
-      let bestDist = Infinity;
-      nodes.forEach((node, idx) => {
-        const r = node.getBoundingClientRect();
-        const dist = Math.abs(r.left + r.width / 2 - trackCenter);
-        if (dist < bestDist) {
-          bestDist = dist;
-          bestIdx = idx;
-        }
-      });
-      return bestIdx;
-    };
-
-    const onScroll = () => {
-      if (!raf) {
-        raf = requestAnimationFrame(() => {
-          raf = 0;
-          const bestIdx = findNearestIndex();
-          setSlide((prev) => (prev === bestIdx ? prev : bestIdx));
-        });
-      }
-      if (dragStateRef.current.active || glideRafRef.current) return;
-      window.clearTimeout(settleTimerRef.current);
-      settleTimerRef.current = window.setTimeout(() => {
-        if (!dragStateRef.current.active && !glideRafRef.current) {
-          animateCarouselTo(findNearestIndex());
-        }
-      }, 150);
-    };
-
-    track.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      track.removeEventListener('scroll', onScroll);
-      if (raf) cancelAnimationFrame(raf);
-      if (glideRafRef.current) cancelAnimationFrame(glideRafRef.current);
-      window.clearTimeout(settleTimerRef.current);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [prefersReduced]);
-
   function updateTooltipCoords(clientX: number, clientY: number, snap = false) {
     const maxX = Math.max(16, window.innerWidth - 312);
     const maxY = Math.max(16, window.innerHeight - 168);
@@ -410,7 +256,11 @@ export function PortfolioSection({
   return (
     <section
       id="showcase"
-      className="relative isolate overflow-x-clip bg-[#111116] px-[16px] pt-[180px] pb-[180px] text-white lg:px-[80px] lg:pt-[260px] lg:pb-[260px]"
+      className={`relative isolate overflow-x-clip bg-[#111116] px-[16px] text-white lg:px-[80px] ${
+        headingAs === 'h1'
+          ? 'pt-[136px] pb-[120px] lg:pt-[160px] lg:pb-[160px]'
+          : 'pt-[72px] pb-[112px] lg:pt-[96px] lg:pb-[148px]'
+      }`}
     >
       <AmbientDarkBackdrop />
 
@@ -583,200 +433,6 @@ export function PortfolioSection({
             </Link>
           </div>
         ) : null}
-
-        <div
-          className="mx-auto w-full max-w-[1120px] pt-[32px]"
-          onKeyDown={(e) => {
-            if (e.key === 'ArrowLeft') {
-              e.preventDefault();
-              animateCarouselTo(slide - 1);
-            } else if (e.key === 'ArrowRight') {
-              e.preventDefault();
-              animateCarouselTo(slide + 1);
-            }
-          }}
-        >
-          <p className="mb-[16px] text-center font-mono text-caption-10 text-white/60 uppercase">
-            {copy.outcomesTitle}
-          </p>
-
-          <div
-            ref={carouselRef}
-            role="region"
-            aria-roledescription="carousel"
-            aria-label={copy.outcomesTitle}
-            tabIndex={0}
-            onDragStart={(e) => e.preventDefault()}
-            onPointerDown={(e) => {
-              if (e.pointerType !== 'mouse' || e.button !== 0 || !carouselRef.current) return;
-              if (glideRafRef.current) {
-                cancelAnimationFrame(glideRafRef.current);
-                glideRafRef.current = 0;
-              }
-              window.clearTimeout(settleTimerRef.current);
-              e.currentTarget.setPointerCapture(e.pointerId);
-              dragStateRef.current = {
-                active: true,
-                pointerId: e.pointerId,
-                startX: e.clientX,
-                startScrollLeft: carouselRef.current.scrollLeft,
-                lastX: e.clientX,
-                lastTime: performance.now(),
-                velocity: 0,
-                moved: false,
-                startSlide: slide,
-              };
-              setIsDraggingCarousel(true);
-            }}
-            onPointerMove={(e) => {
-              const d = dragStateRef.current;
-              const track = carouselRef.current;
-              if (!d.active || !track) return;
-              const now = performance.now();
-              const dt = Math.max(1, now - d.lastTime);
-              d.velocity = d.velocity * 0.55 + ((e.clientX - d.lastX) / dt) * 0.45;
-              d.lastX = e.clientX;
-              d.lastTime = now;
-              const dx = e.clientX - d.startX;
-              if (Math.abs(dx) > 4) d.moved = true;
-
-              const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
-              const rawTarget = d.startScrollLeft - dx;
-              if (rawTarget < 0) {
-                track.scrollLeft = 0;
-                const nextRubber = Math.min(54, Math.sqrt(-rawTarget) * 4.2);
-                rubberRef.current = nextRubber;
-                setRubberOffset(nextRubber);
-              } else if (rawTarget > maxScroll) {
-                track.scrollLeft = maxScroll;
-                const nextRubber = -Math.min(54, Math.sqrt(rawTarget - maxScroll) * 4.2);
-                rubberRef.current = nextRubber;
-                setRubberOffset(nextRubber);
-              } else {
-                track.scrollLeft = rawTarget;
-                if (rubberRef.current !== 0) {
-                  rubberRef.current = 0;
-                  setRubberOffset(0);
-                }
-              }
-            }}
-            onPointerUp={(e) => {
-              const d = dragStateRef.current;
-              const track = carouselRef.current;
-              if (!d.active || !track) return;
-              d.active = false;
-              setIsDraggingCarousel(false);
-              if (e.currentTarget.hasPointerCapture(d.pointerId)) {
-                e.currentTarget.releasePointerCapture(d.pointerId);
-              }
-              const totalDx = e.clientX - d.startX;
-              const firstSlide = track.querySelector<HTMLElement>('[data-blossom-slide]');
-              const cardSpan = firstSlide ? firstSlide.offsetWidth : track.clientWidth * 0.8;
-              const projected = track.scrollLeft - d.velocity * 220;
-              let targetIdx = d.startSlide;
-              let bestDist = Infinity;
-              OUTCOME_SLIDES.forEach((_, idx) => {
-                const dist = Math.abs(getSlideCenterScrollLeft(track, idx) - projected);
-                if (dist < bestDist) {
-                  bestDist = dist;
-                  targetIdx = idx;
-                }
-              });
-              if (targetIdx === d.startSlide) {
-                if (d.velocity < -0.25 || totalDx < -cardSpan * 0.14) {
-                  targetIdx = Math.min(OUTCOME_SLIDES.length - 1, d.startSlide + 1);
-                } else if (d.velocity > 0.25 || totalDx > cardSpan * 0.14) {
-                  targetIdx = Math.max(0, d.startSlide - 1);
-                }
-              }
-              animateCarouselTo(targetIdx);
-            }}
-            onPointerCancel={(e) => {
-              const d = dragStateRef.current;
-              if (!d.active) return;
-              d.active = false;
-              setIsDraggingCarousel(false);
-              if (e.currentTarget.hasPointerCapture(d.pointerId)) {
-                e.currentTarget.releasePointerCapture(d.pointerId);
-              }
-              animateCarouselTo(slide);
-            }}
-            className={`no-scrollbar relative flex touch-pan-y gap-[16px] overflow-x-auto rounded-[8px] py-[8px] outline-none select-none before:w-[4%] before:shrink-0 after:w-[4%] after:shrink-0 focus-visible:outline-1 focus-visible:outline-white/25 lg:gap-[24px] lg:before:w-[9%] lg:after:w-[9%] ${
-              isDraggingCarousel ? 'cursor-grabbing' : 'cursor-grab'
-            }`}
-          >
-            {OUTCOME_SLIDES.map((item, idx) => (
-              <div
-                key={item.project}
-                data-blossom-slide=""
-                aria-hidden={idx !== slide}
-                onClick={() => {
-                  if (!dragStateRef.current.moved && idx !== slide) animateCarouselTo(idx);
-                }}
-                style={{
-                  transform:
-                    rubberOffset !== 0
-                      ? `translate3d(${rubberOffset}px, 0, 0) scale(${idx === slide ? 1 : 0.975})`
-                      : `scale(${idx === slide ? 1 : 0.975})`,
-                  transition: isDraggingCarousel
-                    ? 'opacity 240ms ease-out'
-                    : 'transform 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease-out',
-                }}
-                className={`w-[92%] shrink-0 will-change-transform lg:w-[82%] ${
-                  idx === slide ? 'opacity-100' : 'opacity-45 hover:opacity-70'
-                }`}
-              >
-                <CheckerFrame innerClassName="flex min-h-[300px] flex-col justify-between gap-[24px] p-[24px] lg:min-h-[400px] lg:gap-[48px] lg:p-[48px]">
-                  <blockquote>
-                    <p className="text-body-30 lg:text-headline-10 font-normal text-white">
-                      “{item.quote[locale]}”
-                    </p>
-                  </blockquote>
-                  <div className="flex items-center gap-[16px]">
-                    <div className="flex h-[48px] w-[48px] shrink-0 items-center justify-center rounded-full bg-white/10 font-mono text-caption-20 font-semibold text-[#f4f4f7] ring-1 ring-white/15">
-                      {item.initials}
-                    </div>
-                    <div className="min-w-0 flex-1 font-mono text-caption-10 uppercase">
-                      <p className="truncate text-white">
-                        {item.project} — {item.metric}
-                      </p>
-                      <p className="truncate text-[#c4c7d4]/65">{item.role[locale]}</p>
-                    </div>
-                  </div>
-                </CheckerFrame>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-[36px] flex items-center justify-center gap-[16px] lg:mt-[48px]">
-            <button
-              type="button"
-              aria-label="Previous slide"
-              disabled={slide === 0}
-              onClick={() => animateCarouselTo(slide - 1)}
-              className="flex h-[44px] w-[44px] cursor-pointer items-center justify-center font-mono text-body-20 leading-none text-white/50 transition-colors hover:text-white disabled:cursor-not-allowed disabled:opacity-25"
-            >
-              [&lt;]
-            </button>
-            <p className="min-w-[56px] text-center font-mono text-caption-10 text-[#d8dae3] tabular-nums">
-              <span className="text-white">{String(slide + 1).padStart(2, '0')}</span>
-              <span className="px-[4px] text-white/30">/</span>
-              {String(OUTCOME_SLIDES.length).padStart(2, '0')}
-            </p>
-            <button
-              type="button"
-              aria-label="Next slide"
-              disabled={slide === OUTCOME_SLIDES.length - 1}
-              onClick={() => animateCarouselTo(slide + 1)}
-              className="flex h-[44px] w-[44px] cursor-pointer items-center justify-center font-mono text-body-20 leading-none text-white/50 transition-colors hover:text-white disabled:cursor-not-allowed disabled:opacity-25"
-            >
-              [&gt;]
-            </button>
-          </div>
-          <p aria-live="polite" className="sr-only">
-            Slide {slide + 1} of {OUTCOME_SLIDES.length}
-          </p>
-        </div>
       </div>
 
       <AnimatePresence>

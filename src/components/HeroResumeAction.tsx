@@ -13,9 +13,11 @@ import { openProfileReadme } from './ProfileReadmeModal';
 export function HeroResumeAction({
   locale,
   copy,
+  centered = true,
 }: {
   locale: Locale;
   copy: Messages['hero'];
+  centered?: boolean;
 }) {
   const [downloading, setDownloading] = useState(false);
 
@@ -34,7 +36,7 @@ export function HeroResumeAction({
 
   return (
     <div className="mt-[28px] space-y-[20px]">
-      <div className="flex flex-wrap items-center gap-[8px]">
+      <div className={`flex flex-wrap items-center gap-[8px] ${centered ? 'justify-center' : ''}`}>
         <SplitConnectorButton
           type="button"
           onClick={() => void generateResumePDF(locale, setDownloading)}
@@ -54,7 +56,7 @@ export function HeroResumeAction({
         </button>
       </div>
 
-      <div className="flex flex-wrap items-center gap-[8px]">
+      <div className={`flex flex-wrap items-center gap-[8px] ${centered ? 'justify-center' : ''}`}>
         {socials.map((item) => (
           <a
             key={item.label}
