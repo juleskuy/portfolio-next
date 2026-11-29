@@ -14,8 +14,9 @@ export interface Messages {
     statusTicker: string;
   };
   nav: {
+    about: string;
     experience: string;
-    repo: string;
+    toolkit: string;
     work: string;
     connect: string;
     archive: string;
@@ -24,6 +25,7 @@ export interface Messages {
     close: string;
   };
   hero: {
+    greeting: string;
     eyebrow: string;
     headline: string;
     subcopy: string;
@@ -33,14 +35,10 @@ export interface Messages {
     studioLink: string;
     scrollHint: string;
   };
-  impact: {
+  about: {
     eyebrow: string;
     heading: string;
-    subcopy: string;
-    odometerLabel: string;
-    receiptTitle: string;
-    receiptFooterLeft: string;
-    receiptFooterRight: string;
+    credentialTag: string;
   };
   experience: {
     eyebrow: string;
@@ -52,15 +50,6 @@ export interface Messages {
     toolkitHeading: string;
     toolkitSubcopy: string;
   };
-  repo: {
-    eyebrow: string;
-    heading: string;
-    subcopy: string;
-    hint: string;
-    searchFiles: string;
-    toggleTerminal: string;
-    commitGraph: string;
-  };
   showcase: {
     eyebrow: string;
     heading: string;
@@ -68,7 +57,6 @@ export interface Messages {
     allFilter: string;
     viewAll: string;
     backHome: string;
-    outcomesTitle: string;
   };
   connect: {
     eyebrow: string;
@@ -97,9 +85,6 @@ export interface Messages {
     subtitle: string;
   };
   footer: {
-    finalEyebrow: string;
-    finalHeadline: string;
-    finalCta: string;
     navigationLabel: string;
     directLabel: string;
     ecosystemLabel: string;

@@ -25,10 +25,10 @@ export interface ToolkitLayer {
   items: string[];
 }
 
-export interface CareerReceiptPhase {
-  group: string;
-  metric: string;
-  items: [string, string][];
+export interface AboutStat {
+  key: string;
+  value: string;
+  label: Record<Locale, string>;
 }
 
 export const PROFILE = {
@@ -296,78 +296,29 @@ export const TOOLKIT_LAYERS: ToolkitLayer[] = [
   },
 ];
 
-export function getCareerReceiptPhases(locale: Locale): CareerReceiptPhase[] {
-  if (locale === 'id') {
-    return [
-      {
-        group: '2014–2023 · FONDASI & AKADEMIK',
-        metric: 'S.KOM. UNIKOM',
-        items: [
-          ['SMKN 4 Bandung — Rekayasa Perangkat Lunak', '2014–2017'],
-          ['UNIKOM Bandung — Sarjana Komputer (S.Kom.)', '2019–2023'],
-        ],
-      },
-      {
-        group: '2020–2024 · PRODUKSI AWAL & KONTEN',
-        metric: '5.000+ /BLN',
-        items: [
-          ['PLN Kota Bandung — Optimasi Google Maps (-50% muat)', '2020'],
-          ['Apotikita & SpendSense — -65% latensi, 1.200+ MAU', '2022–2024'],
-          ['Jaeda Bandung — Strategi & Analitik Sosial', '2024'],
-        ],
-      },
-      {
-        group: '2025 · SISTEM SKALA BISNIS',
-        metric: '16 CABANG',
-        items: [
-          ['Rensa ID — Landing Page & Dashboard Vuex (<2 dtk)', '2025'],
-          ['Pancaran Kasih Abadi — PHP MVC 18 routes / 16 cabang', '2025'],
-        ],
-      },
-      {
-        group: '2026 · ARSITEKTUR & STUDIO',
-        metric: '100% UPTIME',
-        items: [
-          ['Rensa ID — 12–15 REST API & CMS Admin 8+ modul', '2026–KINI'],
-          ['JuleProd Studio — Edge Web App & Bilingual EN/ID', 'LIVE'],
-        ],
-      },
-    ];
-  }
-
-  return [
-    {
-      group: '2014–2023 · ACADEMIC FOUNDATION',
-      metric: 'S.KOM. UNIKOM',
-      items: [
-        ['SMKN 4 Bandung — Software Engineering (RPL)', '2014–2017'],
-        ['UNIKOM Bandung — Bachelor of Computer Science', '2019–2023'],
-      ],
+export const ABOUT_STATS: AboutStat[] = [
+  {
+    key: 'experience',
+    value: '4+',
+    label: {
+      en: 'Years Experience',
+      id: 'Tahun Pengalaman',
     },
-    {
-      group: '2020–2024 · EARLY PRODUCTION SYSTEMS',
-      metric: '5,000+ /MO',
-      items: [
-        ['PLN Kota Bandung — Google Maps optimization (-50% load)', '2020'],
-        ['Apotikita & SpendSense — -65% load, 1,200+ MAU', '2022–2024'],
-        ['Jaeda Bandung — Digital & Social Analytics', '2024'],
-      ],
+  },
+  {
+    key: 'projects',
+    value: '12+',
+    label: {
+      en: 'Shipped Projects',
+      id: 'Proyek Dirilis',
     },
-    {
-      group: '2025 · COMMERCIAL WEB PLATFORMS',
-      metric: '16 BRANCHES',
-      items: [
-        ['Rensa ID — Laravel Landing & Vuex Admin (<2s)', '2025'],
-        ['Pancaran Kasih Abadi — PHP MVC 18 routes / 16 branches', '2025'],
-      ],
+  },
+  {
+    key: 'technologies',
+    value: '15+',
+    label: {
+      en: 'Core Technologies',
+      id: 'Teknologi Inti',
     },
-    {
-      group: '2026 · EDGE & WEB SERVICES',
-      metric: '100% UPTIME',
-      items: [
-        ['Rensa ID — 12–15 REST APIs & 8-Module CMS', '2026–NOW'],
-        ['JuleProd Studio — Founder-Led Edge Engineering', 'LIVE'],
-      ],
-    },
-  ];
-}
+  },
+];

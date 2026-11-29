@@ -1,7 +1,12 @@
 import { describe, it, expect } from 'vitest';
 import projectsRaw from '@/content/projects.json';
-import { PROFILE, EXPERIENCES, EDUCATION, TOOLKIT_LAYERS, getCareerReceiptPhases } from '@/content/profile';
-import { REPO_SNAPSHOTS } from '@/content/repo-snapshots';
+import {
+  ABOUT_STATS,
+  EDUCATION,
+  EXPERIENCES,
+  PROFILE,
+  TOOLKIT_LAYERS,
+} from '@/content/profile';
 import { getDictionary } from '@/content/i18n';
 import { safeHref, SITE_URL, STUDIO_URL } from '@/lib/request-security';
 import { buildLocaleMetadata } from '@/lib/metadata';
@@ -24,12 +29,12 @@ describe('Juleskuy Portfolio Contracts', () => {
     expect(PROFILE.github).toBe('https://github.com/juleskuy');
   });
 
-  it('keeps complete career history (5 experiences, 2 education, 4 toolkit layers)', () => {
+  it('keeps complete career history (5 experiences, 2 education, 4 toolkit layers, 3 about stats)', () => {
     expect(EXPERIENCES).toHaveLength(5);
     expect(EDUCATION).toHaveLength(2);
     expect(TOOLKIT_LAYERS).toHaveLength(4);
-    expect(getCareerReceiptPhases('en')).toHaveLength(4);
-    expect(getCareerReceiptPhases('id')).toHaveLength(4);
+    expect(ABOUT_STATS).toHaveLength(3);
+    expect(ABOUT_STATS.map((s) => s.value)).toEqual(['4+', '12+', '15+']);
   });
 
   it('contains all 12 projects with valid safeHref targets and unique IDs', () => {
@@ -51,18 +56,17 @@ describe('Juleskuy Portfolio Contracts', () => {
     expect(safeHref('https://juleprod.cloud')).toBe('https://juleprod.cloud');
   });
 
-  it('enforces exact key parity between EN and ID dictionaries', () => {
+  it('enforces exact key parity and authentic nav/about shape between EN and ID dictionaries', () => {
     expect(isLocale('en')).toBe(true);
     expect(isLocale('id')).toBe(true);
     expect(isLocale('fr')).toBe(false);
-    const enKeys = collectKeys(getDictionary('en')).sort();
-    const idKeys = collectKeys(getDictionary('id')).sort();
-    expect(idKeys).toEqual(enKeys);
-  });
-
-  it('exposes dual repo snapshots with valid file entries', () => {
-    expect(REPO_SNAPSHOTS['portfolio-dossier'].files.length).toBeGreaterThanOrEqual(4);
-    expect(REPO_SNAPSHOTS['production-blueprints'].files.length).toBeGreaterThanOrEqual(4);
+    const en = getDictionary('en');
+    const id = getDictionary('id');
+    expect(collectKeys(id).sort()).toEqual(collectKeys(en).sort());
+    expect(en.nav).toHaveProperty('about');
+    expect(en.nav).toHaveProperty('toolkit');
+    expect(en).not.toHaveProperty('repo');
+    expect(en).not.toHaveProperty('impact');
   });
 
   it('builds valid locale metadata with hreflang alternates', () => {
