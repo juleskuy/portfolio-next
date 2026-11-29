@@ -2,7 +2,24 @@
 
 const SCRAMBLE_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/+#';
 
-export function OdometerText({ text }: { text: string }) {
+export function OdometerText({
+  text,
+  animate = true,
+}: {
+  text: string;
+  animate?: boolean;
+}) {
+  if (!animate) {
+    return (
+      <>
+        <span className="sr-only">{text}</span>
+        <span aria-hidden="true" className="inline-flex items-center">
+          {text}
+        </span>
+      </>
+    );
+  }
+
   return (
     <>
       <span className="sr-only">{text}</span>

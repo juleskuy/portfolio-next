@@ -109,6 +109,7 @@ export function EditorialFooter({
                   <li key={item.href}>
                     <Link
                       href={item.href}
+                      aria-label={item.label}
                       className="odometer-trigger inline-flex items-center gap-[8px]"
                     >
                       <OdometerText text={item.label} />
@@ -127,6 +128,7 @@ export function EditorialFooter({
                       href={item.href}
                       target={item.external ? '_blank' : undefined}
                       rel={item.external ? 'noreferrer' : undefined}
+                      aria-label={item.label}
                       className="odometer-trigger inline-flex items-center"
                     >
                       <OdometerText text={item.label} />
@@ -145,6 +147,7 @@ export function EditorialFooter({
                       href={item.href}
                       target="_blank"
                       rel="noreferrer"
+                      aria-label={item.label}
                       className="odometer-trigger inline-flex items-center"
                     >
                       <OdometerText text={item.label} />

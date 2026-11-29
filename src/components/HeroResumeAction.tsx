@@ -46,6 +46,7 @@ export function HeroResumeAction({
         />
         <button
           type="button"
+          aria-label={copy.quickBio}
           onClick={() => openProfileReadme()}
           className="odometer-trigger inline-flex h-[48px] cursor-pointer items-center justify-center rounded-[8px] bg-[#d8dae3] px-[20px] font-mono text-body-10 text-[#111116] uppercase transition-colors hover:bg-white lg:px-[24px]"
         >

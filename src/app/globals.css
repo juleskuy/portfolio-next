@@ -242,8 +242,8 @@ body {
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .odometer-trigger:hover,
-  .odometer-trigger:focus-visible {
+  .odometer-trigger:not(:disabled):not([aria-disabled='true']):hover,
+  .odometer-trigger:not(:disabled):not([aria-disabled='true']):focus-visible {
     --odometer-progress: 1;
   }
 }

@@ -280,6 +280,7 @@ export function ProfileReadmeModal({
                               href={STUDIO_URL}
                               target="_blank"
                               rel="noreferrer"
+                              aria-label="juleprod.cloud"
                               className="odometer-trigger inline-flex items-center gap-[6px] text-white underline decoration-dashed underline-offset-4"
                             >
                               <OdometerText text="juleprod.cloud" />
@@ -288,11 +289,21 @@ export function ProfileReadmeModal({
                             <button
                               type="button"
                               disabled={downloading}
+                              aria-label={
+                                downloading
+                                  ? locale === 'id'
+                                    ? 'Membuat PDF...'
+                                    : 'Generating...'
+                                  : locale === 'id'
+                                    ? 'Unduh CV PDF'
+                                    : 'Download CV PDF'
+                              }
                               onClick={() => void generateResumePDF(locale, setDownloading)}
                               className="odometer-trigger inline-flex cursor-pointer items-center gap-[8px] rounded-[4px] bg-[#d8dae3] px-[14px] py-[8px] font-semibold text-[#111116] transition-colors hover:bg-white disabled:opacity-60"
                             >
                               <FileDown className="h-[14px] w-[14px]" aria-hidden="true" />
                               <OdometerText
+                                animate={!downloading}
                                 text={
                                   downloading
                                     ? locale === 'id'

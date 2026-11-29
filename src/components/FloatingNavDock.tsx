@@ -150,6 +150,7 @@ export function FloatingNavDock({ locale, labels, statusTicker }: FloatingNavDoc
                     ) : null}
                     <Link
                       href={item.href}
+                      aria-label={item.label}
                       className={`odometer-trigger relative z-10 flex h-[30px] items-center px-[12px] whitespace-nowrap transition-colors duration-300 ${
                         isActive ? 'text-white' : 'text-white/60 hover:text-white'
                       }`}
@@ -165,6 +166,7 @@ export function FloatingNavDock({ locale, labels, statusTicker }: FloatingNavDoc
                   href={STUDIO_URL}
                   target="_blank"
                   rel="noreferrer"
+                  aria-label={labels.studio}
                   className="odometer-trigger relative z-10 flex h-[30px] items-center px-[12px] whitespace-nowrap text-[#9285ff] transition-colors duration-300 hover:text-white"
                 >
                   <OdometerText text={`${labels.studio} ↗`} />

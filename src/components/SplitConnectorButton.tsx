@@ -57,6 +57,7 @@ export function VerticalConnector({ width = 28 }: { width?: number }) {
 interface SplitConnectorButtonProps {
   leftText: string;
   rightText: string;
+  ariaLabel?: string;
   href?: string;
   external?: boolean;
   onClick?: () => void;
@@ -72,6 +73,7 @@ interface SplitConnectorButtonProps {
 export function SplitConnectorButton({
   leftText,
   rightText,
+  ariaLabel,
   href,
   external = false,
   onClick,
@@ -83,6 +85,7 @@ export function SplitConnectorButton({
   fullWidthMobile = false,
   fullWidth = false,
 }: SplitConnectorButtonProps) {
+  const resolvedLabel = ariaLabel ?? `${leftText} ${rightText}`.trim();
   const palette =
     variant === 'dark'
       ? '[&_[data-text]]:bg-[#111116] [&_[data-text]]:text-white [&_[data-connector]]:text-[#111116] hover:[&_[data-text]]:bg-black hover:[&_[data-connector]]:text-black'
@@ -98,7 +101,7 @@ export function SplitConnectorButton({
         data-text=""
         className="inline-flex h-[48px] items-center rounded-[8px] px-[20px] transition-colors lg:px-[24px]"
       >
-        <OdometerText text={leftText} />
+        <OdometerText text={leftText} animate={!disabled} />
       </span>
       <HorizontalConnector />
       <span
@@ -111,7 +114,7 @@ export function SplitConnectorButton({
               : ''
         }`}
       >
-        <OdometerText text={rightText} />
+        <OdometerText text={rightText} animate={!disabled} />
       </span>
       {pulseDot ? (
         <span
@@ -128,20 +131,32 @@ export function SplitConnectorButton({
   if (href) {
     if (external) {
       return (
-        <a href={href} target="_blank" rel="noreferrer" className={baseClass}>
+        <a
+          href={href}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={resolvedLabel}
+          className={baseClass}
+        >
           {inner}
         </a>
       );
     }
     return (
-      <Link href={href} className={baseClass}>
+      <Link href={href} aria-label={resolvedLabel} className={baseClass}>
         {inner}
       </Link>
     );
   }
 
   return (
-    <button type={type} onClick={onClick} disabled={disabled} className={baseClass}>
+    <button
+      type={type}
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={resolvedLabel}
+      className={baseClass}
+    >
       {inner}
     </button>
   );

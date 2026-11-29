@@ -937,39 +937,43 @@ export function RepoExplorerIDE({
                 : 'h-[82svh] min-h-[560px] lg:h-[calc(100svh-32px)]'
             }`}
           >
-            <div className="relative flex h-[48px] shrink-0 items-center justify-center border-b border-white/10 px-[12px] lg:h-[34px]">
-              <div className="absolute top-1/2 left-[8px] flex -translate-y-1/2 items-center gap-[4px]">
+            <div className="relative flex h-[48px] shrink-0 items-center justify-between gap-[6px] border-b border-white/10 px-[8px] lg:h-[34px] lg:justify-center lg:px-[12px]">
+              <div className="flex min-w-0 items-center gap-[4px] lg:absolute lg:top-1/2 lg:left-[8px] lg:-translate-y-1/2">
                 <button
                   type="button"
                   aria-label="Open files"
                   onClick={() => setMobileFilesOpen((v) => !v)}
-                  className="flex h-[32px] w-[32px] items-center justify-center rounded-[4px] text-white/75 hover:bg-white/10 hover:text-white lg:hidden"
+                  className="flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-[4px] text-white/75 hover:bg-white/10 hover:text-white lg:hidden"
                 >
                   <Folder className="h-[15px] w-[15px]" />
                 </button>
 
-                <div className="relative isolate flex items-center gap-[2px] rounded-[4px] bg-white/5 p-[2px]">
+                <div className="relative isolate flex min-w-0 items-center gap-[2px] rounded-[4px] bg-white/5 p-[2px]">
                   <button
                     type="button"
+                    aria-label="Portfolio Dossier"
                     onClick={() => switchEdition('portfolio-dossier')}
-                    className={`relative cursor-pointer rounded-[4px] px-[8px] py-[4px] font-mono text-caption-10 tracking-wide uppercase transition-colors lg:py-[2px] ${
+                    className={`relative cursor-pointer rounded-[4px] px-[7px] py-[4px] font-mono text-caption-10 tracking-wide whitespace-nowrap uppercase transition-colors sm:px-[8px] lg:py-[2px] ${
                       edition === 'portfolio-dossier'
                         ? 'bg-white/15 text-white'
                         : 'text-white/60 hover:text-white'
                     }`}
                   >
-                    Portfolio Dossier
+                    <span className="sm:hidden">Dossier</span>
+                    <span className="hidden sm:inline">Portfolio Dossier</span>
                   </button>
                   <button
                     type="button"
+                    aria-label="Production Stack"
                     onClick={() => switchEdition('production-blueprints')}
-                    className={`relative cursor-pointer rounded-[4px] px-[8px] py-[4px] font-mono text-caption-10 tracking-wide uppercase transition-colors lg:py-[2px] ${
+                    className={`relative cursor-pointer rounded-[4px] px-[7px] py-[4px] font-mono text-caption-10 tracking-wide whitespace-nowrap uppercase transition-colors sm:px-[8px] lg:py-[2px] ${
                       edition === 'production-blueprints'
                         ? 'bg-white/15 text-white'
                         : 'text-white/60 hover:text-white'
                     }`}
                   >
-                    Production Stack
+                    <span className="sm:hidden">Stack</span>
+                    <span className="hidden sm:inline">Production Stack</span>
                   </button>
                 </div>
               </div>
@@ -978,7 +982,7 @@ export function RepoExplorerIDE({
                 {copy.hint}
               </span>
 
-              <div className="absolute top-1/2 right-[8px] flex -translate-y-1/2 items-center gap-[4px]">
+              <div className="flex shrink-0 items-center gap-[4px] lg:absolute lg:top-1/2 lg:right-[8px] lg:-translate-y-1/2">
                 <button
                   type="button"
                   aria-label={terminalOpen ? 'Hide terminal' : 'Show terminal'}

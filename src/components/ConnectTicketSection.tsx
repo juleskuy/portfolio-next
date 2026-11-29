@@ -201,9 +201,9 @@ export function ConnectTicketSection({
               />
 
               <div className="space-y-[24px]">
-                <div className="flex items-center justify-between border-b border-dashed border-white/20 pb-[14px] font-mono text-caption-10 uppercase">
+                <div className="flex flex-wrap items-center justify-between gap-x-[12px] gap-y-[4px] border-b border-dashed border-white/20 pb-[14px] font-mono text-caption-10 uppercase">
                   <span className="text-[#9285ff]">{copy.rightHeader}</span>
-                  <span className="text-white/60">{copy.rightTag}</span>
+                  <span className="shrink-0 text-white/60">{copy.rightTag}</span>
                 </div>
 
                 <div className="space-y-[12px] rounded-[8px] border border-white/12 bg-white/[0.03] p-[18px]">
@@ -247,6 +247,9 @@ export function ConnectTicketSection({
               <div className="border-t border-dashed border-white/15 pt-[16px] font-mono text-ui text-white/60 uppercase">
                 <Link
                   href={`/${locale}/portfolio`}
+                  aria-label={
+                    locale === 'id' ? 'Lihat arsip 12 proyek' : 'Inspect all 12 projects'
+                  }
                   className="odometer-trigger inline-flex items-center gap-[6px] text-white underline decoration-dashed underline-offset-4 hover:text-[#9285ff]"
                 >
                   <OdometerText
