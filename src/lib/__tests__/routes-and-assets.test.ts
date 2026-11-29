@@ -39,4 +39,13 @@ describe('Static Export Routes & Public Assets', () => {
     const discordToken = fs.readFileSync(path.join(root, 'public/.well-known/discord'), 'utf8');
     expect(discordToken.trim()).toBe('dh=d0421b750641267f0d040a7f336a034ee3a5c6fe');
   });
+
+  it('excludes IDE shell and WebGL typography vortex modules while keeping authentic components', () => {
+    const root = process.cwd();
+    expect(fs.existsSync(path.join(root, 'src/components/RepoExplorerIDE.tsx'))).toBe(false);
+    expect(fs.existsSync(path.join(root, 'src/content/repo-snapshots.ts'))).toBe(false);
+    expect(fs.existsSync(path.join(root, 'src/components/TypographyVortexCanvas.tsx'))).toBe(false);
+    expect(fs.existsSync(path.join(root, 'src/components/HeroSection.tsx'))).toBe(true);
+    expect(fs.existsSync(path.join(root, 'src/components/AboutSection.tsx'))).toBe(true);
+  });
 });

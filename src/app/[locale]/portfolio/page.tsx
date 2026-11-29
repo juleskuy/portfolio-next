@@ -48,7 +48,7 @@ export default async function PortfolioArchivePage({
         title={m.readmeModal.title}
         subtitle={m.readmeModal.subtitle}
       />
-      <EditorialFooter locale={locale} copy={m.footer} />
+      <EditorialFooter locale={locale} copy={m.footer} aboveSurface="dark" />
     </div>
   );
 }
