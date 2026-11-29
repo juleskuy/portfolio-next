@@ -16,6 +16,18 @@ export interface ResumeSection {
   entries: ResumeEntry[];
 }
 
+export function sanitizePdfText(text: string): string {
+  return text
+    .replace(/→/g, '->')
+    .replace(/←/g, '<-')
+    .replace(/•/g, '-')
+    .replace(/[–—]/g, '-')
+    .replace(/[‘’]/g, "'")
+    .replace(/[“”]/g, '"')
+    .replace(/…/g, '...')
+    .replace(/[^\x20-\x7E\xA0-\xFF]/g, '');
+}
+
 export function buildResumeSections(locale: Locale): {
   header: {
     name: string;
@@ -103,22 +115,26 @@ export async function generateResumePDF(
     pdf.setTextColor(17, 17, 22);
     pdf.setFont('helvetica', 'bold');
     pdf.setFontSize(20);
-    pdf.text(header.name.toUpperCase(), marginX, y);
+    pdf.text(sanitizePdfText(header.name.toUpperCase()), marginX, y);
     y += 6.5;
 
     pdf.setTextColor(78, 59, 201);
     pdf.setFont('helvetica', 'bold');
     pdf.setFontSize(10.5);
-    pdf.text(header.title, marginX, y);
-    y += 5;
+    const titleLines = pdf.splitTextToSize(sanitizePdfText(header.title), contentW) as string[];
+    pdf.text(titleLines, marginX, y);
+    y += titleLines.length * 5;
 
     pdf.setTextColor(87, 90, 107);
     pdf.setFont('helvetica', 'normal');
     pdf.setFontSize(8.5);
-    pdf.text(header.contactLine, marginX, y);
-    y += 4;
-    pdf.text(header.linksLine, marginX, y);
-    y += 4;
+    const contactLines = pdf.splitTextToSize(sanitizePdfText(header.contactLine), contentW) as string[];
+    pdf.text(contactLines, marginX, y);
+    y += contactLines.length * 4;
+
+    const linkLines = pdf.splitTextToSize(sanitizePdfText(header.linksLine), contentW) as string[];
+    pdf.text(linkLines, marginX, y);
+    y += linkLines.length * 4;
 
     pdf.setDrawColor(17, 17, 22);
     pdf.setLineWidth(0.5);
@@ -130,7 +146,7 @@ export async function generateResumePDF(
       pdf.setTextColor(78, 59, 201);
       pdf.setFont('helvetica', 'bold');
       pdf.setFontSize(9.5);
-      pdf.text(section.heading, marginX, y);
+      pdf.text(sanitizePdfText(section.heading), marginX, y);
       y += 2;
 
       pdf.setDrawColor(208, 210, 220);
@@ -140,34 +156,48 @@ export async function generateResumePDF(
 
       for (const entry of section.entries) {
         if (entry.title) {
-          ensureSpace(10);
-          pdf.setTextColor(17, 17, 22);
+          const metaText = entry.meta ? sanitizePdfText(entry.meta) : '';
+          let metaWidth = 0;
+          if (metaText) {
+            pdf.setFont('helvetica', 'normal');
+            pdf.setFontSize(8.5);
+            metaWidth = pdf.getTextWidth(metaText) + 4;
+          }
+
+          const titleMaxW = Math.max(40, contentW - metaWidth);
           pdf.setFont('helvetica', 'bold');
           pdf.setFontSize(9.5);
-          pdf.text(entry.title, marginX, y);
+          const wrappedTitle = pdf.splitTextToSize(sanitizePdfText(entry.title), titleMaxW) as string[];
+          const neededHeight = Math.max(entry.subtitle ? 14 : 10, wrappedTitle.length * 4.2 + (entry.subtitle ? 6 : 2));
+          ensureSpace(neededHeight);
 
-          if (entry.meta) {
+          pdf.setTextColor(17, 17, 22);
+          pdf.text(wrappedTitle, marginX, y);
+
+          if (metaText) {
             pdf.setTextColor(87, 90, 107);
             pdf.setFont('helvetica', 'normal');
             pdf.setFontSize(8.5);
-            pdf.text(entry.meta, pageW - marginX, y, { align: 'right' });
+            pdf.text(metaText, pageW - marginX, y, { align: 'right' });
           }
-          y += 4.2;
+          y += wrappedTitle.length * 4.2;
         }
 
         if (entry.subtitle) {
           pdf.setTextColor(87, 90, 107);
           pdf.setFont('helvetica', 'bold');
           pdf.setFontSize(8.5);
-          pdf.text(entry.subtitle, marginX, y);
-          y += 4.2;
+          const wrappedSub = pdf.splitTextToSize(sanitizePdfText(entry.subtitle), contentW) as string[];
+          ensureSpace(Math.max(6, wrappedSub.length * 4.2 + 1.5));
+          pdf.text(wrappedSub, marginX, y);
+          y += wrappedSub.length * 4.2;
         }
 
         if (entry.text) {
           pdf.setTextColor(35, 38, 44);
           pdf.setFont('helvetica', 'normal');
           pdf.setFontSize(8.8);
-          const wrapped = pdf.splitTextToSize(entry.text, contentW) as string[];
+          const wrapped = pdf.splitTextToSize(sanitizePdfText(entry.text), contentW) as string[];
           ensureSpace(wrapped.length * 4 + 2);
           pdf.text(wrapped, marginX, y);
           y += wrapped.length * 4 + 1.5;
@@ -178,7 +208,7 @@ export async function generateResumePDF(
           pdf.setFont('helvetica', 'normal');
           pdf.setFontSize(8.6);
           for (const bullet of entry.bullets) {
-            const wrapped = pdf.splitTextToSize(`- ${bullet}`, contentW - 3) as string[];
+            const wrapped = pdf.splitTextToSize(`- ${sanitizePdfText(bullet)}`, contentW - 3) as string[];
             ensureSpace(wrapped.length * 3.9 + 1);
             pdf.text(wrapped, marginX + 2, y);
             y += wrapped.length * 3.9 + 0.8;
