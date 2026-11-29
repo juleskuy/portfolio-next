@@ -1,0 +1,42 @@
+import { describe, it, expect } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
+import sitemap from '@/app/sitemap';
+import robots from '@/app/robots';
+import { LOCALES } from '@/lib/i18n-types';
+
+describe('Static Export Routes & Public Assets', () => {
+  it('generates sitemap entries for all localized routes', () => {
+    const entries = sitemap();
+    const urls = entries.map((e) => e.url);
+    expect(urls).toContain('https://juleskuy.cloud/en');
+    expect(urls).toContain('https://juleskuy.cloud/id');
+    expect(urls).toContain('https://juleskuy.cloud/en/portfolio');
+    expect(urls).toContain('https://juleskuy.cloud/id/portfolio');
+    expect(LOCALES).toEqual(['en', 'id']);
+  });
+
+  it('configures robots.txt with juleskuy.cloud sitemap', () => {
+    const config = robots();
+    expect(config.sitemap).toBe('https://juleskuy.cloud/sitemap.xml');
+  });
+
+  it('preserves required public assets and Discord verification file', () => {
+    const root = process.cwd();
+    const required = [
+      'public/.well-known/discord',
+      'public/_headers',
+      'public/_redirects',
+      'public/site.webmanifest',
+      'public/favicon.ico',
+      'public/images/profile.png',
+      'public/images/projects/rensa-id.webp',
+      'public/images/projects/spendsense.webp',
+    ];
+    for (const rel of required) {
+      expect(fs.existsSync(path.join(root, rel))).toBe(true);
+    }
+    const discordToken = fs.readFileSync(path.join(root, 'public/.well-known/discord'), 'utf8');
+    expect(discordToken.trim()).toBe('dh=d0421b750641267f0d040a7f336a034ee3a5c6fe');
+  });
+});
