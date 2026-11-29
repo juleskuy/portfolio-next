@@ -1,0 +1,404 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-off-white: #f4f4f7;
+  --color-obsidian: #111116;
+  --color-black-deep: #000000;
+  --color-dark-grey: #575a6b;
+  --color-ghost-grey: #d8dae3;
+  --color-mid-grey: #c4c7d4;
+  --color-signal: #9285ff;
+
+  --color-bg: #f4f4f7;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #e7e8ee;
+  --color-border: #d0d2dc;
+  --color-border-input: #575a6b;
+  --color-text: #111116;
+  --color-text-muted: #575a6b;
+  --color-accent: #4e3bc9;
+  --color-accent-hover: #3f2eb0;
+  --color-on-accent: #ffffff;
+  --color-danger: #dc2626;
+  --color-success: #15803d;
+  --color-warning: #b45309;
+
+  --color-dark-bg: #111116;
+  --color-dark-surface: #1a1a22;
+  --color-dark-elevated: #24242f;
+  --color-dark-border: rgba(255, 255, 255, 0.14);
+  --color-dark-border-input: rgba(255, 255, 255, 0.25);
+  --color-dark-text: #ffffff;
+  --color-dark-text-muted: #d8dae3;
+  --color-dark-accent: #9285ff;
+  --color-on-dark-accent: #0e0e17;
+  --color-dark-danger: #f87171;
+  --color-dark-success: #4ade80;
+  --color-dark-warning: #fbbf24;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 9999px;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-dock: 0 10px 30px rgba(0, 0, 0, 0.4);
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.65);
+}
+
+:root {
+  color-scheme: light;
+  --ascii-transition-bg: #111116;
+  --ascii-transition-color: #f4f4f7;
+  --fluid-min-w: 375;
+  --fluid-max-w: 1600;
+  --fluid-slope: calc((100vw - 375px) / (1600 - 375));
+
+  --text-display-10: clamp(112px, calc(112px + (240 - 112) * var(--fluid-slope)), 240px);
+  --text-headline-20: clamp(38px, calc(38px + (76 - 38) * var(--fluid-slope)), 76px);
+  --text-headline-10: clamp(30px, calc(30px + (48 - 30) * var(--fluid-slope)), 48px);
+  --text-body-30: clamp(16px, calc(16px + (24 - 16) * var(--fluid-slope)), 24px);
+  --text-body-20: clamp(14px, calc(14px + (18 - 14) * var(--fluid-slope)), 18px);
+  --text-body-10: clamp(14px, calc(14px + (16 - 14) * var(--fluid-slope)), 16px);
+  --text-caption-20: clamp(13px, calc(13px + (15 - 13) * var(--fluid-slope)), 15px);
+  --text-caption-10: clamp(12px, calc(12px + (13 - 12) * var(--fluid-slope)), 13px);
+  --text-ui: 12px;
+  --text-ui-20: 16px;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #111116;
+  color: #111116;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+  scroll-behavior: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #111116;
+  color: #111116;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.text-display-10 {
+  font-size: var(--text-display-10);
+  line-height: 0.84;
+  letter-spacing: -0.045em;
+  font-weight: 500;
+}
+
+.text-headline-20 {
+  font-size: var(--text-headline-20);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+}
+
+.text-headline-10 {
+  font-size: var(--text-headline-10);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}
+
+.text-body-30 {
+  font-size: var(--text-body-30);
+  line-height: 1.25;
+}
+
+.text-body-20 {
+  font-size: var(--text-body-20);
+  line-height: 1.45;
+}
+
+.text-body-10 {
+  font-size: var(--text-body-10);
+  line-height: 1.45;
+}
+
+.text-caption-20 {
+  font-size: var(--text-caption-20);
+  line-height: 1.25;
+}
+
+.text-caption-10 {
+  font-size: var(--text-caption-10);
+  line-height: 1.25;
+}
+
+.text-ui {
+  font-size: var(--text-ui);
+  line-height: 1.25;
+}
+
+:focus-visible {
+  outline: 2px solid #9285ff;
+  outline-offset: 2px;
+}
+
+#repo-terminal-input:focus-visible {
+  outline: none;
+}
+
+.checker-frame {
+  background-color: #000000;
+  background-image: repeating-conic-gradient(
+    rgba(255, 255, 255, 0.22) 0% 25%,
+    transparent 0% 50%
+  );
+  background-size: 4px 4px;
+}
+
+.ticket-notches {
+  --notch: 12px;
+  --notch-stops: transparent calc(var(--notch) - 0.5px), black var(--notch);
+  -webkit-mask-image:
+    radial-gradient(circle at var(--notch-a, 0 100%), var(--notch-stops)),
+    radial-gradient(circle at var(--notch-b, 100% 100%), var(--notch-stops));
+  mask-image:
+    radial-gradient(circle at var(--notch-a, 0 100%), var(--notch-stops)),
+    radial-gradient(circle at var(--notch-b, 100% 100%), var(--notch-stops));
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+@media (min-width: 1024px) {
+  .ticket-notches {
+    --notch: 14px;
+  }
+}
+
+.ticket-notch-left {
+  --notch-a: 0 100%;
+  --notch-b: 100% 100%;
+}
+
+.ticket-notch-right {
+  --notch-a: 0 1px;
+  --notch-b: 100% 1px;
+}
+
+@media (min-width: 1024px) {
+  .ticket-notch-left {
+    --notch-a: 100% 0;
+    --notch-b: 100% 100%;
+  }
+
+  .ticket-notch-right {
+    --notch-a: 1px 0;
+    --notch-b: 1px 100%;
+  }
+}
+
+.ticket-perforation {
+  background: repeating-linear-gradient(
+    90deg,
+    currentColor 0 5px,
+    transparent 5px 10px
+  );
+}
+
+@media (min-width: 1024px) {
+  .ticket-perforation {
+    background: repeating-linear-gradient(
+      180deg,
+      currentColor 0 5px,
+      transparent 5px 10px
+    );
+  }
+}
+
+.odometer-trigger {
+  --odometer-progress: 0;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .odometer-trigger:hover,
+  .odometer-trigger:focus-visible {
+    --odometer-progress: 1;
+  }
+}
+
+.bios-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.16) 0px,
+    rgba(0, 0, 0, 0.16) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+@keyframes statusPing {
+  0% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  75%,
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+.animate-status-ping {
+  animation: statusPing 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes heroScrollCue {
+  0% {
+    inset: var(--ring-from);
+    opacity: var(--ring-from-opacity);
+  }
+  100% {
+    inset: var(--ring-to);
+    opacity: var(--ring-to-opacity);
+  }
+}
+
+.animate-hero-scroll-cue {
+  animation: heroScrollCue 1.8s linear infinite;
+}
+
+@keyframes minimapScan {
+  0% {
+    opacity: 1;
+    transform: translateY(-101%);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  38%,
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+@keyframes minimapScanCounter {
+  0% {
+    transform: translateY(101%);
+  }
+  30%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.animate-minimap-scan {
+  animation: minimapScan 5s ease-in-out infinite;
+}
+
+.animate-minimap-scan-counter {
+  animation: minimapScanCounter 5s ease-in-out infinite;
+}
+
+@keyframes cursorBlink {
+  0%,
+  49.9% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-cursor-blink {
+  animation: cursorBlink 0.9s steps(1, end) infinite;
+}
+
+@keyframes marqyL {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marqyL 22s linear infinite;
+}
+
+@keyframes ledgerSweep {
+  0% {
+    left: 2%;
+  }
+  50% {
+    left: 88%;
+  }
+  100% {
+    left: 2%;
+  }
+}
+
+.animate-ledger-sweep {
+  animation: ledgerSweep 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-status-ping,
+  .animate-hero-scroll-cue,
+  .animate-minimap-scan,
+  .animate-minimap-scan-counter,
+  .animate-cursor-blink,
+  .animate-ledger-sweep {
+    animation: none;
+  }
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+.scrollbar-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 4px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

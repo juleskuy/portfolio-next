@@ -1,0 +1,23 @@
+{
+  "name": "Zulfan Nurrahman (juleskuy)",
+  "short_name": "juleskuy",
+  "description": "Personal developer portfolio of Zulfan Nurrahman (juleskuy) — Full-Stack & Front-End Web Engineer in Bandung, Indonesia.",
+  "start_url": "/en",
+  "icons": [
+    {
+      "src": "/web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable any"
+    }
+  ],
+  "theme_color": "#111116",
+  "background_color": "#111116",
+  "display": "standalone"
+}
