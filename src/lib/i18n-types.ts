@@ -18,7 +18,6 @@ export interface Messages {
     toolkit: string;
     work: string;
     connect: string;
-    archive: string;
     studio: string;
     menu: string;
     close: string;

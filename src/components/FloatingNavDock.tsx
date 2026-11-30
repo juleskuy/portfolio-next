@@ -177,9 +177,9 @@ export function FloatingNavDock({ locale, labels, statusTicker }: FloatingNavDoc
     { label: labels.experience, href: `/${locale}#experience`, anchor: '#experience' },
     { label: labels.toolkit, href: `/${locale}#toolkit`, anchor: '#toolkit' },
     { label: labels.work, href: `/${locale}#showcase`, anchor: '#showcase' },
-    { label: labels.archive, href: `/${locale}/portfolio`, anchor: null },
   ];
 
+  const onPortfolioRoute = pathname.startsWith(`/${locale}/portfolio`);
   const compactCta = labels.connect;
   const slotShort = locale === 'id' ? 'Terbuka' : 'Open';
 
@@ -239,8 +239,8 @@ export function FloatingNavDock({ locale, labels, statusTicker }: FloatingNavDoc
             <ul className="relative flex items-center gap-[2px]">
               {links.map((item) => {
                 const isActive =
-                  (item.anchor !== null && activeAnchor === item.anchor) ||
-                  (!item.anchor && pathname.startsWith(item.href));
+                  activeAnchor === item.anchor ||
+                  (onPortfolioRoute && item.anchor === '#showcase');
                 return (
                   <li key={item.href} className="relative shrink-0">
                     {isActive ? (

@@ -97,8 +97,7 @@ describe('Juleskuy Portfolio Contracts', () => {
     expect(collectKeys(id).sort()).toEqual(collectKeys(en).sort());
     expect(en.nav).toHaveProperty('about');
     expect(en.nav).toHaveProperty('toolkit');
-    expect(en.nav.archive).toBe('10 Projects');
-    expect(id.nav.archive).toBe('10 Proyek');
+    expect(en.nav).not.toHaveProperty('archive');
     expect(en).not.toHaveProperty('repo');
     expect(en).not.toHaveProperty('impact');
   });

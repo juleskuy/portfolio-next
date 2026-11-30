@@ -14,7 +14,6 @@ export const idMessages: Messages = {
     toolkit: 'Keahlian',
     work: 'Proyek',
     connect: 'Kontak',
-    archive: '10 Proyek',
     studio: 'JuleProd',
     menu: 'Menu',
     close: 'Tutup',

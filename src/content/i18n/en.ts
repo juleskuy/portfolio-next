@@ -14,7 +14,6 @@ export const enMessages: Messages = {
     toolkit: 'Toolkit',
     work: 'Projects',
     connect: 'Contact',
-    archive: '10 Projects',
     studio: 'JuleProd',
     menu: 'Menu',
     close: 'Close',
