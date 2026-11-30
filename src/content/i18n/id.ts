@@ -6,7 +6,7 @@ export const idMessages: Messages = {
     role: 'Full-Stack Web Developer',
     location: 'Bandung, Jawa Barat, Indonesia',
     statusTicker:
-      'Zulfan Nurrahman · Terbuka untuk Peran Full-Stack & Freelance · Bandung, ID (WIB)',
+      'Zulfan Nurrahman · Terbuka untuk Peran Full-Stack & Proyek Terpilih · Bandung, ID (WIB)',
   },
   nav: {
     about: 'Tentang',
@@ -52,7 +52,7 @@ export const idMessages: Messages = {
     subcopy:
       'Aplikasi web full-stack, portal live, toko online interaktif, dan sistem operasional bisnis.',
     allFilter: 'Semua',
-    viewAll: 'Lihat semua proyek',
+    viewAll: 'Semua proyek',
     backHome: 'Kembali ke beranda portofolio',
   },
   connect: {
@@ -69,7 +69,7 @@ export const idMessages: Messages = {
     whatsappLabel: 'WhatsApp',
     locationLabel: 'Lokasi',
     availabilityLabel: 'Status',
-    availabilityValue: 'Tersedia untuk Peran Full-Stack & Freelance',
+    availabilityValue: 'Tersedia untuk Peran Full-Stack & Proyek Terpilih',
     resumeTitle: 'Resume Vektor Siap ATS (PDF)',
     resumeBody:
       'Unduh PDF A4 tajam yang dibuat langsung dari data karier, pendidikan, dan daftar proyek terverifikasi.',

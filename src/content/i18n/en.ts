@@ -6,7 +6,7 @@ export const enMessages: Messages = {
     role: 'Full-Stack Web Developer',
     location: 'Bandung, West Java, Indonesia',
     statusTicker:
-      'Zulfan Nurrahman · Available for Full-Stack Roles / Freelance · Bandung, ID (UTC+7)',
+      'Zulfan Nurrahman · Available for Full-Stack Roles & Select Projects · Bandung, ID (UTC+7)',
   },
   nav: {
     about: 'About',
@@ -52,7 +52,7 @@ export const enMessages: Messages = {
     subcopy:
       'Full-stack web apps, live portals, interactive commerce, and internal operations systems.',
     allFilter: 'All',
-    viewAll: 'View all projects',
+    viewAll: 'All projects',
     backHome: 'Back to portfolio home',
   },
   connect: {
@@ -69,7 +69,7 @@ export const enMessages: Messages = {
     whatsappLabel: 'WhatsApp',
     locationLabel: 'Location',
     availabilityLabel: 'Status',
-    availabilityValue: 'Available for Full-Stack Roles & Freelance',
+    availabilityValue: 'Available for Full-Stack Roles & Select Projects',
     resumeTitle: 'ATS-Ready Vector Resume (PDF)',
     resumeBody:
       'Export a crisp A4 PDF generated directly from verified career, education, and project records.',

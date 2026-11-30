@@ -69,8 +69,8 @@ export const EXPERIENCES: ExperienceItem[] = [
   {
     id: 'rensa-backend-2026',
     role: {
-      en: 'Backend & Web CMS Developer (Freelance)',
-      id: 'Backend & Web CMS Developer (Freelance)',
+      en: 'Backend & Web CMS Developer',
+      id: 'Backend & Web CMS Developer',
     },
     company: 'Rensa ID',
     location: 'Bandung',
@@ -96,8 +96,8 @@ export const EXPERIENCES: ExperienceItem[] = [
   {
     id: 'pancaran-kasih-2025',
     role: {
-      en: 'Full-Stack Web Developer (Freelance)',
-      id: 'Full-Stack Web Developer (Freelance)',
+      en: 'Full-Stack Web Developer',
+      id: 'Full-Stack Web Developer',
     },
     company: 'Pancaran Kasih Abadi',
     location: 'Bekasi',
@@ -123,8 +123,8 @@ export const EXPERIENCES: ExperienceItem[] = [
   {
     id: 'rensa-fullstack-2025',
     role: {
-      en: 'Full-Stack Web Developer (Freelance)',
-      id: 'Full-Stack Web Developer (Freelance)',
+      en: 'Full-Stack Web Developer',
+      id: 'Full-Stack Web Developer',
     },
     company: 'Rensa ID',
     location: 'Bandung',

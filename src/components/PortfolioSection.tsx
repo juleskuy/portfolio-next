@@ -512,7 +512,7 @@ export function PortfolioSection({
               href={`/${locale}/portfolio`}
               className="font-mono text-caption-20 text-[#d8dae3] uppercase underline decoration-dashed underline-offset-4 transition-colors hover:text-white"
             >
-              {copy.viewAll} ({PROJECTS.length}) →
+              {copy.viewAll} →
             </Link>
           </div>
         ) : !showLimit ? (

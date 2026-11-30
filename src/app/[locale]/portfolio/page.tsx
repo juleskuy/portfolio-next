@@ -18,11 +18,11 @@ export async function generateMetadata({
   return buildLocaleMetadata({
     locale,
     path: '/portfolio',
-    title: locale === 'id' ? 'Arsip Portofolio (10 Proyek)' : 'Portfolio Archive (10 Projects)',
+    title: locale === 'id' ? 'Semua Proyek' : 'All Projects',
     description:
       locale === 'id'
-        ? 'Seluruh 10 proyek aplikasi web, portal institusi, toko online, dan sistem operasional oleh Zulfan Nurrahman.'
-        : 'All 10 shipped web applications, institutional portals, storefronts, and operations systems by Zulfan Nurrahman.',
+        ? 'Kumpulan aplikasi web, portal institusi, toko online, dan sistem operasional oleh Zulfan Nurrahman.'
+        : 'Selected and archived web applications, institutional portals, storefronts, and operations systems by Zulfan Nurrahman.',
   });
 }
 

@@ -248,12 +248,12 @@ export function ConnectTicketSection({
                 <Link
                   href={`/${locale}/portfolio`}
                   aria-label={
-                    locale === 'id' ? 'Lihat arsip 10 proyek' : 'Inspect all 10 projects'
+                    locale === 'id' ? 'Lihat semua proyek' : 'View all projects'
                   }
                   className="odometer-trigger inline-flex items-center gap-[6px] text-white underline decoration-dashed underline-offset-4 hover:text-[#9285ff]"
                 >
                   <OdometerText
-                    text={locale === 'id' ? 'Lihat arsip 10 proyek →' : 'Inspect all 10 projects →'}
+                    text={locale === 'id' ? 'Lihat semua proyek →' : 'All projects →'}
                   />
                 </Link>
               </div>

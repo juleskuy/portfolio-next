@@ -51,12 +51,13 @@ describe('Juleskuy Portfolio Contracts', () => {
       id: getDictionary('id'),
     });
     expect(serialized).not.toMatch(/front[\s-]?end/i);
+    expect(serialized).not.toMatch(/freelance/i);
   });
 
-  it('contains all 10 curated projects with valid linkTypes, safeHref targets, and existing media assets', () => {
-    expect(projectsRaw.projects).toHaveLength(10);
+  it('contains curated projects with valid linkTypes, safeHref targets, and existing media assets', () => {
+    expect(projectsRaw.projects.length).toBeGreaterThanOrEqual(10);
     const ids = new Set(projectsRaw.projects.map((p) => p.id));
-    expect(ids.size).toBe(10);
+    expect(ids.size).toBe(projectsRaw.projects.length);
 
     const allowedLinkTypes = new Set(['client', 'live', 'app-store', 'demo', 'internal']);
 
@@ -106,8 +107,8 @@ describe('Juleskuy Portfolio Contracts', () => {
     const meta = buildLocaleMetadata({
       locale: 'id',
       path: '/portfolio',
-      title: 'Portofolio',
-      description: '10 proyek web pilihan.',
+      title: 'Semua Proyek',
+      description: 'Kumpulan proyek web oleh Zulfan Nurrahman.',
     });
     expect(meta.alternates?.canonical).toBe('https://juleskuy.cloud/id/portfolio');
     expect(meta.alternates?.languages?.en).toBe('https://juleskuy.cloud/en/portfolio');

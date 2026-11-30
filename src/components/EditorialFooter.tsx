@@ -29,7 +29,7 @@ export function EditorialFooter({
     { href: `/${locale}#about`, label: locale === 'id' ? 'Tentang' : 'About' },
     { href: `/${locale}#experience`, label: locale === 'id' ? 'Pengalaman' : 'Experience' },
     { href: `/${locale}#toolkit`, label: locale === 'id' ? 'Keahlian' : 'Toolkit' },
-    { href: `/${locale}/portfolio`, label: locale === 'id' ? '10 Proyek' : '10 Projects' },
+    { href: `/${locale}/portfolio`, label: locale === 'id' ? 'Semua Proyek' : 'All Projects' },
     { href: `/${locale}#connect`, label: locale === 'id' ? 'Kontak & CV' : 'Contact & CV' },
   ];
 
