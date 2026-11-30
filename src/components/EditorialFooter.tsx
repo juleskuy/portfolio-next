@@ -20,7 +20,7 @@ export function EditorialFooter({
 }) {
   useEffect(() => {
     console.log(
-      '%c Designed & Engineered by Zulfan Nurrahman — https://juleskuy.cloud ',
+      '%c Designed & Engineered by Zulfan Nurrahman - https://juleskuy.cloud ',
       'border:1px solid #9285ff;padding:6px 10px;border-radius:4px;font-size:12px;'
     );
   }, []);
@@ -148,7 +148,7 @@ export function EditorialFooter({
             <span suppressHydrationWarning className="inline-block w-[4ch] tabular-nums">
               {new Date().getFullYear()}
             </span>{' '}
-            Zulfan Nurrahman — Bandung, ID · {copy.replySla}
+            Zulfan Nurrahman - Bandung, ID · {copy.replySla}
           </p>
           <a
             href={STUDIO_URL}

@@ -26,7 +26,7 @@ export async function generateMetadata({
   return buildLocaleMetadata({
     locale,
     path: '',
-    title: `${PROFILE.name} — Full-Stack Web Developer`,
+    title: `${PROFILE.name} - Full-Stack Web Developer`,
     absoluteTitle: true,
     description: PROFILE.about[locale],
   });

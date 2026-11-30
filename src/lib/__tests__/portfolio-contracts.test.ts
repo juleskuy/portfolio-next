@@ -52,6 +52,7 @@ describe('Juleskuy Portfolio Contracts', () => {
     });
     expect(serialized).not.toMatch(/front[\s-]?end/i);
     expect(serialized).not.toMatch(/freelance/i);
+    expect(serialized).not.toMatch(/[—–―]/);
   });
 
   it('contains curated projects with valid linkTypes, safeHref targets, and existing media assets', () => {

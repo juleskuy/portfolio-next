@@ -74,19 +74,19 @@ export const EXPERIENCES: ExperienceItem[] = [
     },
     company: 'Rensa ID',
     location: 'Bandung',
-    period: { en: 'Jan 2026 – Present', id: 'Jan 2026 – Sekarang' },
+    period: { en: 'Jan 2026 - Present', id: 'Jan 2026 - Sekarang' },
     summary: {
       en: 'Architecting REST webservices and an 8+ module admin CMS powering the Rensa ID mobile and web ecosystem at 100% production uptime.',
       id: 'Merancang REST webservice dan admin CMS 8+ modul yang menopang ekosistem mobile dan web Rensa ID dengan 100% uptime produksi.',
     },
     deliverables: {
       en: [
-        'Architected 12–15 scalable REST API endpoints powering the Rensa ID mobile app.',
+        'Architected 12-15 scalable REST API endpoints powering the Rensa ID mobile app.',
         'Built a comprehensive Web CMS Admin panel for catalog, series, banners, and user orchestration.',
         'Designed normalized MySQL database schemas for seamless mobile-to-web synchronization.',
       ],
       id: [
-        'Merancang 12–15 endpoint REST API terstruktur untuk menopang aplikasi mobile Rensa ID.',
+        'Merancang 12-15 endpoint REST API terstruktur untuk menopang aplikasi mobile Rensa ID.',
         'Membangun Web CMS Admin panel lengkap untuk katalog, seri produk, banner, dan manajemen pengguna.',
         'Menyusun struktur database MySQL ternormalisasi demi sinkronisasi data web dan mobile yang stabil.',
       ],
@@ -101,7 +101,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     },
     company: 'Pancaran Kasih Abadi',
     location: 'Bekasi',
-    period: { en: 'Jul 2025 – Sep 2025', id: 'Jul 2025 – Sep 2025' },
+    period: { en: 'Jul 2025 - Sep 2025', id: 'Jul 2025 - Sep 2025' },
     summary: {
       en: 'Delivered a custom PHP MVC organizational platform (18 routes, 14 controllers, 11 models) serving 16 branches and 250+ sponsors.',
       id: 'Membangun platform organisasi berbasis PHP MVC custom (18 route, 14 controller, 11 model) untuk melayani 16 cabang dan 250+ sponsor.',
@@ -128,7 +128,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     },
     company: 'Rensa ID',
     location: 'Bandung',
-    period: { en: 'Apr 2025 – Sep 2025', id: 'Apr 2025 – Sep 2025' },
+    period: { en: 'Apr 2025 - Sep 2025', id: 'Apr 2025 - Sep 2025' },
     summary: {
       en: 'Shipped Rensa ID’s high-converting Laravel landing page and Vuex admin dashboard serving 1,500+ monthly visitors under 2s.',
       id: 'Merilis landing page Laravel Rensa ID dan dashboard admin Vuex untuk 1.500+ pengunjung/bulan dengan waktu muat di bawah 2 detik.',
@@ -155,7 +155,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     },
     company: 'Jaeda',
     location: 'Bandung',
-    period: { en: 'Apr 2024 – Aug 2024', id: 'Apr 2024 – Agu 2024' },
+    period: { en: 'Apr 2024 - Aug 2024', id: 'Apr 2024 - Agu 2024' },
     summary: {
       en: 'Directed digital content strategy, audience engagement analytics, and community growth campaigns.',
       id: 'Mengelola strategi konten digital, analitik keterlibatan audiens, dan kampanye pertumbuhan komunitas.',
@@ -180,7 +180,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     },
     company: 'PLN Kota Bandung',
     location: 'Bandung',
-    period: { en: 'Aug 2020 – Nov 2020', id: 'Agu 2020 – Nov 2020' },
+    period: { en: 'Aug 2020 - Nov 2020', id: 'Agu 2020 - Nov 2020' },
     summary: {
       en: 'Re-engineered Google Maps location finder UI for 5,000+ monthly visitors, cutting map initialization wait times by 50%.',
       id: 'Merancang ulang UI pencari lokasi Google Maps untuk 5.000+ pengunjung/bulan, memangkas waktu muat peta sebesar 50%.',
@@ -206,7 +206,7 @@ export const EDUCATION: EducationItem[] = [
       id: 'Sarjana Ilmu Komputer (S.Kom.)',
     },
     school: 'Universitas Komputer Indonesia (UNIKOM), Bandung',
-    period: '2019 – 2023',
+    period: '2019 - 2023',
     focus: {
       en: 'Software architecture, databases, web systems engineering, and algorithms.',
       id: 'Arsitektur perangkat lunak, basis data, rekayasa sistem web, dan algoritma.',
@@ -218,7 +218,7 @@ export const EDUCATION: EducationItem[] = [
       id: 'Rekayasa Perangkat Lunak (RPL)',
     },
     school: 'SMKN 4 Bandung, Bandung',
-    period: '2014 – 2017',
+    period: '2014 - 2017',
     focus: {
       en: 'Foundational web programming, relational databases, and MVC application craft.',
       id: 'Pemrograman web dasar, basis data relasional, dan pengembangan aplikasi MVC.',

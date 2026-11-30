@@ -109,8 +109,8 @@ export function ProfileReadmeModal({
       heading: locale === 'id' ? '001 / PROFIL PERSONAL' : '001 / PERSONAL PROFILE',
       body:
         locale === 'id'
-          ? 'Saya Zulfan Nurrahman (Jule) — Full-Stack Web Developer di Bandung (S.Kom., UNIKOM; alumni RPL SMKN 4 Bandung). Berpengalaman sejak 2020 merancang aplikasi web interaktif, sistem backend PHP/Laravel, REST API, serta arsitektur Next.js + TypeScript yang cepat dan terawat.'
-          : 'I am Zulfan Nurrahman (Jule) — a Bandung-based Full-Stack Web Developer (S.Kom., UNIKOM; SMKN 4 Bandung Software Engineering). Building full-stack Next.js + TypeScript web systems, Laravel/PHP backends, and REST APIs since 2020.',
+          ? 'Saya Zulfan Nurrahman (Jule) - Full-Stack Web Developer di Bandung (S.Kom., UNIKOM; alumni RPL SMKN 4 Bandung). Berpengalaman sejak 2020 merancang aplikasi web interaktif, sistem backend PHP/Laravel, REST API, serta arsitektur Next.js + TypeScript yang cepat dan terawat.'
+          : 'I am Zulfan Nurrahman (Jule) - a Bandung-based Full-Stack Web Developer (S.Kom., UNIKOM; SMKN 4 Bandung Software Engineering). Building full-stack Next.js + TypeScript web systems, Laravel/PHP backends, and REST APIs since 2020.',
     },
     {
       id: '002' as const,
@@ -118,8 +118,8 @@ export function ProfileReadmeModal({
       heading: locale === 'id' ? '002 / REKAM JEJAK NYATA' : '002 / PRODUCTION TRACK RECORD',
       body:
         locale === 'id'
-          ? 'Telah merilis 35+ proyek dan 12+ sistem produksi: website katalog & 12–15 REST API CMS 8+ modul Rensa ID (100% uptime), redesign portal Publikasi.in, toko drop Noir Studio & Passly di Cloudflare D1, purwarupa SMAN 23 Bandung, SpendSense (1.200+ MAU), platform 16 cabang Pancaran Kasih Abadi, hingga peta PLN Bandung.'
-          : 'Delivered 35+ projects and 12+ production systems: Rensa ID’s live catalog, 12–15 REST APIs & 8+ module CMS (100% uptime), Publikasi.in portal redesign, Noir Studio & Passly on Cloudflare D1, SMAN 23 Bandung prototype, SpendSense (1,200+ MAU), 16-branch Pancaran Kasih Abadi platform, and PLN Bandung Maps.',
+          ? 'Telah merilis 35+ proyek dan 12+ sistem produksi: website katalog & 12-15 REST API CMS 8+ modul Rensa ID (100% uptime), redesign portal Publikasi.in, toko drop Noir Studio & Passly di Cloudflare D1, purwarupa SMAN 23 Bandung, SpendSense (1.200+ MAU), platform 16 cabang Pancaran Kasih Abadi, hingga peta PLN Bandung.'
+          : 'Delivered 35+ projects and 12+ production systems: Rensa ID’s live catalog, 12-15 REST APIs & 8+ module CMS (100% uptime), Publikasi.in portal redesign, Noir Studio & Passly on Cloudflare D1, SMAN 23 Bandung prototype, SpendSense (1,200+ MAU), 16-branch Pancaran Kasih Abadi platform, and PLN Bandung Maps.',
     },
     {
       id: '003' as const,

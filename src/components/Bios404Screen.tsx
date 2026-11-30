@@ -172,32 +172,32 @@ export function Bios404Screen({
             </div>
           ) : (
             <div onClick={(e) => e.stopPropagation()} className="max-w-[540px] space-y-[8px]">
-              <div className="text-white">=== JULEBIOS BOOT MENU — SELECT ROUTE ===</div>
+              <div className="text-white">=== JULEBIOS BOOT MENU - SELECT ROUTE ===</div>
               <div className="h-[8px]" />
               <ul className="space-y-[6px] text-[#54fcfc]">
                 <li>
                   <Link href={`/${locale}`} onClick={() => onReboot?.()} className="underline hover:text-white">
-                    1. /{locale} — Portfolio Home
+                    1. /{locale} - Portfolio Home
                   </Link>
                 </li>
                 <li>
                   <Link href={`/${locale}/portfolio`} onClick={() => onReboot?.()} className="underline hover:text-white">
-                    2. /{locale}/portfolio — All 12 Shipped Projects
+                    2. /{locale}/portfolio - All Projects
                   </Link>
                 </li>
                 <li>
                   <Link href={`/${locale}#experience`} onClick={() => onReboot?.()} className="underline hover:text-white">
-                    3. /{locale}#experience — Work Experience &amp; Toolkit
+                    3. /{locale}#experience - Work Experience &amp; Toolkit
                   </Link>
                 </li>
                 <li>
                   <Link href={`/${locale}#connect`} onClick={() => onReboot?.()} className="underline hover:text-white">
-                    4. /{locale}#connect — Contact &amp; Resume PDF
+                    4. /{locale}#connect - Contact &amp; Resume PDF
                   </Link>
                 </li>
                 <li>
                   <a href={STUDIO_URL} target="_blank" rel="noreferrer" className="underline hover:text-white">
-                    5. juleprod.cloud — Founder-Led Web Studio
+                    5. juleprod.cloud - Founder-Led Web Studio
                   </a>
                 </li>
               </ul>
@@ -224,7 +224,7 @@ export function Bios404Screen({
           onClick={handleReboot}
           className="flex cursor-pointer items-center gap-[8px] text-left hover:underline"
         >
-          <span>{mode === 'post' ? 'Press any key to reboot' : 'Halted — click to reboot'}</span>
+          <span>{mode === 'post' ? 'Press any key to reboot' : 'Halted - click to reboot'}</span>
           <span
             aria-hidden="true"
             className="animate-cursor-blink inline-block h-[14px] w-[8px] bg-[#000080] align-middle"
