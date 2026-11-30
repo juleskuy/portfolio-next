@@ -73,7 +73,7 @@ export default async function HomePage({
   };
 
   return (
-    <div className="flex min-h-svh flex-col bg-[#111116]">
+    <div className="flex min-h-svh flex-col overflow-x-clip bg-[#111116]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -95,7 +95,7 @@ export default async function HomePage({
 
         <ExperienceToolkitSection locale={locale} copy={m.experience} />
 
-        <PortfolioSection locale={locale} copy={m.showcase} showLimit={6} />
+        <PortfolioSection locale={locale} copy={m.showcase} showLimit={6} bottomSeam />
 
         <div className="pointer-events-none relative z-20 -mt-[140px] -mb-px lg:-mt-[220px]">
           <SeamTransition from="transparent" to="light" />

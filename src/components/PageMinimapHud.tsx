@@ -2,33 +2,52 @@
 
 import { useEffect, useRef } from 'react';
 
+/**
+ * Concept 05 live DOM minimap reticle with Electric Iris corner ticks and scroll percentage telemetry.
+ */
 export function PageMinimapHud() {
   const baseCanvasRef = useRef<HTMLCanvasElement>(null);
   const scanCanvasRef = useRef<HTMLCanvasElement>(null);
   const baseWrapRef = useRef<HTMLDivElement>(null);
   const scanWrapRef = useRef<HTMLDivElement>(null);
   const viewportBoxRef = useRef<HTMLDivElement>(null);
+  const pctTextRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     let paintTimer = 0;
     let scrollRaf = 0;
-    let mapHeight = 140;
+    let mapHeight = 168;
     let maxScroll = 1;
     let lastDocW = 0;
     let lastDocH = 0;
+    let lastPct = -1;
+
+    const hudHeight = 168;
+    const viewportRectH = 26;
 
     const syncTransform = () => {
       scrollRaf = 0;
+      if (window.innerWidth < 1280) return;
       const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-      const hudHeight = 54;
       const maxOffset = Math.max(0, mapHeight - hudHeight);
       const ty = `translate3d(0px, ${(-(ratio * maxOffset)).toFixed(1)}px, 0px)`;
       if (baseWrapRef.current) baseWrapRef.current.style.transform = ty;
       if (scanWrapRef.current) scanWrapRef.current.style.transform = ty;
-      if (viewportBoxRef.current) viewportBoxRef.current.style.top = `${(3 + ratio * 30).toFixed(1)}px`;
+      if (viewportBoxRef.current) {
+        const travel = hudHeight - viewportRectH - 4;
+        viewportBoxRef.current.style.transform = `translate3d(0px, ${(ratio * travel).toFixed(1)}px, 0px)`;
+      }
+      const pct = Math.round(ratio * 100);
+      if (pct !== lastPct) {
+        lastPct = pct;
+        if (pctTextRef.current) {
+          pctTextRef.current.textContent = `${String(pct).padStart(2, '0')}%`;
+        }
+      }
     };
 
     const paintMinimap = (force = false) => {
+      if (window.innerWidth < 1280) return;
       const baseCanvas = baseCanvasRef.current;
       const scanCanvas = scanCanvasRef.current;
       if (!baseCanvas || !scanCanvas) return;
@@ -44,9 +63,9 @@ export function PageMinimapHud() {
       lastDocW = docW;
       lastDocH = docH;
 
-      const mapW = 96;
+      const mapW = 44;
       const scale = mapW / docW;
-      const scaledH = Math.min(1400, Math.max(54, Math.round(docH * scale)));
+      const scaledH = Math.min(720, Math.max(hudHeight, Math.round(docH * scale * 1.35)));
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       mapHeight = scaledH;
 
@@ -64,9 +83,9 @@ export function PageMinimapHud() {
       bCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      bCtx.fillStyle = '#1a1a22';
+      bCtx.fillStyle = '#14141d';
       bCtx.fillRect(0, 0, mapW, scaledH);
-      sCtx.fillStyle = '#24242f';
+      sCtx.fillStyle = '#1f1f2d';
       sCtx.fillRect(0, 0, mapW, scaledH);
 
       const scrollY = window.scrollY;
@@ -84,7 +103,7 @@ export function PageMinimapHud() {
         const y = Math.max(0, (rect.top + scrollY) * yScale);
         const h = Math.max(1, rect.height * yScale);
         if (lum > 0.5) {
-          bCtx.fillStyle = 'rgba(244, 244, 247, 0.22)';
+          bCtx.fillStyle = 'rgba(244, 244, 247, 0.2)';
           sCtx.fillStyle = 'rgba(244, 244, 247, 0.42)';
           bCtx.fillRect(0, y, mapW, h);
           sCtx.fillRect(0, y, mapW, h);
@@ -103,21 +122,21 @@ export function PageMinimapHud() {
         const tag = el.tagName;
         const x = Math.max(1, rect.left * scale);
         const y = Math.max(0, (rect.top + scrollY) * yScale);
-        const w = Math.max(2, Math.min(mapW - x - 1, rect.width * scale));
-        const h = Math.max(1.2, Math.min(28, rect.height * yScale));
+        const w = Math.max(1.5, Math.min(mapW - x - 1, rect.width * scale));
+        const h = Math.max(1.2, Math.min(24, rect.height * yScale));
 
         if (tag === 'H1' || tag === 'H2' || tag === 'H3') {
-          bCtx.fillStyle = 'rgba(244, 244, 247, 0.48)';
-          sCtx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+          bCtx.fillStyle = 'rgba(244, 244, 247, 0.52)';
+          sCtx.fillStyle = 'rgba(255, 255, 255, 0.92)';
         } else if (tag === 'BUTTON') {
-          bCtx.fillStyle = 'rgba(146, 133, 255, 0.36)';
+          bCtx.fillStyle = 'rgba(146, 133, 255, 0.42)';
           sCtx.fillStyle = 'rgba(146, 133, 255, 0.95)';
         } else if (tag === 'FIGURE' || tag === 'IMG' || tag === 'PRE') {
-          bCtx.fillStyle = 'rgba(244, 244, 247, 0.18)';
-          sCtx.fillStyle = 'rgba(244, 244, 247, 0.46)';
+          bCtx.fillStyle = 'rgba(244, 244, 247, 0.2)';
+          sCtx.fillStyle = 'rgba(244, 244, 247, 0.48)';
         } else {
           bCtx.fillStyle = 'rgba(255, 255, 255, 0.16)';
-          sCtx.fillStyle = 'rgba(244, 244, 247, 0.45)';
+          sCtx.fillStyle = 'rgba(244, 244, 247, 0.44)';
         }
 
         bCtx.fillRect(x, y, w, h);
@@ -137,7 +156,10 @@ export function PageMinimapHud() {
     };
 
     schedulePaint(80, true);
-    const ro = new ResizeObserver(() => schedulePaint(450, false));
+
+    const ro = new ResizeObserver(() => {
+      schedulePaint(450, false);
+    });
     ro.observe(document.body);
 
     const onResize = () => schedulePaint(250, true);
@@ -155,9 +177,16 @@ export function PageMinimapHud() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed top-[16px] right-[16px] z-30 hidden aspect-video h-[54px] transition-all duration-300 lg:block"
+      className="pointer-events-none fixed top-1/2 right-[12px] z-30 hidden -translate-y-1/2 flex-col items-center gap-[5px] xl:flex"
     >
-      <div className="relative h-full w-full overflow-hidden rounded-[3px] bg-[#111116]/92 ring-1 ring-white/15 ring-inset">
+      <span className="rounded-[4px] border border-[#9285ff]/60 bg-[#171722]/96 px-[6px] py-[2px] font-mono text-[9px] font-bold tracking-wider text-[#b7adff] shadow-[0_4px_14px_rgba(0,0,0,0.45)]">
+        {'//J'}
+      </span>
+
+      <div className="relative h-[168px] w-[44px] overflow-hidden rounded-[6px] border border-[#9285ff]/60 bg-[#171722]/96 ring-1 ring-white/10 ring-inset shadow-[0_12px_30px_rgba(0,0,0,0.58),0_0_20px_-6px_rgba(146,133,255,0.4)]">
+        <span className="pointer-events-none absolute top-0 left-0 z-20 h-[7px] w-[7px] border-t-2 border-l-2 border-[#9285ff]" />
+        <span className="pointer-events-none absolute right-0 bottom-0 z-20 h-[7px] w-[7px] border-r-2 border-b-2 border-[#9285ff]" />
+
         <div
           ref={baseWrapRef}
           className="absolute top-0 left-0 will-change-transform"
@@ -168,16 +197,16 @@ export function PageMinimapHud() {
 
         <div
           ref={viewportBoxRef}
-          className="absolute inset-x-[2px] h-[14px] rounded-[2px] border border-white/40 bg-white/5"
-          style={{ top: '3px' }}
+          className="absolute inset-x-[2px] top-[2px] h-[26px] rounded-[2px] border border-[#9285ff]/85 bg-[#9285ff]/14 will-change-transform"
+          style={{ transform: 'translate3d(0px, 0px, 0px)' }}
         />
 
         <div className="animate-minimap-scan absolute inset-0 overflow-hidden motion-reduce:hidden">
           <div
             className="absolute inset-0"
             style={{
-              WebkitMaskImage: 'linear-gradient(to top, black, transparent 60%)',
-              maskImage: 'linear-gradient(to top, black, transparent 60%)',
+              WebkitMaskImage: 'linear-gradient(to top, black, transparent 58%)',
+              maskImage: 'linear-gradient(to top, black, transparent 58%)',
             }}
           >
             <div className="animate-minimap-scan-counter absolute inset-0">
@@ -190,12 +219,17 @@ export function PageMinimapHud() {
               </div>
             </div>
           </div>
-          <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent to-[#9285ff]/25" />
+          <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent to-[#9285ff]/25" />
           <div className="absolute inset-x-0 bottom-0 h-px bg-[#9285ff]" />
-          <div className="absolute -bottom-[2px] -left-[2px] h-[4px] w-[4px] rounded-full bg-[#9285ff]" />
-          <div className="absolute -right-[2px] -bottom-[2px] h-[4px] w-[4px] rounded-full bg-[#9285ff]" />
         </div>
       </div>
+
+      <span
+        ref={pctTextRef}
+        className="rounded-[4px] border border-[#9285ff]/45 bg-[#171722]/96 px-[6px] py-[2px] font-mono text-[9px] font-bold tracking-wider text-white tabular-nums shadow-[0_4px_14px_rgba(0,0,0,0.45)]"
+      >
+        00%
+      </span>
     </div>
   );
 }

@@ -14,7 +14,7 @@ export const idMessages: Messages = {
     toolkit: 'Keahlian',
     work: 'Proyek',
     connect: 'Kontak',
-    archive: '12 Proyek',
+    archive: '10 Proyek',
     studio: 'JuleProd',
     menu: 'Menu',
     close: 'Tutup',
@@ -51,7 +51,7 @@ export const idMessages: Messages = {
     eyebrow: '004 / Proyek Pilihan',
     heading: 'Karya pilihan yang berjalan di produksi.',
     subcopy:
-      'Aplikasi web full-stack, landing page, webservice REST, bot AI, dan proyek browser interaktif.',
+      'Aplikasi web full-stack, portal live, toko online interaktif, dan sistem operasional bisnis.',
     allFilter: 'Semua',
     viewAll: 'Lihat semua proyek',
     backHome: 'Kembali ke beranda portofolio',

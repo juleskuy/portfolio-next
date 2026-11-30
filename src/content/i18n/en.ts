@@ -14,7 +14,7 @@ export const enMessages: Messages = {
     toolkit: 'Toolkit',
     work: 'Projects',
     connect: 'Contact',
-    archive: '12 Projects',
+    archive: '10 Projects',
     studio: 'JuleProd',
     menu: 'Menu',
     close: 'Close',
@@ -51,7 +51,7 @@ export const enMessages: Messages = {
     eyebrow: '004 / Featured Projects',
     heading: 'Selected works built for production.',
     subcopy:
-      'Full-stack web apps, landing pages, REST webservices, AI bots, and interactive browser builds.',
+      'Full-stack web apps, live portals, interactive commerce, and internal operations systems.',
     allFilter: 'All',
     viewAll: 'View all projects',
     backHome: 'Back to portfolio home',

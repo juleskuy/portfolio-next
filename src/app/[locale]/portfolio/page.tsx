@@ -18,11 +18,11 @@ export async function generateMetadata({
   return buildLocaleMetadata({
     locale,
     path: '/portfolio',
-    title: locale === 'id' ? 'Arsip Portofolio (12 Proyek)' : 'Portfolio Archive (12 Projects)',
+    title: locale === 'id' ? 'Arsip Portofolio (10 Proyek)' : 'Portfolio Archive (10 Projects)',
     description:
       locale === 'id'
-        ? 'Seluruh 12 proyek aplikasi web, landing page, CMS, bot AI, dan aplikasi browser oleh Zulfan Nurrahman (juleskuy).'
-        : 'All 12 shipped web applications, landing pages, CMS platforms, AI bots, and browser projects by Zulfan Nurrahman (juleskuy).',
+        ? 'Seluruh 10 proyek aplikasi web, portal institusi, toko online, dan sistem operasional oleh Zulfan Nurrahman (juleskuy).'
+        : 'All 10 shipped web applications, institutional portals, storefronts, and operations systems by Zulfan Nurrahman (juleskuy).',
   });
 }
 
@@ -36,10 +36,10 @@ export default async function PortfolioArchivePage({
   const m = getDictionary(locale);
 
   return (
-    <div className="min-h-svh bg-[#111116] text-white">
+    <div className="min-h-svh overflow-x-clip bg-[#111116] text-white">
       <FloatingNavDock locale={locale} labels={m.nav} statusTicker={m.brand.statusTicker} />
       <main id="main-content">
-        <PortfolioSection locale={locale} copy={m.showcase} headingAs="h1" />
+        <PortfolioSection locale={locale} copy={m.showcase} headingAs="h1" bottomSeam />
       </main>
       <PageMinimapHud />
       <ProfileReadmeModal

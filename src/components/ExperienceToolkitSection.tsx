@@ -17,12 +17,15 @@ export function ExperienceToolkitSection({
   return (
     <section
       id="experience"
-      className="relative isolate scroll-mt-[72px] bg-[#111116] px-[16px] pt-[180px] pb-[72px] text-white lg:px-[80px] lg:pt-[260px] lg:pb-[96px]"
+      className="relative isolate scroll-mt-[72px] overflow-x-clip bg-[#111116] px-[16px] pt-[180px] pb-[72px] text-white lg:px-[80px] lg:pt-[260px] lg:pb-[96px]"
     >
       <AmbientDarkBackdrop interactive centerPiece="logo3d" />
 
       <div className="pointer-events-none mx-auto grid max-w-[1440px] grid-cols-1 gap-[16px] lg:grid-cols-12">
-        <div className="pointer-events-auto flex flex-col gap-[24px] lg:col-span-5">
+        <div
+          data-ascii-quiet=""
+          className="pointer-events-auto flex flex-col gap-[24px] lg:col-span-5"
+        >
           <p className="font-mono text-caption-10 text-white/60 uppercase">{copy.eyebrow}</p>
           <SplitLineReveal
             as="h2"
@@ -32,7 +35,14 @@ export function ExperienceToolkitSection({
           <p className="text-body-20 text-[#d8dae3]">{copy.subcopy}</p>
         </div>
 
-        {/* Left-half staircase work & education list (right half open for interactive 3D ASCII J) */}
+        {/* Dedicated right-column ASCII 3D //J stage */}
+        <div
+          data-ascii-stage=""
+          aria-hidden="true"
+          className="hidden lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 lg:block"
+        />
+
+        {/* Left-half staircase work & education list (right half open for interactive 3D ASCII //J) */}
         <ol className="col-span-1 mt-[56px] flex flex-col gap-[48px] lg:col-span-6 lg:col-start-1 lg:mt-[80px] lg:gap-[56px]">
           {EXPERIENCES.map((exp, idx) => (
             <StaircaseRevealItem
@@ -42,6 +52,7 @@ export function ExperienceToolkitSection({
                 staircaseOffsets[idx % staircaseOffsets.length]
               }`}
             >
+              <div data-ascii-quiet="" className="flex flex-col gap-[10px]">
               <div className="flex flex-wrap items-baseline justify-between gap-[8px] border-b border-dashed border-white/15 pb-[10px]">
                 <h3 className="font-mono text-caption-20 font-medium text-white uppercase">
                   <span className="text-white/60">{String(idx + 1).padStart(3, '0')} / </span>
@@ -70,12 +81,16 @@ export function ExperienceToolkitSection({
                   </span>
                 ))}
               </div>
+              </div>
             </StaircaseRevealItem>
           ))}
         </ol>
 
         {/* Education credentials strip */}
-        <div className="pointer-events-auto col-span-1 mt-[64px] space-y-[20px] border-t border-white/15 pt-[48px] lg:col-span-12">
+        <div
+          data-ascii-quiet=""
+          className="pointer-events-auto col-span-1 mt-[64px] space-y-[20px] border-t border-white/15 pt-[48px] lg:col-span-12"
+        >
           <div className="flex items-center gap-[10px]">
             <GraduationCap className="h-[18px] w-[18px] text-[#9285ff]" aria-hidden="true" />
             <h3 className="font-mono text-caption-20 font-semibold text-white uppercase">
@@ -101,6 +116,7 @@ export function ExperienceToolkitSection({
         {/* 4-column Technical Toolkit Matrix inside CheckerFrame */}
         <div
           id="toolkit"
+          data-ascii-quiet=""
           className="pointer-events-auto col-span-1 mt-[64px] scroll-mt-[88px] space-y-[28px] border-t border-white/15 pt-[48px] lg:col-span-12"
         >
           <div className="grid grid-cols-1 gap-[16px] lg:grid-cols-12 lg:items-end">

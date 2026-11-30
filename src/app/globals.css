@@ -151,61 +151,70 @@ body {
   outline-offset: 2px;
 }
 
+/* 11deg Diagonal Architectural Slash-Hatch Outer Bezel (matching //J BrandMark slant) */
 .checker-frame {
-  background-color: #000000;
-  background-image: repeating-conic-gradient(
-    rgba(255, 255, 255, 0.22) 0% 25%,
-    transparent 0% 50%
+  background-color: #09090f;
+  background-image: repeating-linear-gradient(
+    101deg,
+    rgba(146, 133, 255, 0.28) 0px,
+    rgba(146, 133, 255, 0.28) 1px,
+    transparent 1px,
+    transparent 5px,
+    rgba(244, 244, 247, 0.14) 5px,
+    rgba(244, 244, 247, 0.14) 6px,
+    transparent 6px,
+    transparent 11px
   );
-  background-size: 4px 4px;
 }
 
+/* Chamfered 45deg Diamond Architectural Ticket Notches */
 .ticket-notches {
-  --notch: 12px;
-  --notch-stops: transparent calc(var(--notch) - 0.5px), black var(--notch);
+  --notch: 11px;
+  --notch-angle-a: 45deg;
+  --notch-angle-b: -45deg;
   -webkit-mask-image:
-    radial-gradient(circle at var(--notch-a, 0 100%), var(--notch-stops)),
-    radial-gradient(circle at var(--notch-b, 100% 100%), var(--notch-stops));
+    linear-gradient(var(--notch-angle-a), transparent var(--notch), black calc(var(--notch) + 0.5px)),
+    linear-gradient(var(--notch-angle-b), transparent var(--notch), black calc(var(--notch) + 0.5px));
   mask-image:
-    radial-gradient(circle at var(--notch-a, 0 100%), var(--notch-stops)),
-    radial-gradient(circle at var(--notch-b, 100% 100%), var(--notch-stops));
+    linear-gradient(var(--notch-angle-a), transparent var(--notch), black calc(var(--notch) + 0.5px)),
+    linear-gradient(var(--notch-angle-b), transparent var(--notch), black calc(var(--notch) + 0.5px));
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
 }
 
 @media (min-width: 1024px) {
   .ticket-notches {
-    --notch: 14px;
+    --notch: 13px;
   }
 }
 
 .ticket-notch-left {
-  --notch-a: 0 100%;
-  --notch-b: 100% 100%;
+  --notch-angle-a: 45deg;
+  --notch-angle-b: -45deg;
 }
 
 .ticket-notch-right {
-  --notch-a: 0 1px;
-  --notch-b: 100% 1px;
+  --notch-angle-a: 135deg;
+  --notch-angle-b: -135deg;
 }
 
 @media (min-width: 1024px) {
   .ticket-notch-left {
-    --notch-a: 100% 0;
-    --notch-b: 100% 100%;
+    --notch-angle-a: -135deg;
+    --notch-angle-b: -45deg;
   }
 
   .ticket-notch-right {
-    --notch-a: 1px 0;
-    --notch-b: 1px 100%;
+    --notch-angle-a: 135deg;
+    --notch-angle-b: 45deg;
   }
 }
 
 .ticket-perforation {
   background: repeating-linear-gradient(
     90deg,
-    currentColor 0 5px,
-    transparent 5px 10px
+    rgba(146, 133, 255, 0.55) 0 6px,
+    transparent 6px 12px
   );
 }
 
@@ -213,8 +222,8 @@ body {
   .ticket-perforation {
     background: repeating-linear-gradient(
       180deg,
-      currentColor 0 5px,
-      transparent 5px 10px
+      rgba(146, 133, 255, 0.55) 0 6px,
+      transparent 6px 12px
     );
   }
 }

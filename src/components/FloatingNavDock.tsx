@@ -1,13 +1,13 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
 import type { Locale, Messages } from '@/lib/i18n-types';
 import { STUDIO_URL } from '@/lib/request-security';
 import { BrandMark } from './BrandMark';
-import { CheckerFrame } from './CheckerFrame';
 import { OdometerText } from './OdometerText';
 
 interface FloatingNavDockProps {
@@ -16,9 +16,68 @@ interface FloatingNavDockProps {
   statusTicker: string;
 }
 
+function formatBandungWib(): string {
+  try {
+    return new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Jakarta',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).format(new Date());
+  } catch {
+    return '';
+  }
+}
+
+/**
+ * Precision 3px 11deg Slash-Hatch Micro-Bezel Shell with 4 Electric Iris corner L-brackets.
+ */
+function IslandBezel({
+  children,
+  className = '',
+  innerClassName = '',
+}: {
+  children: React.ReactNode;
+  className?: string;
+  innerClassName?: string;
+}) {
+  return (
+    <div
+      className={`checker-frame relative rounded-[9px] p-[3px] shadow-[0_14px_34px_rgba(0,0,0,0.58),0_0_26px_-6px_rgba(146,133,255,0.48)] ring-1 ring-[#9285ff]/55 ${className}`}
+    >
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-px -left-px z-20 h-[9px] w-[9px] rounded-tl-[9px] border-t-2 border-l-2 border-[#a99dff]"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-px -right-px z-20 h-[9px] w-[9px] rounded-tr-[9px] border-t-2 border-r-2 border-[#9285ff]/85"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-px -left-px z-20 h-[9px] w-[9px] rounded-bl-[9px] border-b-2 border-l-2 border-[#9285ff]/85"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-px -bottom-px z-20 h-[9px] w-[9px] rounded-br-[9px] border-r-2 border-b-2 border-[#a99dff]"
+      />
+      <div
+        className={`relative overflow-hidden rounded-[6px] bg-[#151521]/[0.97] text-white ring-1 ring-inset ring-white/14 ${innerClassName}`}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Floating Split-Island Navigation adapted for Zulfan Nurrahman (juleskuy.cloud).
+ */
 export function FloatingNavDock({ locale, labels, statusTicker }: FloatingNavDockProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeAnchor, setActiveAnchor] = useState<string | null>(null);
+  const [wibTime, setWibTime] = useState<string>('');
+  const progressBarRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname() || `/${locale}`;
 
   const otherLocale: Locale = locale === 'en' ? 'id' : 'en';
@@ -30,6 +89,13 @@ export function FloatingNavDock({ locale, labels, statusTicker }: FloatingNavDoc
   }, [locale]);
 
   useEffect(() => {
+    const syncClock = () => setWibTime(formatBandungWib());
+    syncClock();
+    const timer = window.setInterval(syncClock, 30000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
     if (!menuOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setMenuOpen(false);
@@ -39,20 +105,18 @@ export function FloatingNavDock({ locale, labels, statusTicker }: FloatingNavDoc
   }, [menuOpen]);
 
   useEffect(() => {
+    const isHome = pathname === `/${locale}` || pathname === `/${locale}/` || pathname === '/';
     const sectionIds = ['about', 'experience', 'toolkit', 'showcase', 'connect'];
-    const sections = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => Boolean(el));
-
-    if (sections.length === 0) {
-      const clearId = requestAnimationFrame(() => setActiveAnchor(null));
-      return () => cancelAnimationFrame(clearId);
-    }
+    const sections = isHome
+      ? sectionIds.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => Boolean(el))
+      : [];
 
     let raf = 0;
     let cachedOffsets: Array<{ id: string; top: number }> = [];
+    let cachedMaxScroll = 1;
 
     const measureSections = () => {
+      cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       cachedOffsets = sections.map((sec) => ({
         id: `#${sec.id}`,
         top: sec.getBoundingClientRect().top + window.scrollY,
@@ -61,6 +125,15 @@ export function FloatingNavDock({ locale, labels, statusTicker }: FloatingNavDoc
 
     const updateActive = () => {
       raf = 0;
+      const pct = Math.min(1, Math.max(0, window.scrollY / cachedMaxScroll));
+      if (progressBarRef.current) {
+        progressBarRef.current.style.transform = `scaleX(${pct.toFixed(4)})`;
+      }
+
+      if (cachedOffsets.length === 0) {
+        setActiveAnchor(null);
+        return;
+      }
       const marker = window.scrollY + window.innerHeight * 0.35;
       let current: string | null = null;
       for (let i = 0; i < cachedOffsets.length; i++) {
@@ -76,8 +149,12 @@ export function FloatingNavDock({ locale, labels, statusTicker }: FloatingNavDoc
     };
 
     const onResize = () => {
-      measureSections();
-      scheduleUpdate();
+      if (!raf) {
+        raf = requestAnimationFrame(() => {
+          measureSections();
+          updateActive();
+        });
+      }
     };
 
     const initRaf = requestAnimationFrame(() => {
@@ -93,56 +170,99 @@ export function FloatingNavDock({ locale, labels, statusTicker }: FloatingNavDoc
       window.removeEventListener('scroll', scheduleUpdate);
       window.removeEventListener('resize', onResize);
     };
-  }, [pathname]);
+  }, [locale, pathname]);
 
   const links = [
     { label: labels.about, href: `/${locale}#about`, anchor: '#about' },
     { label: labels.experience, href: `/${locale}#experience`, anchor: '#experience' },
     { label: labels.toolkit, href: `/${locale}#toolkit`, anchor: '#toolkit' },
     { label: labels.work, href: `/${locale}#showcase`, anchor: '#showcase' },
-    { label: labels.connect, href: `/${locale}#connect`, anchor: '#connect' },
     { label: labels.archive, href: `/${locale}/portfolio`, anchor: null },
   ];
 
-  return (
-    <header
-      className="pointer-events-none fixed inset-x-0 top-0 z-40 flex translate-y-0 justify-start p-[8px] opacity-100 transition-all duration-300 lg:justify-center lg:p-[16px]"
-    >
-      <nav aria-label="Primary" className="pointer-events-auto">
-        <CheckerFrame innerClassName="p-[4px]">
-          <div className="hidden flex-col gap-[4px] lg:flex">
-            <ul className="relative flex items-center font-mono text-caption-10 uppercase">
-              <li className="mr-[4px]">
-                <Link
-                  href={`/${locale}`}
-                  aria-label="juleskuy Home"
-                  className="flex h-[30px] w-[30px] items-center justify-center text-white transition-opacity hover:opacity-80"
-                >
-                  <BrandMark className="h-[22px] w-[22px]" />
-                </Link>
-              </li>
+  const compactCta = labels.connect;
+  const slotShort = locale === 'id' ? 'Terbuka' : 'Open';
 
+  return (
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-40 px-[12px] pt-[12px] transition-all duration-300 lg:px-[24px] lg:pt-[16px]">
+      <nav aria-label="Primary" className="mx-auto flex max-w-[1440px] flex-col">
+        <div className="flex items-center justify-between gap-[12px]">
+          {/* LEFT ISLAND: //J Emblem Bay + juleskuy + Live Bandung WIB Telemetry */}
+          <IslandBezel
+            className="pointer-events-auto"
+            innerClassName="inline-flex h-[42px] items-center"
+          >
+            <Link
+              href={`/${locale}`}
+              aria-label="juleskuy Home"
+              className="group inline-flex h-full shrink-0 items-center"
+            >
+              <span
+                style={{ clipPath: 'polygon(0 0, 100% 0, calc(100% - 7px) 100%, 0 100%)' }}
+                className="inline-flex h-full items-center bg-[#9285ff]/22 pr-[13px] pl-[10px] transition-colors group-hover:bg-[#9285ff]/34 sm:pr-[15px] sm:pl-[12px]"
+              >
+                <BrandMark className="h-[20px] w-[20px] sm:h-[22px] sm:w-[22px]" />
+              </span>
+              <span className="pr-[10px] pl-[5px] font-mono text-[11px] font-bold tracking-[0.06em] text-white uppercase sm:pr-[12px] sm:pl-[6px] sm:text-[13px] sm:tracking-[0.08em]">
+                juleskuy
+              </span>
+            </Link>
+
+            <span
+              aria-hidden="true"
+              className="hidden h-[16px] w-[2px] rotate-[11deg] bg-[#9285ff]/75 sm:inline-block"
+            />
+
+            <div
+              title={statusTicker}
+              className="hidden items-center gap-[7px] px-[12px] font-mono text-[11px] font-semibold tracking-[0.05em] text-[#e6e8f4] uppercase sm:inline-flex"
+            >
+              <span className="relative flex h-[7px] w-[7px]" aria-hidden="true">
+                <span className="animate-status-ping absolute inline-flex h-full w-full rounded-full bg-[#34d399]" />
+                <span className="relative inline-flex h-[7px] w-[7px] rounded-full bg-[#34d399]" />
+              </span>
+              <span className="text-white">{slotShort}</span>
+              <span aria-hidden="true" className="hidden text-white/35 xl:inline">
+                ·
+              </span>
+              <span className="hidden text-[#c8cbe0] xl:inline">
+                BDG {wibTime ? `${wibTime} WIB` : 'WIB'}
+              </span>
+            </div>
+          </IslandBezel>
+
+          {/* RIGHT ISLAND (Desktop): Route Links + JuleProd Cross-Link + ID/EN + Slanted 11deg Contact Blade */}
+          <IslandBezel
+            className="pointer-events-auto hidden lg:block"
+            innerClassName="inline-flex h-[42px] items-center pl-[6px] font-mono text-[11px] font-semibold tracking-[0.06em] uppercase xl:text-[12px]"
+          >
+            <ul className="relative flex items-center gap-[2px]">
               {links.map((item) => {
                 const isActive =
-                  (item.anchor && activeAnchor === item.anchor) ||
+                  (item.anchor !== null && activeAnchor === item.anchor) ||
                   (!item.anchor && pathname.startsWith(item.href));
                 return (
                   <li key={item.href} className="relative shrink-0">
                     {isActive ? (
                       <motion.span
-                        layoutId="nav-active-pill"
-                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                        layoutId="nav-island-active"
+                        transition={{ type: 'spring', stiffness: 440, damping: 34 }}
                         aria-hidden="true"
-                        className="absolute inset-0 rounded-[3px] bg-white/12"
+                        className="absolute inset-0 rounded-[5px] bg-[#9285ff]/28 ring-1 ring-inset ring-[#a99dff]"
                       />
                     ) : null}
                     <Link
                       href={item.href}
                       aria-label={item.label}
-                      className={`odometer-trigger relative z-10 flex h-[30px] items-center px-[12px] whitespace-nowrap transition-colors duration-300 ${
-                        isActive ? 'text-white' : 'text-white/60 hover:text-white'
+                      className={`odometer-trigger relative z-10 flex h-[30px] items-center gap-[4px] px-[8px] whitespace-nowrap transition-colors duration-200 xl:px-[11px] ${
+                        isActive ? 'text-white' : 'text-[#e2e4f2] hover:text-white'
                       }`}
                     >
+                      {isActive ? (
+                        <span aria-hidden="true" className="font-bold text-[#c4b5fd]">
+                          {'//'}
+                        </span>
+                      ) : null}
                       <OdometerText text={item.label} />
                     </Link>
                   </li>
@@ -155,147 +275,172 @@ export function FloatingNavDock({ locale, labels, statusTicker }: FloatingNavDoc
                   target="_blank"
                   rel="noreferrer"
                   aria-label={labels.studio}
-                  className="odometer-trigger relative z-10 flex h-[30px] items-center px-[12px] whitespace-nowrap text-[#9285ff] transition-colors duration-300 hover:text-white"
+                  className="odometer-trigger relative z-10 flex h-[30px] items-center gap-[3px] px-[8px] whitespace-nowrap text-[#c4b5fd] transition-colors duration-200 hover:text-white xl:px-[10px]"
                 >
-                  <OdometerText text={`${labels.studio} ↗`} />
+                  <OdometerText text={labels.studio} />
+                  <ArrowUpRight className="h-[12px] w-[12px] shrink-0" aria-hidden="true" />
                 </a>
-              </li>
-
-              <li className="ml-[4px] shrink-0 border-l border-white/10 pl-[6px]">
-                <Link
-                  href={switchedPath}
-                  onClick={() => {
-                    document.cookie = `NEXT_LOCALE=${otherLocale}; path=/; max-age=31536000; samesite=lax`;
-                  }}
-                  aria-label={
-                    locale === 'en' ? 'Switch language to Indonesian' : 'Ganti bahasa ke Inggris'
-                  }
-                  className="flex h-[26px] items-center rounded-[2px] border border-white/15 px-[8px] font-mono text-ui text-white/75 uppercase transition-colors hover:border-white/45 hover:text-white"
-                >
-                  {locale.toUpperCase()}→{otherLocale.toUpperCase()}
-                </Link>
               </li>
             </ul>
 
-            <div className="relative h-[18px] overflow-hidden rounded-[2px] bg-[#d8dae3] font-mono text-ui text-[#111116] uppercase">
-              <div className="absolute inset-0 flex items-center">
-                <div className="animate-marquee flex w-max items-center gap-[32px] px-[12px] whitespace-nowrap">
-                  <span className="inline-flex items-center gap-[8px]">
-                    <span className="h-[5px] w-[5px] rounded-full bg-[#4e3bc9]" aria-hidden="true" />
-                    {statusTicker}
-                  </span>
-                  <span aria-hidden="true" className="inline-flex items-center gap-[8px]">
-                    <span className="h-[5px] w-[5px] rounded-full bg-[#4e3bc9]" />
-                    {statusTicker}
-                  </span>
-                </div>
-              </div>
+            <span
+              aria-hidden="true"
+              className="mx-[5px] h-[16px] w-[2px] rotate-[11deg] bg-[#9285ff]/60"
+            />
+
+            <Link
+              href={switchedPath}
+              onClick={() => {
+                document.cookie = `NEXT_LOCALE=${otherLocale}; path=/; max-age=31536000; samesite=lax`;
+              }}
+              aria-label={
+                locale === 'en'
+                  ? 'ID EN · Switch language to Indonesian'
+                  : 'ID EN · Ganti bahasa ke Inggris'
+              }
+              className="mr-[4px] inline-flex h-[30px] items-center gap-[4px] rounded-[5px] border border-white/20 bg-white/[0.06] px-[9px] text-[11px] font-bold tracking-wider text-white transition-colors hover:border-[#9285ff] hover:bg-[#9285ff]/20"
+            >
+              <span className={locale === 'id' ? 'text-[#c4b5fd]' : 'text-white/50'}>ID</span>
+              <span aria-hidden="true" className="text-white/30">
+                /
+              </span>
+              <span className={locale === 'en' ? 'text-[#c4b5fd]' : 'text-white/50'}>EN</span>
+            </Link>
+
+            <Link
+              href={`/${locale}#connect`}
+              aria-label={compactCta}
+              style={{ clipPath: 'polygon(9px 0, 100% 0, 100% 100%, 0 100%)' }}
+              className="odometer-trigger inline-flex h-full items-center gap-[5px] bg-[#9285ff] pr-[14px] pl-[18px] text-[11px] font-extrabold tracking-wider text-[#111116] transition-colors hover:bg-[#f4f4f7]"
+            >
+              <OdometerText text={compactCta} />
+              <ArrowUpRight className="h-[14px] w-[14px] shrink-0 stroke-[2.6]" aria-hidden="true" />
+            </Link>
+
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[2px] bg-white/10"
+            >
+              <div
+                ref={progressBarRef}
+                className="h-full w-full origin-left bg-[#c4b5fd] shadow-[0_0_8px_#9285ff] will-change-transform"
+                style={{ transform: 'scaleX(0)' }}
+              />
             </div>
-          </div>
+          </IslandBezel>
 
-          <div className="relative font-mono text-caption-10 uppercase lg:hidden">
-            <div className="flex w-fit min-w-[176px] flex-col">
-              <div className="flex items-center">
-                <Link
-                  href={`/${locale}`}
-                  aria-label="juleskuy Home"
-                  className="flex h-[24px] w-[24px] items-center justify-center text-white"
-                >
-                  <BrandMark className="h-[20px] w-[20px]" />
-                </Link>
+          {/* RIGHT ISLAND (Mobile / Tablet < lg): Locale + Slanted Electric Iris Menu Blade */}
+          <IslandBezel
+            className="pointer-events-auto lg:hidden"
+            innerClassName="inline-flex h-[42px] items-center pl-[5px] font-mono text-[11px] font-bold uppercase"
+          >
+            <Link
+              href={switchedPath}
+              onClick={() => {
+                document.cookie = `NEXT_LOCALE=${otherLocale}; path=/; max-age=31536000; samesite=lax`;
+              }}
+              aria-label={
+                locale === 'en'
+                  ? 'EN→ID · Switch language to Indonesian'
+                  : 'ID→EN · Ganti bahasa ke Inggris'
+              }
+              className="mr-[4px] inline-flex h-[30px] items-center rounded-[5px] px-[8px] text-[11px] text-[#e6e8f4] hover:bg-white/10"
+            >
+              {locale.toUpperCase()}→{otherLocale.toUpperCase()}
+            </Link>
 
-                <button
-                  type="button"
-                  onClick={() => setMenuOpen((prev) => !prev)}
-                  aria-expanded={menuOpen}
-                  aria-controls="mobile-nav-drawer"
-                  aria-label={menuOpen ? labels.close : labels.menu}
-                  className="group flex flex-1 cursor-pointer items-center justify-between gap-[20px] pl-[12px] text-white"
-                >
-                  <span>{menuOpen ? labels.close : labels.menu}</span>
-                  <span className="relative grid h-[24px] w-[24px] shrink-0 place-items-center rounded-[2px] bg-white/10 transition-colors group-hover:bg-white/20">
-                    <span className="h-px w-[10px] bg-current" />
-                    <span
-                      className="absolute h-[10px] w-px bg-current transition-transform duration-200"
-                      style={{ transform: menuOpen ? 'rotate(90deg)' : 'none' }}
-                    />
-                  </span>
-                </button>
-              </div>
+            <button
+              type="button"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-nav-drawer"
+              aria-label={menuOpen ? labels.close : labels.menu}
+              style={{ clipPath: 'polygon(8px 0, 100% 0, 100% 100%, 0 100%)' }}
+              className="inline-flex h-full cursor-pointer items-center gap-[8px] bg-[#9285ff] pr-[12px] pl-[16px] text-[11px] font-extrabold text-[#111116]"
+            >
+              <span>{menuOpen ? labels.close : labels.menu}</span>
+              <span className="relative grid h-[12px] w-[12px] place-items-center text-[#111116]">
+                <span className="h-[2px] w-[10px] bg-current" />
+                <span
+                  className="absolute h-[10px] w-[2px] bg-current transition-transform duration-200"
+                  style={{ transform: menuOpen ? 'rotate(90deg)' : 'none' }}
+                />
+              </span>
+            </button>
+          </IslandBezel>
+        </div>
 
-              <div className="relative mt-[4px] h-[18px] overflow-hidden rounded-[2px] bg-[#d8dae3] font-mono text-ui text-[#111116] uppercase">
-                <div className="absolute inset-0 flex items-center">
-                  <div className="animate-marquee flex w-max items-center gap-[24px] px-[8px] whitespace-nowrap">
-                    <span>{statusTicker}</span>
-                    <span aria-hidden="true">{statusTicker}</span>
+        {/* Floating Mobile Drawer Panel */}
+        <AnimatePresence initial={false}>
+          {menuOpen ? (
+            <motion.div
+              id="mobile-nav-drawer"
+              initial={{ height: 0, opacity: 0, y: -4 }}
+              animate={{ height: 'auto', opacity: 1, y: 0 }}
+              exit={{ height: 0, opacity: 0, y: -4 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="pointer-events-auto mt-[8px] lg:hidden"
+            >
+              <IslandBezel innerClassName="p-[14px] font-mono text-[12px] font-semibold uppercase">
+                <div className="flex flex-col gap-[10px]">
+                  <div className="flex items-center justify-between rounded-[5px] border border-white/14 bg-white/[0.05] px-[10px] py-[8px] text-[11px] text-[#e2e4f0]">
+                    <span className="inline-flex items-center gap-[6px]">
+                      <span className="h-[7px] w-[7px] rounded-full bg-[#34d399]" aria-hidden="true" />
+                      <span className="text-white">{slotShort}</span>
+                    </span>
+                    <span>BANDUNG · {wibTime ? `${wibTime} WIB` : 'WIB'}</span>
                   </div>
-                </div>
-              </div>
 
-              <AnimatePresence initial={false}>
-                {menuOpen ? (
-                  <motion.div
-                    id="mobile-nav-drawer"
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                    className="mt-[6px] overflow-hidden border-t border-white/10 pt-[8px] pb-[4px]"
+                  <ul className="flex flex-col divide-y divide-white/10">
+                    {links.map((item, idx) => (
+                      <li key={item.href}>
+                        <Link
+                          href={item.href}
+                          onClick={() => setMenuOpen(false)}
+                          className="flex items-center justify-between py-[12px] text-white hover:text-[#b7adff]"
+                        >
+                          <span className="inline-flex items-center gap-[8px]">
+                            <span className="text-[#9285ff]">
+                              {`//${String(idx + 1).padStart(2, '0')}`}
+                            </span>
+                            <span>{item.label}</span>
+                          </span>
+                          <ArrowUpRight className="h-[14px] w-[14px] text-[#9285ff]" aria-hidden="true" />
+                        </Link>
+                      </li>
+                    ))}
+                    <li>
+                      <a
+                        href={STUDIO_URL}
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={() => setMenuOpen(false)}
+                        className="flex items-center justify-between py-[12px] text-[#c4b5fd] hover:text-white"
+                      >
+                        <span className="inline-flex items-center gap-[8px]">
+                          <span className="text-[#9285ff]">
+                            {`//${String(links.length + 1).padStart(2, '0')}`}
+                          </span>
+                          <span>{labels.studio} (juleprod.cloud)</span>
+                        </span>
+                        <ArrowUpRight className="h-[14px] w-[14px] text-[#9285ff]" aria-hidden="true" />
+                      </a>
+                    </li>
+                  </ul>
+
+                  <Link
+                    href={`/${locale}#connect`}
+                    onClick={() => setMenuOpen(false)}
+                    className="inline-flex h-[42px] items-center justify-center gap-[8px] rounded-[6px] bg-[#9285ff] px-[14px] font-extrabold text-[#111116]"
                   >
-                    <ul className="flex flex-col gap-[2px]">
-                      {links.map((item) => (
-                        <li key={item.href}>
-                          <Link
-                            href={item.href}
-                            onClick={() => setMenuOpen(false)}
-                            className="block rounded-[2px] px-[8px] py-[8px] text-white/80 hover:bg-white/10 hover:text-white"
-                          >
-                            {item.label}
-                          </Link>
-                        </li>
-                      ))}
-                      <li>
-                        <a
-                          href={STUDIO_URL}
-                          target="_blank"
-                          rel="noreferrer"
-                          onClick={() => setMenuOpen(false)}
-                          className="block rounded-[2px] px-[8px] py-[8px] text-[#9285ff] hover:bg-white/10 hover:text-white"
-                        >
-                          {labels.studio} ↗
-                        </a>
-                      </li>
-                      <li className="mt-[4px] flex items-center gap-[6px] border-t border-white/10 pt-[8px]">
-                        <Link
-                          href={switchedPath}
-                          onClick={() => {
-                            document.cookie = `NEXT_LOCALE=${otherLocale}; path=/; max-age=31536000; samesite=lax`;
-                            setMenuOpen(false);
-                          }}
-                          aria-label={
-                            locale === 'en'
-                              ? 'Switch language to Indonesian'
-                              : 'Ganti bahasa ke Inggris'
-                          }
-                          className="rounded-[2px] border border-white/20 px-[10px] py-[6px] text-white/80"
-                        >
-                          {locale.toUpperCase()}→{otherLocale.toUpperCase()}
-                        </Link>
-                        <Link
-                          href={`/${locale}#connect`}
-                          onClick={() => setMenuOpen(false)}
-                          className="flex-1 rounded-[2px] bg-[#d8dae3] px-[10px] py-[6px] text-center font-semibold text-[#111116]"
-                        >
-                          {labels.connect}
-                        </Link>
-                      </li>
-                    </ul>
-                  </motion.div>
-                ) : null}
-              </AnimatePresence>
-            </div>
-          </div>
-        </CheckerFrame>
+                    <span>{labels.connect}</span>
+                    <ArrowUpRight className="h-[15px] w-[15px] stroke-[2.5]" aria-hidden="true" />
+                  </Link>
+                </div>
+              </IslandBezel>
+            </motion.div>
+          ) : null}
+        </AnimatePresence>
       </nav>
     </header>
   );

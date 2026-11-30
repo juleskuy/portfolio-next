@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, it, expect } from 'vitest';
 import projectsRaw from '@/content/projects.json';
 import {
@@ -11,6 +13,8 @@ import { getDictionary } from '@/content/i18n';
 import { safeHref, SITE_URL, STUDIO_URL } from '@/lib/request-security';
 import { buildLocaleMetadata } from '@/lib/metadata';
 import { isLocale } from '@/lib/i18n-types';
+
+const PUBLIC_DIR = path.resolve(__dirname, '../../../public');
 
 function collectKeys(obj: unknown, prefix = ''): string[] {
   if (typeof obj !== 'object' || obj === null || Array.isArray(obj)) {
@@ -29,7 +33,7 @@ describe('Juleskuy Portfolio Contracts', () => {
     expect(PROFILE.github).toBe('https://github.com/juleskuy');
   });
 
-  it('keeps complete career history (5 experiences, 2 education, 4 toolkit layers, 3 about stats)', () => {
+  it('keeps complete career history (5 experiences, 2 education, 4 toolkit layers, 3 about stats) with zero Front-End copy', () => {
     expect(EXPERIENCES).toHaveLength(5);
     expect(EDUCATION).toHaveLength(2);
     expect(TOOLKIT_LAYERS).toHaveLength(4);
@@ -42,19 +46,36 @@ describe('Juleskuy Portfolio Contracts', () => {
       PROFILE,
       EXPERIENCES,
       TOOLKIT_LAYERS,
+      projectsRaw,
       en: getDictionary('en'),
       id: getDictionary('id'),
     });
     expect(serialized).not.toMatch(/front[\s-]?end/i);
   });
 
-  it('contains all 12 projects with valid safeHref targets and unique IDs', () => {
-    expect(projectsRaw.projects).toHaveLength(12);
+  it('contains all 10 curated projects with valid linkTypes, safeHref targets, and existing media assets', () => {
+    expect(projectsRaw.projects).toHaveLength(10);
     const ids = new Set(projectsRaw.projects.map((p) => p.id));
-    expect(ids.size).toBe(12);
+    expect(ids.size).toBe(10);
+
+    const allowedLinkTypes = new Set(['client', 'live', 'app-store', 'demo', 'internal']);
+
     for (const project of projectsRaw.projects) {
+      expect(allowedLinkTypes.has(project.linkType)).toBe(true);
       if (project.url) expect(safeHref(project.url)).toBe(project.url);
       if (project.github) expect(safeHref(project.github)).toBe(project.github);
+
+      expect(project.image).toMatch(/^\/images\/projects\/[a-z0-9-]+\.webp$/);
+      const fullImg = path.join(PUBLIC_DIR, project.image.replace(/^\//, ''));
+      const smImg = fullImg.replace(/\.webp$/, '-sm.webp');
+      expect(fs.existsSync(fullImg)).toBe(true);
+      expect(fs.existsSync(smImg)).toBe(true);
+
+      if (project.video) {
+        expect(project.video).toMatch(/^\/videos\/projects\/[a-z0-9-]+\.webm$/);
+        const videoFile = path.join(PUBLIC_DIR, project.video.replace(/^\//, ''));
+        expect(fs.existsSync(videoFile)).toBe(true);
+      }
     }
   });
 
@@ -76,6 +97,8 @@ describe('Juleskuy Portfolio Contracts', () => {
     expect(collectKeys(id).sort()).toEqual(collectKeys(en).sort());
     expect(en.nav).toHaveProperty('about');
     expect(en.nav).toHaveProperty('toolkit');
+    expect(en.nav.archive).toBe('10 Projects');
+    expect(id.nav.archive).toBe('10 Proyek');
     expect(en).not.toHaveProperty('repo');
     expect(en).not.toHaveProperty('impact');
   });
@@ -85,7 +108,7 @@ describe('Juleskuy Portfolio Contracts', () => {
       locale: 'id',
       path: '/portfolio',
       title: 'Portofolio',
-      description: '12 proyek web produksi.',
+      description: '10 proyek web pilihan.',
     });
     expect(meta.alternates?.canonical).toBe('https://juleskuy.cloud/id/portfolio');
     expect(meta.alternates?.languages?.en).toBe('https://juleskuy.cloud/en/portfolio');

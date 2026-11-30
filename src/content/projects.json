@@ -1,297 +1,283 @@
 {
   "projects": [
     {
-      "id": "spice-route",
-      "name": "Spice Route",
+      "id": "publikasi-in",
+      "name": "Publikasi.in",
       "category": "web-app",
-      "categoryLabel": { "en": "Web App", "id": "Web App" },
-      "stack": ["React", "Vite", "TypeScript", "Tailwind CSS", "Framer Motion", "React Router"],
+      "categoryLabel": { "en": "Web App & Portal", "id": "Aplikasi Web & Portal" },
+      "linkType": "demo",
+      "stack": ["Next.js", "Laravel", "SQLite / MySQL", "Tailwind CSS"],
       "metric": {
-        "en": "Interactive Demo · 3s Load-time Win",
-        "id": "Demo Interaktif · Loading Dipercepat 3dtk"
+        "en": "Interactive Demo · Academic Portal Redesign",
+        "id": "Demo Interaktif · Portal Publikasi Ilmiah"
       },
-      "image": null,
-      "url": "https://demo-spiceroute.vercel.app/",
+      "image": "/images/projects/publikasi-in.webp",
+      "video": "/videos/projects/publikasi-in.webm",
+      "url": "https://publikasi.juleprod.cloud/",
       "github": null,
       "challenge": {
-        "en": "Tour & travel brands need immersive editorial experiences to capture high-value international bookings.",
-        "id": "Brand tur & travel butuh pengalaman editorial imersif untuk memikat pemesanan internasional bernilai tinggi."
+        "en": "An academic publishing consultancy needed a refined Deep Navy public portal and faster SINTA 1–6 journal discovery for researchers and lecturers.",
+        "id": "Konsultan pendampingan publikasi ilmiah membutuhkan portal publik yang lebih berwibawa serta pencarian katalog jurnal SINTA 1–6 yang praktis untuk dosen dan peneliti."
       },
       "result": {
-        "en": "A highly interactive storytelling travel platform featuring seamless bilingual translation and a friction-free booking funnel.",
-        "id": "Platform travel storytelling interaktif dengan translasi bilingual seamless dan alur booking bebas hambatan."
+        "en": "Redesigned public portal with responsive Deep Navy branding, crisp SINTA 1–6 filtering, bilingual navigation, and a structured internal workflow interface.",
+        "id": "Redesign penuh bertema Deep Navy yang nyaman dibaca di laptop maupun ponsel, lengkap dengan filter SINTA 1–6, navigasi dua bahasa, dan antarmuka operasional yang rapi."
       },
       "description": {
-        "en": "Bilingual tour & travel demo web application built with a premium parchment aesthetic, dynamic tour collections, and interactive booking request builder. Optimized for storytelling-driven conversions.",
-        "id": "Aplikasi web demo tour & travel bilingual yang didesain dengan estetika parchment premium, koleksi tur dinamis, dan pembuat request booking interaktif. Dioptimalkan untuk konversi berbasis storytelling."
+        "en": "Interactive redesign preview featuring an authoritative public portal, structured journal database filtering, and streamlined staff screens.",
+        "id": "Pratinjau pembaruan portal publik modern bertema Deep Navy dengan pencarian database jurnal terstruktur serta penyempurnaan tata letak halaman kerja internal."
+      }
+    },
+    {
+      "id": "rensa-id-landing",
+      "name": "Rensa ID (Website & Katalog)",
+      "category": "landing-page",
+      "categoryLabel": { "en": "Website & Catalog", "id": "Website & Katalog" },
+      "linkType": "client",
+      "stack": ["Laravel", "Vue (Vuex)", "Bootstrap", "MySQL"],
+      "metric": {
+        "en": "Live Client · 1,500+ Visitors/Mo",
+        "id": "Website Klien Aktif · 1.500+ Pengunjung/Bln"
+      },
+      "image": "/images/projects/rensa-id.webp",
+      "video": null,
+      "url": "https://rensa.id/",
+      "github": null,
+      "challenge": {
+        "en": "An interior design and wallpaper business needed an attractive public catalog website where staff could update products and installation galleries themselves.",
+        "id": "Bisnis interior dan pelapis dinding membutuhkan website resmi yang cepat dibuka, lengkap dengan galeri hasil pasang dan panel admin untuk pembaruan katalog mandiri."
+      },
+      "result": {
+        "en": "Official live client site serving 1,500+ monthly visitors, fast page loads under 2 seconds, and 100% uptime backed by an internal admin panel.",
+        "id": "Website resmi klien yang aktif di rensa.id dengan 1.500+ pengunjung per bulan, akses cepat di bawah 2 detik, dan panel admin internal untuk update katalog secara mandiri."
+      },
+      "description": {
+        "en": "Official customer-facing interior catalog and consultation website for Rensa ID with integrated admin content management.",
+        "id": "Website resmi klien untuk Rensa ID yang menampilkan katalog produk interior, kalkulator kebutuhan, galeri pemasangan, dan tombol konsultasi langsung."
+      }
+    },
+    {
+      "id": "rensa-id-cms",
+      "name": "Rensa ID (CMS & Webservice)",
+      "category": "web-app",
+      "categoryLabel": { "en": "Backend & Admin CMS", "id": "Backend & Panel Admin" },
+      "linkType": "app-store",
+      "stack": ["Laravel", "PHP", "REST API", "MySQL"],
+      "metric": {
+        "en": "Live Client · 8+ Admin Modules · 100% Uptime",
+        "id": "Sistem Klien · 8+ Modul Admin · 100% Uptime"
+      },
+      "image": "/images/projects/rensa-cms.webp",
+      "video": null,
+      "url": "https://play.google.com/store/apps/details?id=id.rensa.app",
+      "github": null,
+      "challenge": {
+        "en": "Rensa ID needed one centralized admin panel so product updates immediately sync across both their website and their mobile app.",
+        "id": "Tim Rensa membutuhkan satu pusat kendali data agar perubahan harga, seri produk, dan promo langsung tersinkronisasi ke aplikasi mobile maupun website."
+      },
+      "result": {
+        "en": "Delivered an 8+ module admin CMS and 12–15 versioned APIs powering their published Google Play app at 100% uptime.",
+        "id": "Membangun CMS admin 8+ modul dan jalur data API terpadu yang menopang aplikasi resmi Rensa di Google Play Store secara stabil."
+      },
+      "description": {
+        "en": "Centralized Laravel backend and 8-module catalog CMS powering Rensa ID's web storefront and mobile app (mobile client built by a separate team).",
+        "id": "Sistem backend dan dashboard admin terpusat untuk mengelola produk, kategori, banner promo, hingga seri interior yang dipakai aplikasi Google Play resmi Rensa ID."
+      }
+    },
+    {
+      "id": "noir-studio",
+      "name": "Noir Studio",
+      "category": "web-app",
+      "categoryLabel": { "en": "Online Store", "id": "Toko Online & Drop" },
+      "linkType": "demo",
+      "stack": ["Next.js 16", "Cloudflare D1", "Tailwind CSS", "TypeScript"],
+      "metric": {
+        "en": "Interactive Demo · Runway & Counter Modes",
+        "id": "Demo Interaktif · Toko Fashion & Drop"
+      },
+      "image": "/images/projects/noir-studio.webp",
+      "video": "/videos/projects/noir-studio.webm",
+      "url": "https://noir.juleprod.cloud/",
+      "github": null,
+      "challenge": {
+        "en": "Streetwear labels running limited drops need an editorial storefront that builds excitement while handling sizes, stock, and order management smoothly.",
+        "id": "Brand fashion edisi terbatas butuh etalase berkarakter editorial yang memudahkan pembeli memilih satu set pakaian per look sekaligus mengelola stok dari panel admin."
+      },
+      "result": {
+        "en": "Full-stack monochrome commerce demo on Cloudflare edge database with instant Runway and Contact Sheet view toggles, quick shopping bag, and admin dashboard.",
+        "id": "Toko online full-stack berdesain editorial monokrom dengan mode Runway & Contact Sheet, pilihan ukuran instan, keranjang belanja, serta dashboard kelola pesanan."
+      },
+      "description": {
+        "en": "Interactive streetwear drop storefront with edge cloud database, simulated checkout workflow, and back-office catalog admin.",
+        "id": "Demo toko online fashion edisi terbatas lengkap dengan database cloud dan panel admin pengelola koleksi di noir.juleprod.cloud."
+      }
+    },
+    {
+      "id": "sman23-bandung",
+      "name": "SMAN 23 Bandung",
+      "category": "landing-page",
+      "categoryLabel": { "en": "School Portal", "id": "Portal Sekolah" },
+      "linkType": "demo",
+      "stack": ["Next.js", "TypeScript", "Cloudflare Workers", "Tailwind CSS"],
+      "metric": {
+        "en": "Interactive Demo · 5-Zone Campus Explorer",
+        "id": "Demo Interaktif · Portal & Layanan Siswa"
+      },
+      "image": "/images/projects/sman23-bandung.webp",
+      "video": "/videos/projects/sman23-bandung.webm",
+      "url": "https://sman23bdg.juleprod.cloud/",
+      "github": null,
+      "challenge": {
+        "en": "Parents, prospective students, and alumni often struggle when admissions schedules, lab facilities, and school services are buried inside outdated templates.",
+        "id": "Calon siswa, orang tua, dan alumni sering kesulitan mencari info jadwal PPDB, fasilitas lab, serta status layanan tata usaha pada website sekolah konvensional yang kurang tertata."
+      },
+      "result": {
+        "en": "Built a fast, dignified school portal concept with interactive campus explorer, Fase-F curriculum planner, and live service ticket tracking simulation.",
+        "id": "Konsep portal sekolah modern dengan penjelajahan 5 zona kampus, simulasi perencanaan kurikulum, agenda resmi, dan pelacakan nomor tiket layanan TU."
+      },
+      "description": {
+        "en": "Comprehensive high school portal prototype integrating school profile showcase, digital desk ticket simulation, accreditation stats, and fast mobile navigation.",
+        "id": "Purwarupa portal sekolah menengah lengkap mencakup profil institusi, info akreditasi & statistik PTN, kalender akademik, serta simulasi pelacakan layanan digital."
+      }
+    },
+    {
+      "id": "passly",
+      "name": "Passly",
+      "category": "web-app",
+      "categoryLabel": { "en": "Streaming Access Platform", "id": "Platform Akses Streaming" },
+      "linkType": "live",
+      "stack": ["Next.js 16", "Cloudflare D1", "QRIS & PayPal", "WebGL", "AES-256"],
+      "metric": {
+        "en": "Live Edge Platform · 1-Click 4K Access & 24/7 Auto-Probing",
+        "id": "Platform Live · Akses 4K 1-Klik & Cek Otomatis 24 Jam"
+      },
+      "image": "/images/projects/passly-live.webp",
+      "video": "/videos/projects/passly-live.webm",
+      "url": "https://passly-production.tech",
+      "github": null,
+      "challenge": {
+        "en": "Shared streaming buyers frequently run into screen-limit errors, expired passwords, and slow manual seller replies whenever an account needs replacing.",
+        "id": "Pengguna layanan streaming berbagi sering terganggu pesan layar penuh, password berubah, serta antrean panjang menunggu admin membalas saat akun bermasalah."
+      },
+      "result": {
+        "en": "Full-stack Cloudflare Workers & D1 platform with 1-click passwordless handoff, instant QRIS and PayPal activation, hourly automated pool health probing, and a monochrome 3D WebGL orbital interface.",
+        "id": "Platform full-stack di Cloudflare Workers & D1 dengan akses 1-klik tanpa ketik password, aktivasi instan lewat QRIS dan PayPal, pengecekan kesehatan pool otomatis tiap jam, serta antarmuka 3D WebGL monokrom."
+      },
+      "description": {
+        "en": "Live 4K streaming account pool and session delivery platform built on Next.js 16, Cloudflare D1, AES-256 token encryption, instant QRIS/PayPal checkout, and automated self-healing account rotation.",
+        "id": "Platform manajemen pool akun dan pengiriman sesi streaming 4K live yang dibangun di Next.js 16, Cloudflare D1, enkripsi token AES-256, pembayaran QRIS/PayPal instan, serta rotasi akun otomatis."
       }
     },
     {
       "id": "nusa-noir",
       "name": "Nusa Noir",
       "category": "web-app",
-      "categoryLabel": { "en": "Web App", "id": "Web App" },
-      "stack": ["React", "TypeScript", "Zustand", "Tailwind CSS", "Motion (Framer)"],
-      "metric": { "en": "Fluid UX · Airbnb Luxe Style", "id": "UX Fluid · Gaya Airbnb Luxe" },
-      "image": null,
+      "categoryLabel": { "en": "Online Store", "id": "Toko Fashion" },
+      "linkType": "demo",
+      "stack": ["React", "TypeScript", "Zustand", "Tailwind CSS"],
+      "metric": {
+        "en": "Interactive Demo · Editorial Commerce",
+        "id": "Demo Interaktif · Konsep Brand Mewah"
+      },
+      "image": "/images/projects/nusa-noir.webp",
+      "video": null,
       "url": "https://demo-nusanoir.vercel.app/",
       "github": null,
       "challenge": {
-        "en": "E-commerce apps struggle to maintain premium brand positioning while offering fast, interactive shopping flows.",
-        "id": "App e-commerce kesulitan mempertahankan posisi brand premium sembari menyajikan alur belanja yang cepat dan interaktif."
+        "en": "Local fashion brands aiming upscale need a boutique storefront lookbook that feels refined rather than like a generic marketplace clone.",
+        "id": "Brand fashion lokal yang membidik segmen premium butuh tampilan toko online yang berkelas seperti butik editorial agar produknya terasa eksklusif."
       },
       "result": {
-        "en": "Liquid glass materials, spring physics transitions, and Zustand cart flow delivering a luxury, high-conversion feel.",
-        "id": "Material liquid glass, transisi spring physics, dan alur cart Zustand yang menghadirkan kesan mewah berkonversi tinggi."
+        "en": "High-contrast fashion lookbook demo featuring liquid-glass product panels, interactive size guide assistant, and fluid shopping bag flow.",
+        "id": "Konsep e-commerce fashion premium (proyek terpisah dari Noir Studio) lengkap dengan panduan ukuran interaktif, animasi mulus, dan alur keranjang belanja instan."
       },
       "description": {
-        "en": "Luxury local fashion e-commerce demo showcasing limited drops. Engineered with dark-mode minimalism, fluid liquid-glass overlays, size-guide assistants, and a fully interactive checkout flow.",
-        "id": "Demo e-commerce fashion lokal mewah yang menampilkan limited drops. Dibuat dengan minimalisme gelap, overlay liquid-glass fluid, asisten ukuran, dan alur checkout interaktif."
+        "en": "Interactive luxury local fashion storefront demonstration with smooth transitions, lookbook filtering, and instant checkout simulation.",
+        "id": "Demo antarmuka toko fashion lokal mewah yang menonjolkan visual lookbook elegan, asisten pemilihan ukuran, dan keranjang belanja interaktif."
+      }
+    },
+    {
+      "id": "spice-route",
+      "name": "Spice Route",
+      "category": "web-app",
+      "categoryLabel": { "en": "Travel & Booking", "id": "Travel & Pemesanan" },
+      "linkType": "demo",
+      "stack": ["React", "TypeScript", "Tailwind CSS", "Framer Motion"],
+      "metric": {
+        "en": "Interactive Demo · Bilingual EN + ID Travel",
+        "id": "Demo Interaktif · Web Travel 2 Bahasa"
+      },
+      "image": "/images/projects/spice-route.webp",
+      "video": null,
+      "url": "https://demo-spiceroute.vercel.app/",
+      "github": null,
+      "challenge": {
+        "en": "Boutique tour operators need editorial storytelling and a clean bilingual booking request flow to convert international travelers.",
+        "id": "Penyedia paket wisata kurasi membutuhkan website bercerita dua bahasa yang mampu meyakinkan wisatawan mancanegara agar langsung mengirim permintaan booking."
+      },
+      "result": {
+        "en": "Bilingual Indonesian travel showcase featuring warm heritage aesthetics, curated destination collections, and an easy trip inquiry builder.",
+        "id": "Website konsep wisata nusantara dengan nuansa visual hangat, koleksi destinasi terkurasi, pergantian bahasa EN/ID instan, dan formulir pemesanan tur interaktif."
+      },
+      "description": {
+        "en": "Interactive bilingual tour showcase and trip booking concept designed for high-trust boutique travel brands.",
+        "id": "Demo aplikasi web travel 2 bahasa untuk agen perjalanan kurasi dengan katalog destinasi dinamis dan alur permintaan tur yang praktis."
       }
     },
     {
       "id": "spendsense",
       "name": "SpendSense",
       "category": "web-app",
-      "categoryLabel": { "en": "Web App", "id": "Web App" },
-      "stack": ["Next.js", "Firebase", "TypeScript", "Tailwind"],
-      "metric": { "en": "1,200+ MAU · 90+ PageSpeed", "id": "1.200+ MAU · 90+ PageSpeed" },
+      "categoryLabel": { "en": "Finance App", "id": "Aplikasi Keuangan" },
+      "linkType": "demo",
+      "stack": ["Next.js", "Firebase", "TypeScript", "Tailwind CSS"],
+      "metric": {
+        "en": "Live Web Demo · 1,200+ Users · AI Advisor",
+        "id": "Demo Aplikasi Web · 1.200+ Pengguna · AI"
+      },
       "image": "/images/projects/spendsense.webp",
+      "video": null,
       "url": "https://spendsense-jule.netlify.app/",
       "github": "https://github.com/juleskuy/SpendSense",
       "challenge": {
-        "en": "Users struggled to stick to budgets — spreadsheet tracking was too manual and demotivating.",
-        "id": "User kesulitan konsisten budget — tracking spreadsheet terlalu manual dan demotivasi."
+        "en": "Tracking personal budgets in manual spreadsheets is tedious and leads people to abandon financial planning after a week.",
+        "id": "Mencatat pemasukan dan pengeluaran harian di spreadsheet terasa rumit sehingga banyak orang cepat berhenti mencatat keuangannya."
       },
       "result": {
-        "en": "AI-powered budget advice + real-time Firebase sync (<500ms). 1,200+ MAU, 90+ PageSpeed.",
-        "id": "Saran budget AI + Firebase sync real-time (<500ms). 1.200+ MAU, PageSpeed 90+."
+        "en": "Real-time cloud income and expense tracker paired with AI budget guidance, serving 1,200+ users smoothly with public open-source code.",
+        "id": "Aplikasi pencatat keuangan real-time dengan grafik bulanan dan saran penghematan berbasis AI. Dipakai 1.200+ pengguna dengan kode sumber terbuka."
       },
       "description": {
-        "en": "Personal-finance app with AI-powered budget advice, real-time income/expense tracking, and Firebase sync under 500ms. 1,200+ monthly active users, deployed on Netlify with a 90+ PageSpeed score.",
-        "id": "Personal-finance app dengan saran budget berbasis AI, pelacakan income/expense real-time, dan Firebase sync di bawah 500ms. 1.200+ monthly active users, dideploy di Netlify dengan PageSpeed 90+."
-      }
-    },
-    {
-      "id": "rensa-id-cms",
-      "name": "Rensa ID — CMS & Webservice",
-      "category": "web-app",
-      "categoryLabel": { "en": "Web App", "id": "Web App" },
-      "stack": ["Laravel", "PHP", "REST API", "MySQL"],
-      "metric": { "en": "12–15 REST APIs · 8+ CMS modules", "id": "12–15 REST API · 8+ modul CMS" },
-      "image": null,
-      "url": "https://play.google.com/store/apps/details?id=id.rensa.app",
-      "github": null,
-      "challenge": {
-        "en": "Interior design business needed scalable catalog management across mobile and web platforms.",
-        "id": "Bisnis interior design butuh manajemen katalog scalable untuk mobile dan web."
-      },
-      "result": {
-        "en": "12–15 REST APIs + 8-module admin CMS. 100% production uptime across two engagements.",
-        "id": "12–15 REST API + CMS admin 8 modul. 100% uptime production dalam dua engagement."
-      },
-      "description": {
-        "en": "Laravel webservice powering 12–15 REST API endpoints for Rensa ID's mobile and web catalog. 8+ module admin CMS (products, categories, banners, series, users) with 100% production uptime. Backend & CMS only — mobile app by separate team.",
-        "id": "Laravel webservice yang mendukung 12–15 endpoint REST API untuk katalog Rensa ID mobile & web. CMS admin 8+ modul (products, categories, banners, series, users) dengan 100% uptime di production. Backend & CMS saja — aplikasi mobile oleh tim terpisah."
-      }
-    },
-    {
-      "id": "rensa-id-landing",
-      "name": "Rensa ID — Landing Page",
-      "category": "landing-page",
-      "categoryLabel": { "en": "Landing Page", "id": "Landing Page" },
-      "stack": ["Laravel", "Bootstrap", "Vue (Vuex)"],
-      "metric": {
-        "en": "1,500+ visitors/mo · 2.5% conversion",
-        "id": "1.500+ visitors/bulan · 2,5% konversi"
-      },
-      "image": "/images/projects/rensa-id.webp",
-      "url": "https://rensa.id/",
-      "github": "https://github.com/juleskuy/Rensa-ID",
-      "challenge": {
-        "en": "Needed high-converting landing page with admin dashboard for content updates.",
-        "id": "Butuh landing page high-converting dengan admin dashboard untuk update konten."
-      },
-      "result": {
-        "en": "1,500+ monthly visitors, 2.5% conversion rate, sub-2s loads, 5+ on-schedule milestones.",
-        "id": "1.500+ monthly visitors, 2,5% conversion rate, loading <2 dtk, 5+ milestone tepat waktu."
-      },
-      "description": {
-        "en": "Laravel landing page for an interior-design business with a Vuex-powered admin dashboard. 1,500+ monthly visitors, 2.5% conversion rate, sub-2s loads, 100% uptime across 5+ on-schedule milestones.",
-        "id": "Landing page Laravel untuk bisnis interior design dengan admin dashboard Vuex. 1.500+ monthly visitors, 2,5% conversion rate, loading di bawah 2 detik, 100% uptime di 5+ milestone yang tepat waktu."
-      }
-    },
-    {
-      "id": "apotikita",
-      "name": "Apotikita",
-      "category": "web-app",
-      "categoryLabel": { "en": "Web App", "id": "Web App" },
-      "stack": ["Laravel", "MySQL", "PHPMailer", "Bootstrap"],
-      "metric": {
-        "en": "65% load-time win · 3.2s → 1.1s",
-        "id": "65% peningkatan loading · 3,2 dtk → 1,1 dtk"
-      },
-      "image": null,
-      "url": null,
-      "github": "https://github.com/juleskuy/apotikita",
-      "challenge": {
-        "en": "Pharmacy needed a streamlined system to manage inventory, staff, payments, and patient records.",
-        "id": "Apotek butuh sistem terintegrasi untuk manajemen inventory, pegawai, pembayaran, dan data pasien."
-      },
-      "result": {
-        "en": "65% faster (3.2s → 1.1s) via asset separation, validation hardening, and session security.",
-        "id": "65% lebih cepat (3,2 dtk → 1,1 dtk) via pemisahan asset, validasi, dan keamanan session."
-      },
-      "description": {
-        "en": "Laravel-based pharmacy management system handling inventory (Obat), staff (Pegawai), payments (Pembayaran), and patient data. Asset separation, validation, .htaccess security, and PHPMailer notifications cut load time 65% (3.2s → 1.1s).",
-        "id": "Sistem manajemen apotek berbasis Laravel untuk inventory (Obat), pegawai, pembayaran, dan data pasien. Pemisahan asset, validasi, keamanan .htaccess, dan notifikasi PHPMailer memangkas loading 65% (3,2 dtk → 1,1 dtk)."
+        "en": "Personal finance companion featuring instant cloud sync, clean monthly analytics cards, and an AI budgeting assistant.",
+        "id": "Aplikasi pengelola keuangan pribadi yang menampilkan ringkasan pemasukan dan pengeluaran bulanan secara langsung beserta rekomendasi budget AI."
       }
     },
     {
       "id": "pancaran-kasih-abadi",
-      "name": "Pancaran Kasih Abadi",
+      "name": "CV Pancaran Kasih Abadi",
       "category": "web-app",
-      "categoryLabel": { "en": "Web App", "id": "Web App" },
+      "categoryLabel": { "en": "Operations System", "id": "Sistem Operasional" },
+      "linkType": "internal",
       "stack": ["PHP MVC", "MySQL", "Bootstrap"],
       "metric": {
-        "en": "18 routes · 14 controllers · 11 models",
-        "id": "18 routes · 14 controllers · 11 models"
+        "en": "Internal System · 16 Branches · 250+ Sponsors",
+        "id": "Sistem Internal · 16 Cabang · 250+ Mitra"
       },
-      "image": null,
-      "url": null,
-      "github": "https://github.com/juleskuy/art",
-      "challenge": {
-        "en": "Employment agency managing 250+ sponsors and 16 branches needed centralized worker tracking, salary management, and gallery systems.",
-        "id": "Lembaga penyalur tenaga kerja dengan 250+ sponsor dan 16 cabang butuh tracking pekerja terpusat, manajemen gaji, dan sistem galeri."
-      },
-      "result": {
-        "en": "Custom PHP MVC with worker management, salary processing, experience tracking, and photo gallery. Serving 16 branches.",
-        "id": "PHP MVC custom dengan manajemen pekerja, pemrosesan gaji, tracking pengalaman, dan galeri foto. Melayani 16 cabang."
-      },
-      "description": {
-        "en": "Custom PHP MVC system for an employment agency (CV. Pancaran Kasih Abadi) — 18 routes, 14 controllers, 11 models covering worker management, salary processing, experience tracking (domestic & international), photo galleries, and article CMS.",
-        "id": "Sistem PHP MVC custom untuk lembaga penyalur tenaga kerja (CV. Pancaran Kasih Abadi) — 18 routes, 14 controllers, 11 models mencakup manajemen pekerja, pemrosesan gaji, tracking pengalaman (domestik & internasional), galeri foto, dan CMS artikel."
-      }
-    },
-    {
-      "id": "pln-maps",
-      "name": "PLN Kota Bandung — Google Maps Locator",
-      "category": "web-app",
-      "categoryLabel": { "en": "Web App", "id": "Web App" },
-      "stack": ["JavaScript", "Google Maps API", "HTML5", "CSS3"],
-      "metric": {
-        "en": "5,000+ visitors/mo · 50% faster maps",
-        "id": "5.000+ visitors/bulan · peta 50% lebih cepat"
-      },
-      "image": null,
+      "image": "/images/projects/pancaran-kasih.webp",
+      "video": null,
       "url": null,
       "github": null,
       "challenge": {
-        "en": "5,000+ monthly visitors struggled with slow 5-second map loads on location finder.",
-        "id": "5.000+ monthly visitors kesulitan dengan loading peta 5 detik di lokasi finder."
+        "en": "An employment agency operating across 16 branches needed centralized records for worker placement, payroll, experience history, and sponsor coordination.",
+        "id": "Lembaga penyalur tenaga kerja dengan 16 cabang dan 250+ sponsor kesulitan menyamakan catatan biodata pekerja, riwayat gaji, dan status penempatan lintas kota."
       },
       "result": {
-        "en": "50% faster maps (5s → 2.5s), 95% browser compatibility, 5,000+ monthly visitors served.",
-        "id": "Peta 50% lebih cepat (5 dtk → 2,5 dtk), kompatibilitas browser 95%, 5.000+ monthly visitors."
+        "en": "Unified multi-branch internal operations system automating salary tracking, domestic and international history, gallery, and internal CMS across all 16 offices.",
+        "id": "Sistem manajemen terpusat yang merapikan data pekerja, penggajian, riwayat pengalaman domestik maupun luar negeri, dan koordinasi 250+ sponsor di 16 cabang."
       },
       "description": {
-        "en": "Google Maps–based location features with multiple markers and interactive info windows for PLN Kota Bandung. Cut map load time 50% (5s → 2.5s) for 5,000+ monthly visitors with 95% browser compatibility.",
-        "id": "Fitur lokasi berbasis Google Maps dengan banyak marker dan info window interaktif untuk PLN Kota Bandung. Memangkas loading peta 50% (5 dtk → 2,5 dtk) untuk 5.000+ monthly visitors dengan kompatibilitas browser 95%."
-      }
-    },
-    {
-      "id": "wedding-invitation",
-      "name": "Wedding Invitation",
-      "category": "landing-page",
-      "categoryLabel": { "en": "Landing Page", "id": "Landing Page" },
-      "stack": ["React", "TypeScript", "Tailwind"],
-      "metric": { "en": "200+ guests · PageSpeed 92", "id": "200+ tamu · PageSpeed 92" },
-      "image": null,
-      "url": "https://wedding-inv-jule.netlify.app/",
-      "github": "https://github.com/juleskuy/wedding-invitation",
-      "challenge": {
-        "en": "Needed responsive digital invitation with real-time RSVP tracking for 200+ guests.",
-        "id": "Butuh undangan digital responsive dengan RSVP tracking real-time untuk 200+ tamu."
-      },
-      "result": {
-        "en": "200+ guests managed, PageSpeed 92, sub-1s loads, mobile-first design.",
-        "id": "200+ tamu terkelola, PageSpeed 92, loading <1 dtk, desain mobile-first."
-      },
-      "description": {
-        "en": "Responsive digital invitation with countdown, real-time RSVP tracking, guest management for 200+ invited users, and venue details. Mobile-first, PageSpeed 92, sub-1s loads.",
-        "id": "Digital invitation responsive dengan countdown, RSVP tracking real-time, manajemen tamu untuk 200+ undangan, dan detail venue. Mobile-first, PageSpeed 92, loading di bawah 1 detik."
-      }
-    },
-    {
-      "id": "jule-discord-bot",
-      "name": "Jule Discord AI Bot",
-      "category": "bot",
-      "categoryLabel": { "en": "Bot", "id": "Bot" },
-      "stack": ["Node.js", "Gemini AI", "HuggingFace", "Discord.js"],
-      "metric": {
-        "en": "500+ members · 70% moderation cut",
-        "id": "500+ member · 70% pengurangan moderasi"
-      },
-      "image": null,
-      "url": null,
-      "github": "https://github.com/juleskuy/jule-discord-bot",
-      "challenge": {
-        "en": "Discord community of 500+ members needed automated moderation and AI-powered Q&A.",
-        "id": "Komunitas Discord 500+ member butuh moderasi otomatis dan Q&A berbasis AI."
-      },
-      "result": {
-        "en": "70% manual moderation reduction, AI Q&A + image generation, 500+ members served.",
-        "id": "70% pengurangan moderasi manual, AI Q&A + image generation, 500+ member terlayani."
-      },
-      "description": {
-        "en": "Multi-purpose Discord bot serving 500+ members with Gemini AI Q&A, image generation via HuggingFace, and automated moderation utilities. Cut manual moderation workload ~70%.",
-        "id": "Discord bot multi-fungsi untuk 500+ member dengan Gemini AI Q&A, image generation via HuggingFace, dan utilitas moderasi otomatis. Memangkas beban moderasi manual ~70%."
-      }
-    },
-    {
-      "id": "rfid-data-manager",
-      "name": "Data Manager RFID",
-      "category": "web-app",
-      "categoryLabel": { "en": "Web App", "id": "Web App" },
-      "stack": ["PHP", "Bootstrap 4", "Google API", "MySQL"],
-      "metric": { "en": "60% manual time saved", "id": "60% waktu manual dihemat" },
-      "image": null,
-      "url": null,
-      "github": "https://github.com/juleskuy/Data-Manager-RFID-Web-Application",
-      "challenge": {
-        "en": "Manual RFID data entry was time-consuming and error-prone for 50+ records.",
-        "id": "Entri data RFID manual memakan waktu dan rentan error untuk 50+ record."
-      },
-      "result": {
-        "en": "60% manual time saved, full audit trail, role-based auth, secure sessions.",
-        "id": "60% waktu manual dihemat, audit trail lengkap, role-based auth, session aman."
-      },
-      "description": {
-        "en": "RFID data management system for 50+ records with dynamic load/delete/restore, full audit trail, role-based auth, secure sessions, and Google API integration. Cut manual entry time 60%.",
-        "id": "Sistem manajemen data RFID untuk 50+ record dengan load/delete/restore dinamis, audit trail lengkap, role-based auth, session aman, dan integrasi Google API. Memangkas waktu entri manual 60%."
-      }
-    },
-    {
-      "id": "grow-a-garden",
-      "name": "Grow a Garden",
-      "category": "game",
-      "categoryLabel": { "en": "Game", "id": "Game" },
-      "stack": ["JavaScript", "HTML5", "CSS3", "Canvas"],
-      "metric": { "en": "60 FPS stable", "id": "60 FPS stabil" },
-      "image": null,
-      "url": "https://grow-a-garden-jule.netlify.app/",
-      "github": "https://github.com/juleskuy/grow-a-garden",
-      "challenge": {
-        "en": "Browser-based game needed smooth 60 FPS performance across modern browsers.",
-        "id": "Game berbasis browser butuh performa 60 FPS stabil di browser modern."
-      },
-      "result": {
-        "en": "Stable 60 FPS via optimized Canvas rendering, automated buy/sell mechanics.",
-        "id": "60 FPS stabil via rendering Canvas teroptimasi, mekanik buy/sell otomatis."
-      },
-      "description": {
-        "en": "Browser-based simulation game with automated buy/sell mechanics and optimized Canvas rendering, kept stable at 60 FPS across modern browsers.",
-        "id": "Simulation game berbasis browser dengan mekanik buy/sell otomatis dan rendering Canvas yang dioptimasi, stabil di 60 FPS di browser modern."
+        "en": "Custom multi-branch workforce operations dashboard covering placement records, salary administration, sponsor coordination, and documentation.",
+        "id": "Sistem informasi operasional internal untuk CV Pancaran Kasih Abadi guna mengelola data pekerja, penggajian, galeri, serta artikel di 16 kantor cabang."
       }
     }
   ]

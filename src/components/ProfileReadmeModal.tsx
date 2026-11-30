@@ -118,8 +118,8 @@ export function ProfileReadmeModal({
       heading: locale === 'id' ? '002 / REKAM JEJAK NYATA' : '002 / PRODUCTION TRACK RECORD',
       body:
         locale === 'id'
-          ? 'Telah merilis 35+ proyek dan 12+ sistem produksi: 12–15 REST API & CMS 8+ modul untuk Rensa ID (100% uptime), platform PHP MVC 16 cabang untuk Pancaran Kasih Abadi, optimasi dashboard Apotikita (-65% load: 3,2 dtk → 1,1 dtk), SpendSense (1.200+ MAU), dan peta PLN Kota Bandung (-50% waktu muat).'
-          : 'Delivered 35+ projects and 12+ production systems: 12–15 REST APIs & an 8+ module CMS for Rensa ID (100% uptime), a 16-branch PHP MVC platform for Pancaran Kasih Abadi, Apotikita optimization (-65% load: 3.2s → 1.1s), SpendSense (1,200+ MAU), and PLN Kota Bandung Maps (-50% load).',
+          ? 'Telah merilis 35+ proyek dan 12+ sistem produksi: website katalog & 12–15 REST API CMS 8+ modul Rensa ID (100% uptime), redesign portal Publikasi.in, toko drop Noir Studio & Passly di Cloudflare D1, purwarupa SMAN 23 Bandung, SpendSense (1.200+ MAU), platform 16 cabang Pancaran Kasih Abadi, hingga peta PLN Bandung.'
+          : 'Delivered 35+ projects and 12+ production systems: Rensa ID’s live catalog, 12–15 REST APIs & 8+ module CMS (100% uptime), Publikasi.in portal redesign, Noir Studio & Passly on Cloudflare D1, SMAN 23 Bandung prototype, SpendSense (1,200+ MAU), 16-branch Pancaran Kasih Abadi platform, and PLN Bandung Maps.',
     },
     {
       id: '003' as const,

@@ -87,7 +87,9 @@ describe('Vector Resume Data Builder & PDF Generator', () => {
 
     const enOutput = lastPdfInstance!.output();
     expect(enOutput).toContain('info@juleprod.cloud');
-    expect(enOutput).toContain('3.2s -> 1.1s');
+    expect(enOutput).toContain('Jan 2026 - Present');
+    expect(enOutput).toContain('SINTA 1-6');
+    expect(enOutput).toContain('Passly');
     expect(enOutput).not.toContain('!\x92');
     expect(enOutput).not.toContain('\x21\x92');
     for (const line of enOutput.split('\n').filter((l) => l.endsWith('Tj'))) {
@@ -99,7 +101,9 @@ describe('Vector Resume Data Builder & PDF Generator', () => {
     expect(saveMock).toHaveBeenCalledWith('Zulfan_Nurrahman_Resume_ID.pdf');
     expect(idStates).toEqual([true, false]);
     const idOutput = lastPdfInstance!.output();
-    expect(idOutput).toContain('3,2 dtk -> 1,1 dtk');
+    expect(idOutput).toContain('Jan 2026 - Sekarang');
+    expect(idOutput).toContain('SINTA 1-6');
+    expect(idOutput).toContain('Passly');
     for (const line of idOutput.split('\n').filter((l) => l.endsWith('Tj'))) {
       expect(line).not.toContain('\x00');
     }

@@ -1,54 +1,64 @@
 'use client';
 
 import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 import { OdometerText } from './OdometerText';
 
-export function HorizontalConnector({ height = 26 }: { height?: number }) {
+/**
+ * Concept 05 angled bevel connector with inlaid 11deg Electric Iris slash blade.
+ */
+export function HorizontalConnector({ height = 30 }: { height?: number }) {
   return (
     <div
       data-connector=""
       aria-hidden="true"
-      className="-mx-px flex w-[6px] shrink-0 flex-col"
+      className="relative -mx-[2px] flex w-[12px] shrink-0 items-center justify-center"
       style={{ height: `${height}px` }}
     >
-      <div
-        className="h-[4px] w-full shrink-0 bg-current"
-        style={{
-          clipPath:
-            'path("M 0 0 H 1 C 1 1.1046 1.8954 2 3 2 C 4.1046 2 5 1.1046 5 0 H 6 V 4 H 0 Z")',
-        }}
-      />
-      <div className="-my-px w-full grow bg-current" />
-      <div
-        className="h-[4px] w-full shrink-0 bg-current"
-        style={{
-          clipPath:
-            'path("M 0 0 H 6 V 4 H 5 C 5 2.8954 4.1046 2 3 2 C 1.8954 2 1 2.8954 1 4 H 0 Z")',
-        }}
-      />
+      <svg
+        viewBox="0 0 12 30"
+        fill="none"
+        className="h-full w-full overflow-visible"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M 0 0 L 3 0 L 6 4 L 9 0 L 12 0 L 12 30 L 9 30 L 6 26 L 3 30 L 0 30 Z"
+          fill="currentColor"
+        />
+        <path
+          d="M 6.9 6.5 L 8.5 6.5 L 5.1 23.5 L 3.5 23.5 Z"
+          fill="#9285ff"
+        />
+      </svg>
     </div>
   );
 }
 
-export function VerticalConnector({ width = 28 }: { width?: number }) {
+/**
+ * Vertical angled bevel connector matching Concept 05 geometry.
+ */
+export function VerticalConnector({ width = 30 }: { width?: number }) {
   return (
     <span data-connector="" aria-hidden="true" className="flex justify-center">
-      <div className="-my-px flex h-[6px] flex-row" style={{ width: `${width}px` }}>
-        <div
-          className="h-full w-[4px] shrink-0 bg-current"
-          style={{
-            clipPath:
-              'path("M 0 0 H 4 V 6 H 0 V 5 C 1.1046 5 2 4.1046 2 3 C 2 1.8954 1.1046 1 0 1 Z")',
-          }}
-        />
-        <div className="-mx-px h-full grow bg-current" />
-        <div
-          className="h-full w-[4px] shrink-0 bg-current"
-          style={{
-            clipPath:
-              'path("M 0 0 H 4 V 1 C 2.8954 1 2 1.8954 2 3 C 2 4.1046 2.8954 5 4 5 V 6 H 0 Z")',
-          }}
-        />
+      <div
+        className="relative -my-[2px] flex h-[10px] items-center justify-center"
+        style={{ width: `${width}px` }}
+      >
+        <svg
+          viewBox="0 0 30 10"
+          fill="none"
+          className="h-full w-full overflow-visible"
+          preserveAspectRatio="none"
+        >
+          <path
+            d="M 0 0 L 30 0 L 30 2.5 L 26 5 L 30 7.5 L 30 10 L 0 10 L 0 7.5 L 4 5 L 0 2.5 Z"
+            fill="currentColor"
+          />
+          <path
+            d="M 9.5 4.1 L 21.5 4.1 L 20.5 5.9 L 8.5 5.9 Z"
+            fill="#9285ff"
+          />
+        </svg>
       </div>
     </span>
   );
@@ -70,6 +80,9 @@ interface SplitConnectorButtonProps {
   fullWidth?: boolean;
 }
 
+/**
+ * Concept 05 11deg slanted-chamber CTA button with OdometerText and Iris arrow blade.
+ */
 export function SplitConnectorButton({
   leftText,
   rightText,
@@ -85,28 +98,32 @@ export function SplitConnectorButton({
   fullWidthMobile = false,
   fullWidth = false,
 }: SplitConnectorButtonProps) {
-  const resolvedLabel = ariaLabel ?? `${leftText} ${rightText}`.trim();
-  const palette =
-    variant === 'dark'
-      ? '[&_[data-text]]:bg-[#111116] [&_[data-text]]:text-white [&_[data-connector]]:text-[#111116] hover:[&_[data-text]]:bg-black hover:[&_[data-connector]]:text-black'
-      : '[&_[data-text]]:bg-[#d8dae3] [&_[data-text]]:text-[#111116] [&_[data-connector]]:text-[#d8dae3] hover:[&_[data-text]]:bg-white hover:[&_[data-connector]]:text-white';
+  const combinedLabel = [leftText, rightText].filter(Boolean).join(' ').trim();
+  const resolvedLabel = ariaLabel ?? combinedLabel;
+  const isDark = variant === 'dark';
 
+  const chassisTone = isDark
+    ? 'bg-[#14141e] text-white ring-1 ring-[#9285ff]/45 shadow-[0_12px_26px_-10px_rgba(17,17,22,0.55)] hover:bg-[#1c1c2b] hover:ring-[#9285ff]'
+    : 'bg-[#f4f4f7] text-[#111116] ring-1 ring-[#9285ff]/55 shadow-[0_12px_28px_-10px_rgba(146,133,255,0.42)] hover:bg-white hover:ring-[#9285ff]';
+
+  const bladeTone = isDark
+    ? 'bg-[#9285ff] text-[#111116] group-hover:bg-[#a99dff]'
+    : 'bg-[#4e3bc9] text-white group-hover:bg-[#5e4be0]';
+
+  const cornerTickTone = isDark ? 'border-[#9285ff]' : 'border-[#4e3bc9]';
   const widthClass = fullWidth ? 'w-full' : fullWidthMobile ? 'w-full lg:w-fit' : 'w-fit';
 
-  const baseClass = `odometer-trigger relative inline-flex ${widthClass} min-w-0 shrink-0 cursor-pointer items-center justify-center whitespace-nowrap font-mono text-caption-20 sm:text-body-10 uppercase disabled:pointer-events-none disabled:opacity-50 ${palette} ${className}`;
+  const baseClass = `odometer-trigger group relative inline-flex ${widthClass} h-[48px] min-w-0 max-w-full shrink-0 cursor-pointer items-stretch overflow-hidden rounded-[7px] font-mono text-[12px] sm:text-body-10 font-semibold tracking-[0.04em] sm:tracking-[0.06em] whitespace-nowrap uppercase transition-[background-color,box-shadow,transform] duration-200 active:translate-y-px disabled:pointer-events-none disabled:opacity-50 ${chassisTone} ${className}`;
 
   const inner = (
     <>
       <span
-        data-text=""
-        className="inline-flex h-[48px] items-center rounded-[8px] px-[14px] transition-colors sm:px-[20px] lg:px-[24px]"
-      >
-        <OdometerText text={leftText} animate={!disabled} />
-      </span>
-      <HorizontalConnector />
+        aria-hidden="true"
+        className={`pointer-events-none absolute top-0 left-0 z-20 h-[8px] w-[8px] rounded-tl-[7px] border-t-2 border-l-2 ${cornerTickTone}`}
+      />
       <span
         data-text=""
-        className={`inline-flex h-[48px] items-center rounded-[8px] px-[14px] transition-colors sm:px-[20px] lg:px-[24px] ${
+        className={`inline-flex min-w-0 items-center gap-[6px] sm:gap-[9px] px-[12px] sm:px-[18px] transition-colors lg:pr-[20px] lg:pl-[22px] ${
           fullWidth
             ? 'flex-1 justify-center'
             : fullWidthMobile
@@ -114,17 +131,35 @@ export function SplitConnectorButton({
               : ''
         }`}
       >
-        <OdometerText text={rightText} animate={!disabled} />
-      </span>
-      {pulseDot ? (
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute top-[8px] right-[8px] flex h-[6px] w-[6px]"
-        >
-          <span className="animate-status-ping absolute inline-flex h-[6px] w-[6px] rounded-full bg-[#9285ff]" />
-          <span className="relative inline-flex h-[6px] w-[6px] rounded-full bg-[#9285ff]" />
+        {pulseDot ? (
+          <span
+            aria-hidden="true"
+            className="relative flex h-[7px] w-[7px] shrink-0"
+          >
+            <span
+              className={`animate-status-ping absolute inline-flex h-full w-full rounded-full ${
+                isDark ? 'bg-[#9285ff]' : 'bg-[#4e3bc9]'
+              }`}
+            />
+            <span
+              className={`relative inline-flex h-[7px] w-[7px] rounded-full ${
+                isDark ? 'bg-[#9285ff]' : 'bg-[#4e3bc9]'
+              }`}
+            />
+          </span>
+        ) : null}
+        <span className="min-w-0 truncate">
+          <OdometerText text={combinedLabel} />
         </span>
-      ) : null}
+      </span>
+
+      <span
+        aria-hidden="true"
+        style={{ clipPath: 'polygon(10px 0, 100% 0, 100% 100%, 0 100%)' }}
+        className={`inline-flex w-[40px] sm:w-[48px] shrink-0 items-center justify-center pl-[5px] sm:pl-[6px] transition-colors duration-200 ${bladeTone}`}
+      >
+        <ArrowUpRight className="h-[16px] w-[16px] stroke-[2.5] transition-transform duration-200 group-hover:translate-x-[2px] group-hover:-translate-y-[2px]" />
+      </span>
     </>
   );
 
@@ -136,6 +171,7 @@ export function SplitConnectorButton({
           target="_blank"
           rel="noreferrer"
           aria-label={resolvedLabel}
+          onClick={onClick}
           className={baseClass}
         >
           {inner}
@@ -143,7 +179,7 @@ export function SplitConnectorButton({
       );
     }
     return (
-      <Link href={href} aria-label={resolvedLabel} className={baseClass}>
+      <Link href={href} aria-label={resolvedLabel} onClick={onClick} className={baseClass}>
         {inner}
       </Link>
     );
