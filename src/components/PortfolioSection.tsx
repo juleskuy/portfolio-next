@@ -338,7 +338,7 @@ export function PortfolioSection({
           : 'bg-[#111116] pb-[180px] lg:pb-[260px]'
       }`}
     >
-      <AmbientDarkBackdrop bottomSeam={bottomSeam} />
+      <AmbientDarkBackdrop centerPiece="orb" logoOpacity={0} bottomSeam={bottomSeam} />
 
       <div className="mx-auto flex max-w-[1440px] flex-col gap-[80px]">
         <div className="flex flex-col justify-between gap-[24px] lg:flex-row lg:items-end">

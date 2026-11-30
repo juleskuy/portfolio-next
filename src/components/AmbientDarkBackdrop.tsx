@@ -851,6 +851,8 @@ export function AmbientDarkBackdrop({
     let stageLeft = 0;
     let stageRight = 0;
     let stageWidth = 0;
+    let stageDocTop = 0;
+    let stageHeight = 0;
     let quietDocRects: CachedQuietDocRect[] = [];
     let layoutDirty = true;
     const quietRectsBuf = new Float32Array(MAX_QUIET_RECTS * 4);
@@ -890,10 +892,14 @@ export function AmbientDarkBackdrop({
         stageLeft = sr.left;
         stageRight = sr.right;
         stageWidth = sr.width;
+        stageDocTop = sr.top + sy;
+        stageHeight = sr.height;
       } else {
         stageLeft = 0;
         stageRight = 0;
         stageWidth = 0;
+        stageDocTop = 0;
+        stageHeight = 0;
       }
 
       const nodes = hostSection
@@ -968,6 +974,7 @@ export function AmbientDarkBackdrop({
       let logoCenterX = vpW * 0.5;
       let logoCenterY = vpH * 0.5;
       let baseLogoSize = Math.max(260, Math.round(Math.min(vpW * 0.56, vpH * 0.78, 600)));
+      let effectiveLogoOpacity = resolvedLogoOpacity;
 
       if (isDesktop && stageWidth >= 160) {
         const sLeft = stageLeft + 20;
@@ -983,11 +990,25 @@ export function AmbientDarkBackdrop({
         const scrollFloatY = reduced
           ? 0
           : Math.cos(scrollY * 0.00125) * Math.min(44, vpH * 0.048);
-        logoCenterX = stageCenterX + hoverOffsetX;
-        logoCenterY = vpH * 0.5 + scrollFloatY + hoverOffsetY;
         const maxByWidth = safeW * 0.92;
         const maxByHeight = Math.max(260, (vpH - 180) * 0.8);
         baseLogoSize = Math.max(240, Math.round(Math.min(maxByWidth, maxByHeight, 540)));
+
+        const maxSizeCss = baseLogoSize * (1 + pulseArc * 0.14);
+        const halfSafe = Math.max(140, maxSizeCss * 0.52);
+        const stageTop = stageDocTop - scrollY;
+        const stageBottom = stageTop + stageHeight;
+        const minY = Math.max(cTop + halfSafe, stageTop + halfSafe);
+        const maxY = Math.min(cBottom - halfSafe, stageBottom - halfSafe);
+        const targetY = vpH * 0.5 + scrollFloatY + hoverOffsetY;
+
+        logoCenterX = stageCenterX + hoverOffsetX;
+        if (maxY >= minY) {
+          logoCenterY = Math.min(maxY, Math.max(minY, targetY));
+        } else {
+          logoCenterY = (minY + maxY) * 0.5;
+          effectiveLogoOpacity = 0;
+        }
       } else {
         if (isDesktop) {
           if (isLongPage) {
@@ -1002,9 +1023,21 @@ export function AmbientDarkBackdrop({
           ? 0
           : Math.cos(scrollY * 0.00125) * Math.min(56, vpH * 0.06);
         const faqDropY = isDesktop && !isLongPage && bottomSeam ? vpH * 0.08 : 0;
-        logoCenterX = vpW * anchorXFrac + hoverOffsetX;
-        logoCenterY = vpH * 0.5 + scrollFloatY + faqDropY + hoverOffsetY;
         baseLogoSize = Math.max(260, Math.round(Math.min(vpW * 0.56, vpH * 0.78, 600)));
+
+        const maxSizeCss = baseLogoSize * (1 + pulseArc * 0.14);
+        const halfSafe = Math.max(140, maxSizeCss * 0.52);
+        const minY = cTop + halfSafe;
+        const maxY = cBottom - halfSafe;
+        const targetY = vpH * 0.5 + scrollFloatY + faqDropY + hoverOffsetY;
+
+        logoCenterX = vpW * anchorXFrac + hoverOffsetX;
+        if (maxY >= minY) {
+          logoCenterY = Math.min(maxY, Math.max(minY, targetY));
+        } else {
+          logoCenterY = (minY + maxY) * 0.5;
+          effectiveLogoOpacity = 0;
+        }
       }
       const logoSizeCss = baseLogoSize * (1 + pulseArc * 0.14);
 
@@ -1052,7 +1085,7 @@ export function AmbientDarkBackdrop({
           logoCenterX,
           logoCenterY,
           logoSizeCss,
-          logoOpacity: resolvedLogoOpacity,
+          logoOpacity: effectiveLogoOpacity,
           yaw,
           pitch,
           pulseArc,
