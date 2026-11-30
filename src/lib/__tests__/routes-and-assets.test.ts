@@ -32,9 +32,23 @@ describe('Static Export Routes & Public Assets', () => {
       'public/images/profile.png',
       'public/images/projects/rensa-id.webp',
       'public/images/projects/spendsense.webp',
+      'public/og/default-en.png',
+      'public/og/default-id.png',
+      'public/og/portfolio-en.png',
+      'public/og/portfolio-id.png',
     ];
     for (const rel of required) {
       expect(fs.existsSync(path.join(root, rel))).toBe(true);
+    }
+    for (const ogFile of [
+      'public/og/default-en.png',
+      'public/og/default-id.png',
+      'public/og/portfolio-en.png',
+      'public/og/portfolio-id.png',
+    ]) {
+      const buf = fs.readFileSync(path.join(root, ogFile));
+      expect(buf.readUInt32BE(16)).toBe(1200);
+      expect(buf.readUInt32BE(20)).toBe(630);
     }
     const discordToken = fs.readFileSync(path.join(root, 'public/.well-known/discord'), 'utf8');
     expect(discordToken.trim()).toBe('dh=d0421b750641267f0d040a7f336a034ee3a5c6fe');

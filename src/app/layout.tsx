@@ -12,10 +12,13 @@ export const viewport: Viewport = {
   themeColor: '#111116',
 };
 
+const DEFAULT_TITLE = `${PROFILE.name} - ${PROFILE.title.en}`;
+const DEFAULT_OG_IMAGE = `${SITE_URL}/og/default-en.png`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${PROFILE.name} - ${PROFILE.title.en}`,
+    default: DEFAULT_TITLE,
     template: `%s | ${PROFILE.name}`,
   },
   description: PROFILE.about.en,
@@ -28,6 +31,31 @@ export const metadata: Metadata = {
     apple: '/apple-touch-icon.png',
   },
   manifest: '/site.webmanifest',
+  openGraph: {
+    title: DEFAULT_TITLE,
+    description: PROFILE.about.en,
+    url: SITE_URL,
+    siteName: PROFILE.name,
+    locale: 'en_US',
+    alternateLocale: ['id_ID'],
+    type: 'website',
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: DEFAULT_TITLE,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    site: '@juleskuy',
+    creator: '@juleskuy',
+    title: DEFAULT_TITLE,
+    description: PROFILE.about.en,
+    images: [DEFAULT_OG_IMAGE],
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

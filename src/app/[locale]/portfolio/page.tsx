@@ -23,6 +23,7 @@ export async function generateMetadata({
       locale === 'id'
         ? 'Kumpulan aplikasi web, portal institusi, toko online, dan sistem operasional oleh Zulfan Nurrahman.'
         : 'Selected and archived web applications, institutional portals, storefronts, and operations systems by Zulfan Nurrahman.',
+    image: locale === 'id' ? '/og/portfolio-id.png' : '/og/portfolio-en.png',
   });
 }
 

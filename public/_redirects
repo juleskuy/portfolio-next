@@ -1,3 +1,6 @@
-/portfolio  /en/portfolio  302
-/id/work    /id/portfolio  301
-/en/work    /en/portfolio  301
+/opengraph-image     /og/default-en.png  302
+/en/opengraph-image  /og/default-en.png  302
+/id/opengraph-image  /og/default-id.png  302
+/portfolio           /en/portfolio       302
+/id/work             /id/portfolio       301
+/en/work             /en/portfolio       301

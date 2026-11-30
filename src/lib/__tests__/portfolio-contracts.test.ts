@@ -104,16 +104,41 @@ describe('Juleskuy Portfolio Contracts', () => {
     expect(en).not.toHaveProperty('impact');
   });
 
-  it('builds valid locale metadata with hreflang alternates and full-name branding', () => {
-    const meta = buildLocaleMetadata({
+  it('builds valid locale metadata with hreflang alternates, 1200x630 OG images, and full-name branding', () => {
+    const enHomeMeta = buildLocaleMetadata({
+      locale: 'en',
+      path: '',
+      title: 'Zulfan Nurrahman - Full-Stack Web Developer',
+      absoluteTitle: true,
+      description: 'Full-Stack Web Developer in Bandung.',
+    });
+    expect(enHomeMeta.openGraph?.locale).toBe('en_US');
+    expect(enHomeMeta.twitter).toMatchObject({ card: 'summary_large_image', site: '@juleskuy' });
+    expect(
+      (enHomeMeta.openGraph?.images as Array<{ url: string; width: number; height: number }>)[0]
+    ).toMatchObject({
+      url: 'https://juleskuy.cloud/og/default-en.png',
+      width: 1200,
+      height: 630,
+    });
+
+    const idPortfolioMeta = buildLocaleMetadata({
       locale: 'id',
       path: '/portfolio',
       title: 'Semua Proyek',
       description: 'Kumpulan proyek web oleh Zulfan Nurrahman.',
+      image: '/og/portfolio-id.png',
     });
-    expect(meta.alternates?.canonical).toBe('https://juleskuy.cloud/id/portfolio');
-    expect(meta.alternates?.languages?.en).toBe('https://juleskuy.cloud/en/portfolio');
-    expect(meta.openGraph?.siteName).toBe('Zulfan Nurrahman');
+    expect(idPortfolioMeta.alternates?.canonical).toBe('https://juleskuy.cloud/id/portfolio');
+    expect(idPortfolioMeta.alternates?.languages?.en).toBe('https://juleskuy.cloud/en/portfolio');
+    expect(idPortfolioMeta.openGraph?.siteName).toBe('Zulfan Nurrahman');
+    expect(
+      (idPortfolioMeta.openGraph?.images as Array<{ url: string; width: number; height: number }>)[0]
+    ).toMatchObject({
+      url: 'https://juleskuy.cloud/og/portfolio-id.png',
+      width: 1200,
+      height: 630,
+    });
     expect(getDictionary('en').brand.name).toBe('Zulfan Nurrahman');
     expect(getDictionary('id').brand.name).toBe('Zulfan Nurrahman');
   });
