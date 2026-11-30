@@ -2,11 +2,11 @@ import type { Messages } from '@/lib/i18n-types';
 
 export const enMessages: Messages = {
   brand: {
-    name: 'juleskuy',
+    name: 'Zulfan Nurrahman',
     role: 'Full-Stack Web Developer',
     location: 'Bandung, West Java, Indonesia',
     statusTicker:
-      'Zulfan Nurrahman (juleskuy) · Available for Full-Stack Roles / Freelance · Bandung, ID (UTC+7)',
+      'Zulfan Nurrahman · Available for Full-Stack Roles / Freelance · Bandung, ID (UTC+7)',
   },
   nav: {
     about: 'About',
@@ -20,7 +20,7 @@ export const enMessages: Messages = {
   },
   hero: {
     greeting: 'AVAILABLE FOR ROLES & SELECT BUILDS',
-    eyebrow: '@juleskuy · Bandung, Indonesia',
+    eyebrow: 'Bandung, Indonesia · Since 2020',
     headline: 'Zulfan Nurrahman',
     subcopy:
       'Full-Stack Web Developer building fast, maintainable Next.js, React, and Laravel web applications since 2020.',
@@ -82,7 +82,7 @@ export const enMessages: Messages = {
   readmeModal: {
     trigger: 'Quick bio',
     title: 'README ╱ ZULFAN NURRAHMAN',
-    subtitle: 'FULL-STACK ENGINEER DOSSIER (JULESKUY)',
+    subtitle: 'FULL-STACK ENGINEER DOSSIER',
   },
   footer: {
     navigationLabel: 'Portfolio',

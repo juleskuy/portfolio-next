@@ -20,7 +20,7 @@ export function buildLocaleMetadata(input: PageMetadataInput): Metadata {
     : `${SITE_URL}${ogImagePath}`;
   const fullTitle = input.absoluteTitle
     ? input.title
-    : `${input.title} | Zulfan Nurrahman (juleskuy)`;
+    : `${input.title} | Zulfan Nurrahman`;
 
   return {
     title: input.absoluteTitle ? { absolute: input.title } : input.title,
@@ -37,7 +37,7 @@ export function buildLocaleMetadata(input: PageMetadataInput): Metadata {
       title: fullTitle,
       description: input.description,
       url: canonicalUrl,
-      siteName: 'Zulfan Nurrahman (juleskuy)',
+      siteName: 'Zulfan Nurrahman',
       locale: input.locale === 'id' ? 'id_ID' : 'en_US',
       alternateLocale: [input.locale === 'id' ? 'en_US' : 'id_ID'],
       type: 'website',

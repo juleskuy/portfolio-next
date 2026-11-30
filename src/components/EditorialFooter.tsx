@@ -64,11 +64,11 @@ export function EditorialFooter({
           <div className="flex flex-col items-start gap-[24px] lg:col-span-5">
             <Link
               href={`/${locale}`}
-              aria-label="juleskuy Home"
+              aria-label="Zulfan Nurrahman Home"
               className="inline-flex items-center gap-[12px] font-mono text-[22px] font-semibold tracking-tight text-[#111116] uppercase lg:text-[26px]"
             >
               <BrandMark tone="light" className="h-[36px] w-[36px] lg:h-[42px] lg:w-[42px]" />
-              <span>juleskuy</span>
+              <span>Zulfan Nurrahman</span>
             </Link>
 
             <p className="text-body-10 max-w-[420px] text-[#575a6b]">{PROFILE.about[locale]}</p>
@@ -148,7 +148,7 @@ export function EditorialFooter({
             <span suppressHydrationWarning className="inline-block w-[4ch] tabular-nums">
               {new Date().getFullYear()}
             </span>{' '}
-            Zulfan Nurrahman (juleskuy) — Bandung, ID · {copy.replySla}
+            Zulfan Nurrahman — Bandung, ID · {copy.replySla}
           </p>
           <a
             href={STUDIO_URL}

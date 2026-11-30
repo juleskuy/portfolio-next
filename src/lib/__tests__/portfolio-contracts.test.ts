@@ -102,7 +102,7 @@ describe('Juleskuy Portfolio Contracts', () => {
     expect(en).not.toHaveProperty('impact');
   });
 
-  it('builds valid locale metadata with hreflang alternates', () => {
+  it('builds valid locale metadata with hreflang alternates and full-name branding', () => {
     const meta = buildLocaleMetadata({
       locale: 'id',
       path: '/portfolio',
@@ -111,5 +111,8 @@ describe('Juleskuy Portfolio Contracts', () => {
     });
     expect(meta.alternates?.canonical).toBe('https://juleskuy.cloud/id/portfolio');
     expect(meta.alternates?.languages?.en).toBe('https://juleskuy.cloud/en/portfolio');
+    expect(meta.openGraph?.siteName).toBe('Zulfan Nurrahman');
+    expect(getDictionary('en').brand.name).toBe('Zulfan Nurrahman');
+    expect(getDictionary('id').brand.name).toBe('Zulfan Nurrahman');
   });
 });

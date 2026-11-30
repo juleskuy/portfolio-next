@@ -107,7 +107,7 @@ export function Bios404Screen({
       className="bios-scanlines fixed inset-0 z-[70] flex cursor-pointer flex-col bg-[#0000a8] font-mono text-caption-10 text-[#c6c6c6] selection:bg-[#d4d4d4] selection:text-[#0000a8]"
     >
       <div className="relative flex shrink-0 items-center justify-between gap-[12px] bg-[#a8a8a8] px-[16px] py-[4px] font-semibold text-[#000080]">
-        <span>JULEBIOS(C)2026 Zulfan Nurrahman (juleskuy)</span>
+        <span>JULEBIOS(C)2026 Zulfan Nurrahman</span>
         <span className="hidden sm:inline">v2.0</span>
       </div>
 
@@ -155,7 +155,7 @@ export function Bios404Screen({
               <div className="text-white">=== JULEBIOS CMOS SETUP UTILITY (v2.0) ===</div>
               <div className="h-[10px]" />
               <div className="text-[#54fcfc]">Primary Locale ......... EN / ID (Bilingual Static Export)</div>
-              <div>Engineer ............... Zulfan Nurrahman (juleskuy)</div>
+              <div>Engineer ............... Zulfan Nurrahman</div>
               <div>Base ................... Bandung, Indonesia (WIB / UTC+7)</div>
               <div>Core Stack ............. Next.js 16 · React 19 · TypeScript · Laravel · Vue</div>
               <div>Email .................. info@juleprod.cloud</div>

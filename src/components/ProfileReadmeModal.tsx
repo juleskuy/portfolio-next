@@ -109,8 +109,8 @@ export function ProfileReadmeModal({
       heading: locale === 'id' ? '001 / PROFIL PERSONAL' : '001 / PERSONAL PROFILE',
       body:
         locale === 'id'
-          ? 'Saya Zulfan Nurrahman (juleskuy) — Full-Stack Web Developer di Bandung (S.Kom., UNIKOM; alumni RPL SMKN 4 Bandung). Berpengalaman sejak 2020 merancang aplikasi web interaktif, sistem backend PHP/Laravel, REST API, serta arsitektur Next.js + TypeScript yang cepat dan terawat.'
-          : 'I am Zulfan Nurrahman (juleskuy) — a Bandung-based Full-Stack Web Developer (S.Kom., UNIKOM; SMKN 4 Bandung Software Engineering). Building full-stack Next.js + TypeScript web systems, Laravel/PHP backends, and REST APIs since 2020.',
+          ? 'Saya Zulfan Nurrahman (Jule) — Full-Stack Web Developer di Bandung (S.Kom., UNIKOM; alumni RPL SMKN 4 Bandung). Berpengalaman sejak 2020 merancang aplikasi web interaktif, sistem backend PHP/Laravel, REST API, serta arsitektur Next.js + TypeScript yang cepat dan terawat.'
+          : 'I am Zulfan Nurrahman (Jule) — a Bandung-based Full-Stack Web Developer (S.Kom., UNIKOM; SMKN 4 Bandung Software Engineering). Building full-stack Next.js + TypeScript web systems, Laravel/PHP backends, and REST APIs since 2020.',
     },
     {
       id: '002' as const,

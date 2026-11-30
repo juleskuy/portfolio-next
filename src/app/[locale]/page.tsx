@@ -26,7 +26,7 @@ export async function generateMetadata({
   return buildLocaleMetadata({
     locale,
     path: '',
-    title: `${PROFILE.name} (${PROFILE.handle}) — Full-Stack Web Developer`,
+    title: `${PROFILE.name} — Full-Stack Web Developer`,
     absoluteTitle: true,
     description: PROFILE.about[locale],
   });
@@ -65,7 +65,7 @@ export default async function HomePage({
         '@type': 'WebSite',
         '@id': `${SITE_URL}/#website`,
         url: `${SITE_URL}/${locale}`,
-        name: `${PROFILE.name} (${PROFILE.handle})`,
+        name: PROFILE.name,
         inLanguage: locale,
         author: { '@id': `${SITE_URL}/#person` },
       },

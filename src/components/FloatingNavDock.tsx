@@ -194,7 +194,7 @@ export function FloatingNavDock({ locale, labels, statusTicker }: FloatingNavDoc
           >
             <Link
               href={`/${locale}`}
-              aria-label="juleskuy Home"
+              aria-label="Zulfan Nurrahman Home"
               className="group inline-flex h-full shrink-0 items-center"
             >
               <span
@@ -204,7 +204,8 @@ export function FloatingNavDock({ locale, labels, statusTicker }: FloatingNavDoc
                 <BrandMark className="h-[20px] w-[20px] sm:h-[22px] sm:w-[22px]" />
               </span>
               <span className="pr-[10px] pl-[5px] font-mono text-[11px] font-bold tracking-[0.06em] text-white uppercase sm:pr-[12px] sm:pl-[6px] sm:text-[13px] sm:tracking-[0.08em]">
-                juleskuy
+                <span className="sm:hidden">Zulfan N.</span>
+                <span className="hidden sm:inline">Zulfan Nurrahman</span>
               </span>
             </Link>
 

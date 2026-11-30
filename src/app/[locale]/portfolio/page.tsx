@@ -21,8 +21,8 @@ export async function generateMetadata({
     title: locale === 'id' ? 'Arsip Portofolio (10 Proyek)' : 'Portfolio Archive (10 Projects)',
     description:
       locale === 'id'
-        ? 'Seluruh 10 proyek aplikasi web, portal institusi, toko online, dan sistem operasional oleh Zulfan Nurrahman (juleskuy).'
-        : 'All 10 shipped web applications, institutional portals, storefronts, and operations systems by Zulfan Nurrahman (juleskuy).',
+        ? 'Seluruh 10 proyek aplikasi web, portal institusi, toko online, dan sistem operasional oleh Zulfan Nurrahman.'
+        : 'All 10 shipped web applications, institutional portals, storefronts, and operations systems by Zulfan Nurrahman.',
   });
 }
 

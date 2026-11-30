@@ -15,8 +15,8 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${PROFILE.name} (${PROFILE.handle}) — ${PROFILE.title.en}`,
-    template: `%s | ${PROFILE.name} (${PROFILE.handle})`,
+    default: `${PROFILE.name} — ${PROFILE.title.en}`,
+    template: `%s | ${PROFILE.name}`,
   },
   description: PROFILE.about.en,
   icons: {
