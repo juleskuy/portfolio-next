@@ -106,9 +106,9 @@ void main() {
     ? 0.0
     : clamp(0.040 + pow(normCloud, 1.45) * 0.13 + glint, 0.0, 0.21);
 
-  bool bgIsIris = (cellRand > 0.945) || (bgCharRand > 0.45 && bgCharRand < 0.478);
+  bool bgIsIris = (cellRand > 0.978) || (bgCharRand > 0.45 && bgCharRand < 0.462);
   vec3 bgCol = bgIsIris ? iris : frost;
-  if (bgIsIris) bgAlpha = min(0.28, bgAlpha * 1.18);
+  if (bgIsIris) bgAlpha = min(0.24, bgAlpha * 1.12);
   float bgCharIdx = floor(bgCharRand * uCharCount);
 
   float quietMask = 1.0;
@@ -139,8 +139,8 @@ void main() {
   }
 
   if (energyBoost > 0.01) {
-    bgAlpha = min(0.86, bgAlpha + energyBoost * (0.28 + normCloud * 0.36));
-    bgCol = mix(bgCol, iris, clamp(energyBoost * 0.85, 0.0, 0.85));
+    bgAlpha = min(0.82, bgAlpha + energyBoost * (0.28 + normCloud * 0.36));
+    bgCol = mix(bgCol, iris, clamp(energyBoost * 0.35, 0.0, 0.35));
   }
 
   bgAlpha *= quietMask;
@@ -245,7 +245,7 @@ vec3 calcNormal(vec3 p) {
 
 void main() {
   vec3 frost  = vec3(0.957, 0.957, 0.969);
-  vec3 chrome = vec3(0.640, 0.665, 0.765);
+  vec3 chrome = vec3(0.670, 0.675, 0.705);
   vec3 iris   = vec3(0.573, 0.522, 1.000);
 
   vec2 localCell = floor(gl_FragCoord.xy);
@@ -267,9 +267,9 @@ void main() {
     ? 0.0
     : clamp(0.040 + pow(normCloud, 1.45) * 0.13 + glint, 0.0, 0.21);
 
-  bool bgIsIris = (cellRand > 0.945) || (bgCharRand > 0.45 && bgCharRand < 0.478);
+  bool bgIsIris = (cellRand > 0.978) || (bgCharRand > 0.45 && bgCharRand < 0.462);
   vec3 bgCol = bgIsIris ? iris : frost;
-  if (bgIsIris) bgAlpha = min(0.28, bgAlpha * 1.18);
+  if (bgIsIris) bgAlpha = min(0.24, bgAlpha * 1.12);
   float bgCharIdx = floor(bgCharRand * uCharCount);
 
   float quietMask = 1.0;
@@ -300,8 +300,8 @@ void main() {
   }
 
   if (energyBoost > 0.01) {
-    bgAlpha = min(0.86, bgAlpha + energyBoost * (0.28 + normCloud * 0.36));
-    bgCol = mix(bgCol, iris, clamp(energyBoost * 0.85, 0.0, 0.85));
+    bgAlpha = min(0.82, bgAlpha + energyBoost * (0.28 + normCloud * 0.36));
+    bgCol = mix(bgCol, iris, clamp(energyBoost * 0.35, 0.0, 0.35));
   }
 
   vec2 logoUv = vec2(
@@ -380,12 +380,12 @@ void main() {
       finalGlyphAlpha = max(bgAlpha, sculptedAlpha);
       finalGlyphCol = mix(bgCol, tint, clamp(uLogoOpacity * 1.15, 0.0, 1.0));
     } else {
-      finalGlyphAlpha = min(0.52, bgAlpha + 0.12 * uLogoOpacity);
-      finalGlyphCol = mix(bgCol, iris, 0.35 * uLogoOpacity);
+      finalGlyphAlpha = min(0.50, bgAlpha + 0.10 * uLogoOpacity);
+      finalGlyphCol = mix(bgCol, chrome, 0.32 * uLogoOpacity);
     }
   } else if (pierceAura > 0.008) {
-    finalGlyphAlpha = min(0.56, bgAlpha + pierceAura * 0.75);
-    finalGlyphCol = mix(bgCol, iris, clamp(pierceAura * 2.2, 0.0, 0.65));
+    finalGlyphAlpha = min(0.52, bgAlpha + pierceAura * 0.65);
+    finalGlyphCol = mix(bgCol, frost, clamp(pierceAura * 1.6, 0.0, 0.50));
   }
 
   finalGlyphAlpha *= quietMask;
@@ -414,8 +414,7 @@ uniform float uCharCount;
 out vec4 fragColor;
 
 void main() {
-  vec3 obsidian = vec3(17.0 / 255.0, 17.0 / 255.0, 22.0 / 255.0);
-  vec3 deepIris = vec3(78.0 / 255.0, 59.0 / 255.0, 201.0 / 255.0);
+  vec3 obsidian = vec3(9.0 / 255.0, 9.0 / 255.0, 11.0 / 255.0);
 
   vec2 fragLocalCss = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y) / uDpr;
   vec2 screenCss = fragLocalCss + uCanvasOriginCss;
@@ -428,14 +427,13 @@ void main() {
   vec4 colAlpha = texelFetch(uCellCol, tc, 0);
   vec4 meta = texelFetch(uCellMeta, tc, 0);
   float charIdx = floor(meta.r * 255.0);
-  float pierceAura = meta.g * 0.333333;
 
   float uGlyph = (mod(charIdx, uCharCount) + inCell.x) / uCharCount;
   float glyphSample = texture(uAtlas, vec2(uGlyph, inCell.y)).a;
 
   float ign = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
   float dither = (ign - 0.5) / 255.0;
-  vec3 baseCol = obsidian + deepIris * (pierceAura * 0.55) + dither;
+  vec3 baseCol = obsidian + dither;
   vec3 outCol = mix(baseCol, colAlpha.rgb, clamp(glyphSample * colAlpha.a, 0.0, 1.0));
 
   fragColor = vec4(clamp(outCol, 0.0, 1.0), 1.0);
@@ -1108,7 +1106,7 @@ export function AmbientDarkBackdrop({
         if (renderer) {
           ctx2d.drawImage(renderer.canvas, 0, 0, canvasW, canvasH);
         } else {
-          ctx2d.fillStyle = '#111116';
+          ctx2d.fillStyle = '#09090b';
           ctx2d.fillRect(0, 0, canvasW, canvasH);
         }
 
@@ -1189,7 +1187,7 @@ export function AmbientDarkBackdrop({
                   (d === 2 && bf > 0.77);
                 if (wantPill) {
                   ctx2d.globalAlpha = 1;
-                  ctx2d.fillStyle = '#181825';
+                  ctx2d.fillStyle = '#121215';
                   ctx2d.fillRect(x, wy, cellW + 0.5, cellH + 0.5);
                   ctx2d.globalAlpha = 0.78;
                   ctx2d.drawImage(atlas.canvas, idx * sw, rowIdx * sh, sw, sh, x, wy, cellW, cellH);
@@ -1375,7 +1373,7 @@ export function AmbientDarkBackdrop({
       ref={containerRef}
       aria-hidden="true"
       className={`pointer-events-none absolute inset-0 -z-10 overflow-clip ${
-        bottomSeam ? 'bg-transparent' : 'bg-[#111116]'
+        bottomSeam ? 'bg-transparent' : 'bg-[#09090b]'
       }`}
     >
       <div className="sticky top-0 h-[min(100%,100svh)] w-full overflow-hidden">

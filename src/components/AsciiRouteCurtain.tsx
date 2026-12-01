@@ -113,7 +113,7 @@ function createGrid(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D): C
   const cellW = width / cols;
   const cellH = height / rows;
   const styles = getComputedStyle(canvas);
-  const bg = styles.getPropertyValue('--ascii-transition-bg').trim() || '#111116';
+  const bg = styles.getPropertyValue('--ascii-transition-bg').trim() || '#09090b';
   const color = styles.getPropertyValue('--ascii-transition-color').trim() || '#f4f4f7';
 
   const count = cols * rows;

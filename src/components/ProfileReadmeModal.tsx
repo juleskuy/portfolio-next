@@ -142,7 +142,7 @@ export function ProfileReadmeModal({
           onClick={() => setOpen(true)}
           aria-haspopup="dialog"
           aria-expanded={open}
-          className="odometer-trigger inline-flex cursor-pointer flex-col items-end font-mono text-caption-10 whitespace-nowrap uppercase [&_[data-connector]]:text-[#d8dae3] [&_[data-icon]]:bg-[#d8dae3] [&_[data-icon]]:text-[#111116] [&_[data-label]]:bg-[#d8dae3] [&_[data-label]]:text-[#111116] hover:[&_[data-connector]]:text-white hover:[&_[data-icon]]:bg-white hover:[&_[data-label]]:bg-white"
+          className="odometer-trigger inline-flex cursor-pointer flex-col items-end font-mono text-caption-10 whitespace-nowrap uppercase [&_[data-connector]]:text-[#d8dae3] [&_[data-icon]]:bg-[#d8dae3] [&_[data-icon]]:text-[#09090b] [&_[data-label]]:bg-[#d8dae3] [&_[data-label]]:text-[#09090b] hover:[&_[data-connector]]:text-white hover:[&_[data-icon]]:bg-white hover:[&_[data-label]]:bg-white"
         >
           <span
             data-label=""
@@ -188,7 +188,7 @@ export function ProfileReadmeModal({
                     transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
                     className="w-full max-w-[780px]"
                   >
-                    <CheckerFrame innerClassName="bg-[#111116] text-white">
+                    <CheckerFrame innerClassName="bg-[#09090b] text-white">
                       <div className="flex items-center justify-between border-b border-white/10 px-[20px] py-[14px]">
                         <div>
                           <p className="font-mono text-caption-10 font-semibold text-white uppercase">
@@ -226,7 +226,7 @@ export function ProfileReadmeModal({
                                 onClick={() => setActiveSection(s.id)}
                                 className={`relative cursor-pointer overflow-hidden rounded-[4px] px-[10px] py-[8px] text-left font-mono text-ui uppercase transition-colors ${
                                   active
-                                    ? 'font-semibold text-[#111116]'
+                                    ? 'font-semibold text-[#09090b]'
                                     : 'text-[#d8dae3] hover:bg-white/10 hover:text-white'
                                 }`}
                               >
@@ -287,7 +287,7 @@ export function ProfileReadmeModal({
                                     : 'Download CV PDF'
                               }
                               onClick={() => void generateResumePDF(locale, setDownloading)}
-                              className="odometer-trigger inline-flex cursor-pointer items-center gap-[8px] rounded-[4px] bg-[#d8dae3] px-[14px] py-[8px] font-semibold text-[#111116] transition-colors hover:bg-white disabled:opacity-60"
+                              className="odometer-trigger inline-flex cursor-pointer items-center gap-[8px] rounded-[4px] bg-[#d8dae3] px-[14px] py-[8px] font-semibold text-[#09090b] transition-colors hover:bg-white disabled:opacity-60"
                             >
                               <FileDown className="h-[14px] w-[14px]" aria-hidden="true" />
                               <OdometerText

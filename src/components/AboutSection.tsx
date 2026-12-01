@@ -13,11 +13,11 @@ export function AboutSection({
   return (
     <section
       id="about"
-      className="scroll-mt-[84px] bg-[#f4f4f7] px-[16px] pt-[72px] pb-[88px] text-[#111116] lg:px-[80px] lg:pt-[96px] lg:pb-[120px]"
+      className="scroll-mt-[84px] bg-[#f4f4f7] px-[16px] pt-[72px] pb-[88px] text-[#09090b] lg:px-[80px] lg:pt-[96px] lg:pb-[120px]"
     >
       <div className="mx-auto max-w-[1040px]">
         <MotionReveal>
-          <CheckerFrame innerClassName="bg-[#111116] p-[24px] text-white sm:p-[36px] lg:p-[48px]">
+          <CheckerFrame innerClassName="bg-[#09090b] p-[24px] text-white sm:p-[36px] lg:p-[48px]">
             <div className="flex flex-wrap items-center justify-between gap-[12px] border-b border-dashed border-white/15 pb-[16px] font-mono text-caption-10 uppercase">
               <span className="text-[#9285ff]">{copy.eyebrow}</span>
               <span className="text-white/60">{copy.credentialTag}</span>

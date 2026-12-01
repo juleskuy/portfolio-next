@@ -37,7 +37,7 @@ export default async function PortfolioArchivePage({
   const m = getDictionary(locale);
 
   return (
-    <div className="min-h-svh overflow-x-clip bg-[#111116] text-white">
+    <div className="min-h-svh overflow-x-clip bg-[#09090b] text-white">
       <FloatingNavDock locale={locale} labels={m.nav} statusTicker={m.brand.statusTicker} />
       <main id="main-content">
         <PortfolioSection locale={locale} copy={m.showcase} headingAs="h1" bottomSeam />

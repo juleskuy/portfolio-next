@@ -2,7 +2,7 @@
 
 @theme inline {
   --color-off-white: #f4f4f7;
-  --color-obsidian: #111116;
+  --color-obsidian: #09090b;
   --color-black-deep: #000000;
   --color-dark-grey: #575a6b;
   --color-ghost-grey: #d8dae3;
@@ -14,7 +14,7 @@
   --color-surface-subtle: #e7e8ee;
   --color-border: #d0d2dc;
   --color-border-input: #575a6b;
-  --color-text: #111116;
+  --color-text: #09090b;
   --color-text-muted: #575a6b;
   --color-accent: #4e3bc9;
   --color-accent-hover: #3f2eb0;
@@ -23,15 +23,15 @@
   --color-success: #15803d;
   --color-warning: #b45309;
 
-  --color-dark-bg: #111116;
-  --color-dark-surface: #1a1a22;
-  --color-dark-elevated: #24242f;
+  --color-dark-bg: #09090b;
+  --color-dark-surface: #121215;
+  --color-dark-elevated: #1c1c21;
   --color-dark-border: rgba(255, 255, 255, 0.14);
   --color-dark-border-input: rgba(255, 255, 255, 0.25);
   --color-dark-text: #ffffff;
   --color-dark-text-muted: #d8dae3;
   --color-dark-accent: #9285ff;
-  --color-on-dark-accent: #0e0e17;
+  --color-on-dark-accent: #09090b;
   --color-dark-danger: #f87171;
   --color-dark-success: #4ade80;
   --color-dark-warning: #fbbf24;
@@ -51,7 +51,7 @@
 
 :root {
   color-scheme: light;
-  --ascii-transition-bg: #111116;
+  --ascii-transition-bg: #09090b;
   --ascii-transition-color: #f4f4f7;
   --fluid-min-w: 375;
   --fluid-max-w: 1600;
@@ -69,8 +69,8 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #111116;
-  color: #111116;
+  background-color: #09090b;
+  color: #09090b;
 }
 
 html.lenis,
@@ -101,8 +101,8 @@ html.lenis body {
 
 body {
   font-family: var(--font-sans);
-  background-color: #111116;
-  color: #111116;
+  background-color: #09090b;
+  color: #09090b;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -153,15 +153,15 @@ body {
 
 /* 11deg Diagonal Architectural Slash-Hatch Outer Bezel (matching //J BrandMark slant) */
 .checker-frame {
-  background-color: #09090f;
+  background-color: #060608;
   background-image: repeating-linear-gradient(
     101deg,
-    rgba(146, 133, 255, 0.28) 0px,
-    rgba(146, 133, 255, 0.28) 1px,
+    rgba(146, 133, 255, 0.24) 0px,
+    rgba(146, 133, 255, 0.24) 1px,
     transparent 1px,
     transparent 5px,
-    rgba(244, 244, 247, 0.14) 5px,
-    rgba(244, 244, 247, 0.14) 6px,
+    rgba(244, 244, 247, 0.12) 5px,
+    rgba(244, 244, 247, 0.12) 6px,
     transparent 6px,
     transparent 11px
   );

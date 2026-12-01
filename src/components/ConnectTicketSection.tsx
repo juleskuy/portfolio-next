@@ -78,7 +78,7 @@ export function ConnectTicketSection({
   return (
     <section
       id="connect"
-      className="relative z-10 bg-[#f4f4f7] px-[16px] pt-[96px] pb-[96px] text-[#111116] lg:px-[80px] lg:pt-[140px] lg:pb-[160px]"
+      className="relative z-10 bg-[#f4f4f7] px-[16px] pt-[96px] pb-[96px] text-[#09090b] lg:px-[80px] lg:pt-[140px] lg:pb-[160px]"
     >
       <div className="mx-auto flex max-w-[1440px] flex-col gap-[48px]">
         <div className="flex flex-col gap-[16px] lg:flex-row lg:items-end lg:justify-between">
@@ -89,7 +89,7 @@ export function ConnectTicketSection({
             <SplitLineReveal
               as="h2"
               text={copy.heading}
-              className="text-headline-10 font-medium text-balance text-[#111116]"
+              className="text-headline-10 font-medium text-balance text-[#09090b]"
             />
           </div>
           <p className="text-body-20 max-w-[440px] text-[#575a6b]">{copy.subcopy}</p>
@@ -98,7 +98,7 @@ export function ConnectTicketSection({
         <MotionReveal>
           <div className="grid text-white lg:grid-cols-2 xl:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
             {/* Left Perforated Half: Direct Channels & Social Grid */}
-            <div className="ticket-notches ticket-notch-left flex flex-col justify-between gap-[28px] rounded-t-[12px] bg-[#111116] px-[20px] pt-[24px] pb-[28px] lg:rounded-l-[12px] lg:rounded-tr-none lg:p-[40px]">
+            <div className="ticket-notches ticket-notch-left flex flex-col justify-between gap-[28px] rounded-t-[12px] bg-[#09090b] px-[20px] pt-[24px] pb-[28px] lg:rounded-l-[12px] lg:rounded-tr-none lg:p-[40px]">
               <div className="flex flex-wrap items-center justify-between gap-[12px] border-b border-dashed border-white/20 pb-[14px] font-mono text-caption-10 uppercase">
                 <span className="text-[#f4f4f7]">{copy.leftHeader}</span>
                 <span className="text-[#9285ff]">{copy.leftTag}</span>
@@ -194,7 +194,7 @@ export function ConnectTicketSection({
             </div>
 
             {/* Right Perforated Half: Resume PDF + Studio Bridge */}
-            <div className="ticket-notches ticket-notch-right relative -mt-px flex flex-col justify-between gap-[28px] rounded-b-[12px] bg-[#111116] px-[20px] pt-[28px] pb-[24px] lg:mt-0 lg:-ml-px lg:rounded-r-[12px] lg:rounded-bl-none lg:p-[40px]">
+            <div className="ticket-notches ticket-notch-right relative -mt-px flex flex-col justify-between gap-[28px] rounded-b-[12px] bg-[#09090b] px-[20px] pt-[28px] pb-[24px] lg:mt-0 lg:-ml-px lg:rounded-r-[12px] lg:rounded-bl-none lg:p-[40px]">
               <span
                 aria-hidden="true"
                 className="ticket-perforation pointer-events-none absolute inset-x-[24px] top-0 h-px text-white/25 lg:inset-x-auto lg:inset-y-[24px] lg:left-0 lg:h-auto lg:w-px"
@@ -226,7 +226,7 @@ export function ConnectTicketSection({
                   </div>
                 </div>
 
-                <div className="space-y-[12px] rounded-[8px] border border-dashed border-[#9285ff]/35 bg-[#9285ff]/[0.06] p-[18px]">
+                <div className="space-y-[12px] rounded-[8px] border border-dashed border-[#9285ff]/40 bg-white/[0.03] p-[18px]">
                   <h3 className="font-mono text-caption-10 font-semibold text-white uppercase">
                     {copy.studioTitle}
                   </h3>

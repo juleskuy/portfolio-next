@@ -56,7 +56,7 @@ export function getSeamGlyphAtlas(): SeamGlyphAtlas {
     actx.textAlign = 'center';
     actx.textBaseline = 'middle';
     const yOff = cellH * 0.56;
-    actx.fillStyle = '#111116';
+    actx.fillStyle = '#09090b';
     SEAM_ALL_CHARS.forEach((ch, idx) => actx.fillText(ch, idx * cellW + cellW * 0.5, yOff));
     actx.fillStyle = '#f4f4f7';
     SEAM_ALL_CHARS.forEach((ch, idx) => actx.fillText(ch, idx * cellW + cellW * 0.5, cellH + yOff));
@@ -93,8 +93,8 @@ export function SeamTransition({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const isTransparentTop = from === 'transparent';
   const isTransparentBottom = to === 'transparent';
-  const topColor = from === 'light' ? '#f4f4f7' : '#111116';
-  const bottomColor = to === 'light' ? '#f4f4f7' : '#111116';
+  const topColor = from === 'light' ? '#f4f4f7' : '#09090b';
+  const bottomColor = to === 'light' ? '#f4f4f7' : '#09090b';
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -299,7 +299,7 @@ export function SeamTransition({
                   (!compact && dist === 2 && blockField > 0.75));
               if (wantPill) {
                 ctx.globalAlpha = 1;
-                ctx.fillStyle = darkAmbientTop ? '#191926' : topColor;
+                ctx.fillStyle = darkAmbientTop ? '#121215' : topColor;
                 ctx.fillRect(x, y, cellW + 0.5, cellH + 0.5);
                 blitGlyph(ch, topIsDark, x, y, darkAmbientTop ? 0.74 : 0.95);
               } else if (glyphField > 0.45 + absDist * 0.072 && fine > 0.26) {

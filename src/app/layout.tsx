@@ -9,7 +9,7 @@ import { SmoothScrollProvider } from '@/components/SmoothScrollProvider';
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#111116',
+  themeColor: '#09090b',
 };
 
 const DEFAULT_TITLE = `${PROFILE.name} - ${PROFILE.title.en}`;

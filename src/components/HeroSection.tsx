@@ -15,14 +15,14 @@ export function HeroSection({
   return (
     <section
       id="hero"
-      className="relative flex min-h-svh flex-col items-center justify-center bg-[#f4f4f7] px-[16px] pt-[104px] pb-[36px] text-center text-[#111116] lg:px-[80px] lg:pt-[116px] lg:pb-[44px]"
+      className="relative flex min-h-svh flex-col items-center justify-center bg-[#f4f4f7] px-[16px] pt-[104px] pb-[36px] text-center text-[#09090b] lg:px-[80px] lg:pt-[116px] lg:pb-[44px]"
     >
       <div className="mx-auto flex w-full max-w-[760px] flex-col items-center">
         <MotionReveal delay={0.02} y={14}>
           <div className="relative mb-[22px]">
             <CheckerFrame
               className="rounded-[18px]"
-              innerClassName="rounded-[14px] bg-[#111116] p-[4px]"
+              innerClassName="rounded-[14px] bg-[#09090b] p-[4px]"
             >
               <img
                 src={PROFILE.profileImage}
@@ -33,7 +33,7 @@ export function HeroSection({
               />
             </CheckerFrame>
             <span
-              className="absolute -right-[6px] -bottom-[6px] flex h-[22px] w-[22px] items-center justify-center rounded-full border-2 border-[#f4f4f7] bg-[#111116]"
+              className="absolute -right-[6px] -bottom-[6px] flex h-[22px] w-[22px] items-center justify-center rounded-full border-2 border-[#f4f4f7] bg-[#09090b]"
             >
               <span aria-hidden="true" className="h-[8px] w-[8px] rounded-full bg-[#4ade80]" />
               <span className="sr-only">{copy.greeting}</span>
@@ -41,7 +41,7 @@ export function HeroSection({
           </div>
         </MotionReveal>
 
-        <p className="mb-[12px] inline-flex items-center gap-[8px] rounded-[4px] border border-[#111116]/15 bg-white px-[10px] py-[4px] font-mono text-caption-10 text-[#575a6b] uppercase">
+        <p className="mb-[12px] inline-flex items-center gap-[8px] rounded-[4px] border border-[#09090b]/15 bg-white px-[10px] py-[4px] font-mono text-caption-10 text-[#575a6b] uppercase">
           <span className="h-[6px] w-[6px] rounded-full bg-[#4e3bc9]" aria-hidden="true" />
           <span>{copy.eyebrow}</span>
         </p>
@@ -49,7 +49,7 @@ export function HeroSection({
         <SplitLineReveal
           as="h1"
           text={copy.headline}
-          className="text-headline-20 font-medium tracking-tight text-balance text-[#111116]"
+          className="text-headline-20 font-medium tracking-tight text-balance text-[#09090b]"
         />
 
         <p className="mt-[12px] font-mono text-caption-20 font-medium text-[#4e3bc9] uppercase">
@@ -64,7 +64,7 @@ export function HeroSection({
           href="#about"
           className="group mt-[36px] inline-flex items-center gap-[10px] py-[8px] font-mono text-caption-10 whitespace-nowrap text-[#575a6b] uppercase"
         >
-          <span className="relative block h-[20px] w-[20px] text-[#111116]" aria-hidden="true">
+          <span className="relative block h-[20px] w-[20px] text-[#09090b]" aria-hidden="true">
             <span
               className="animate-hero-scroll-cue absolute rounded-full border border-dotted border-current"
               style={
@@ -100,7 +100,7 @@ export function HeroSection({
             />
             <span className="absolute top-1/2 left-1/2 h-[2px] w-[2px] -translate-x-1/2 -translate-y-1/2 bg-current" />
           </span>
-          <span className="transition-colors group-hover:text-[#111116]">{copy.scrollHint}</span>
+          <span className="transition-colors group-hover:text-[#09090b]">{copy.scrollHint}</span>
         </a>
       </div>
     </section>

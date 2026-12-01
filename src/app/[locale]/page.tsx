@@ -73,7 +73,7 @@ export default async function HomePage({
   };
 
   return (
-    <div className="flex min-h-svh flex-col overflow-x-clip bg-[#111116]">
+    <div className="flex min-h-svh flex-col overflow-x-clip bg-[#09090b]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -85,7 +85,7 @@ export default async function HomePage({
         statusTicker={m.brand.statusTicker}
       />
 
-      <main id="main-content" className="relative z-10 flex flex-1 flex-col bg-[#111116]">
+      <main id="main-content" className="relative z-10 flex flex-1 flex-col bg-[#09090b]">
         <HeroSection locale={locale} copy={m.hero} />
         <AboutSection locale={locale} copy={m.about} />
 

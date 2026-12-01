@@ -43,7 +43,7 @@ function IslandBezel({
 }) {
   return (
     <div
-      className={`checker-frame relative rounded-[9px] p-[3px] shadow-[0_14px_34px_rgba(0,0,0,0.58),0_0_26px_-6px_rgba(146,133,255,0.48)] ring-1 ring-[#9285ff]/55 ${className}`}
+      className={`checker-frame relative rounded-[9px] p-[3px] shadow-[0_14px_34px_rgba(0,0,0,0.68),0_0_20px_-8px_rgba(146,133,255,0.28)] ring-1 ring-[#9285ff]/45 ${className}`}
     >
       <span
         aria-hidden="true"
@@ -62,7 +62,7 @@ function IslandBezel({
         className="pointer-events-none absolute -right-px -bottom-px z-20 h-[9px] w-[9px] rounded-br-[9px] border-r-2 border-b-2 border-[#a99dff]"
       />
       <div
-        className={`relative overflow-hidden rounded-[6px] bg-[#151521]/[0.97] text-white ring-1 ring-inset ring-white/14 ${innerClassName}`}
+        className={`relative overflow-hidden rounded-[6px] bg-[#09090b]/[0.97] text-white ring-1 ring-inset ring-white/14 ${innerClassName}`}
       >
         {children}
       </div>
@@ -199,7 +199,7 @@ export function FloatingNavDock({ locale, labels, statusTicker }: FloatingNavDoc
             >
               <span
                 style={{ clipPath: 'polygon(0 0, 100% 0, calc(100% - 7px) 100%, 0 100%)' }}
-                className="inline-flex h-full items-center bg-[#9285ff]/22 pr-[13px] pl-[10px] transition-colors group-hover:bg-[#9285ff]/34 sm:pr-[15px] sm:pl-[12px]"
+                className="inline-flex h-full items-center bg-white/[0.06] pr-[13px] pl-[10px] transition-colors group-hover:bg-white/[0.11] sm:pr-[15px] sm:pl-[12px]"
               >
                 <BrandMark className="h-[20px] w-[20px] sm:h-[22px] sm:w-[22px]" />
               </span>
@@ -249,7 +249,7 @@ export function FloatingNavDock({ locale, labels, statusTicker }: FloatingNavDoc
                         layoutId="nav-island-active"
                         transition={{ type: 'spring', stiffness: 440, damping: 34 }}
                         aria-hidden="true"
-                        className="absolute inset-0 rounded-[5px] bg-[#9285ff]/28 ring-1 ring-inset ring-[#a99dff]"
+                        className="absolute inset-0 rounded-[5px] bg-white/[0.10] ring-1 ring-inset ring-[#9285ff]/75"
                       />
                     ) : null}
                     <Link
@@ -299,7 +299,7 @@ export function FloatingNavDock({ locale, labels, statusTicker }: FloatingNavDoc
                   ? 'ID EN · Switch language to Indonesian'
                   : 'ID EN · Ganti bahasa ke Inggris'
               }
-              className="mr-[4px] inline-flex h-[30px] items-center gap-[4px] rounded-[5px] border border-white/20 bg-white/[0.06] px-[9px] text-[11px] font-bold tracking-wider text-white transition-colors hover:border-[#9285ff] hover:bg-[#9285ff]/20"
+              className="mr-[4px] inline-flex h-[30px] items-center gap-[4px] rounded-[5px] border border-white/20 bg-white/[0.06] px-[9px] text-[11px] font-bold tracking-wider text-white transition-colors hover:border-[#9285ff] hover:bg-white/[0.12]"
             >
               <span className={locale === 'id' ? 'text-[#c4b5fd]' : 'text-white/50'}>ID</span>
               <span aria-hidden="true" className="text-white/30">
@@ -312,7 +312,7 @@ export function FloatingNavDock({ locale, labels, statusTicker }: FloatingNavDoc
               href={`/${locale}#connect`}
               aria-label={compactCta}
               style={{ clipPath: 'polygon(9px 0, 100% 0, 100% 100%, 0 100%)' }}
-              className="odometer-trigger inline-flex h-full items-center gap-[5px] bg-[#9285ff] pr-[14px] pl-[18px] text-[11px] font-extrabold tracking-wider text-[#111116] transition-colors hover:bg-[#f4f4f7]"
+              className="odometer-trigger inline-flex h-full items-center gap-[5px] bg-[#9285ff] pr-[14px] pl-[18px] text-[11px] font-extrabold tracking-wider text-[#09090b] transition-colors hover:bg-[#f4f4f7]"
             >
               <OdometerText text={compactCta} />
               <ArrowUpRight className="h-[14px] w-[14px] shrink-0 stroke-[2.6]" aria-hidden="true" />
@@ -357,10 +357,10 @@ export function FloatingNavDock({ locale, labels, statusTicker }: FloatingNavDoc
               aria-controls="mobile-nav-drawer"
               aria-label={menuOpen ? labels.close : labels.menu}
               style={{ clipPath: 'polygon(8px 0, 100% 0, 100% 100%, 0 100%)' }}
-              className="inline-flex h-full cursor-pointer items-center gap-[8px] bg-[#9285ff] pr-[12px] pl-[16px] text-[11px] font-extrabold text-[#111116]"
+              className="inline-flex h-full cursor-pointer items-center gap-[8px] bg-[#9285ff] pr-[12px] pl-[16px] text-[11px] font-extrabold text-[#09090b]"
             >
               <span>{menuOpen ? labels.close : labels.menu}</span>
-              <span className="relative grid h-[12px] w-[12px] place-items-center text-[#111116]">
+              <span className="relative grid h-[12px] w-[12px] place-items-center text-[#09090b]">
                 <span className="h-[2px] w-[10px] bg-current" />
                 <span
                   className="absolute h-[10px] w-[2px] bg-current transition-transform duration-200"
@@ -432,7 +432,7 @@ export function FloatingNavDock({ locale, labels, statusTicker }: FloatingNavDoc
                   <Link
                     href={`/${locale}#connect`}
                     onClick={() => setMenuOpen(false)}
-                    className="inline-flex h-[42px] items-center justify-center gap-[8px] rounded-[6px] bg-[#9285ff] px-[14px] font-extrabold text-[#111116]"
+                    className="inline-flex h-[42px] items-center justify-center gap-[8px] rounded-[6px] bg-[#9285ff] px-[14px] font-extrabold text-[#09090b]"
                   >
                     <span>{labels.connect}</span>
                     <ArrowUpRight className="h-[15px] w-[15px] stroke-[2.5]" aria-hidden="true" />

@@ -103,11 +103,11 @@ export function SplitConnectorButton({
   const isDark = variant === 'dark';
 
   const chassisTone = isDark
-    ? 'bg-[#14141e] text-white ring-1 ring-[#9285ff]/45 shadow-[0_12px_26px_-10px_rgba(17,17,22,0.55)] hover:bg-[#1c1c2b] hover:ring-[#9285ff]'
-    : 'bg-[#f4f4f7] text-[#111116] ring-1 ring-[#9285ff]/55 shadow-[0_12px_28px_-10px_rgba(146,133,255,0.42)] hover:bg-white hover:ring-[#9285ff]';
+    ? 'bg-[#0c0c0f] text-white ring-1 ring-white/20 shadow-[0_12px_26px_-10px_rgba(0,0,0,0.72)] hover:bg-[#16161a] hover:ring-[#9285ff]'
+    : 'bg-[#f4f4f7] text-[#09090b] ring-1 ring-[#9285ff]/55 shadow-[0_12px_28px_-10px_rgba(0,0,0,0.22)] hover:bg-white hover:ring-[#9285ff]';
 
   const bladeTone = isDark
-    ? 'bg-[#9285ff] text-[#111116] group-hover:bg-[#a99dff]'
+    ? 'bg-[#9285ff] text-[#09090b] group-hover:bg-[#a99dff]'
     : 'bg-[#4e3bc9] text-white group-hover:bg-[#5e4be0]';
 
   const cornerTickTone = isDark ? 'border-[#9285ff]' : 'border-[#4e3bc9]';

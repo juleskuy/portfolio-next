@@ -50,7 +50,7 @@ export function HeroResumeAction({
           type="button"
           aria-label={copy.quickBio}
           onClick={() => openProfileReadme()}
-          className="odometer-trigger inline-flex h-[48px] cursor-pointer items-center justify-center rounded-[8px] bg-[#d8dae3] px-[20px] font-mono text-body-10 text-[#111116] uppercase transition-colors hover:bg-white lg:px-[24px]"
+          className="odometer-trigger inline-flex h-[48px] cursor-pointer items-center justify-center rounded-[8px] bg-[#d8dae3] px-[20px] font-mono text-body-10 text-[#09090b] uppercase transition-colors hover:bg-white lg:px-[24px]"
         >
           <OdometerText text={copy.quickBio} />
         </button>
@@ -64,7 +64,7 @@ export function HeroResumeAction({
             target={item.href.startsWith('mailto:') ? undefined : '_blank'}
             rel={item.href.startsWith('mailto:') ? undefined : 'noreferrer'}
             aria-label={item.label}
-            className="flex h-[36px] w-[36px] items-center justify-center rounded-[6px] border border-[#111116]/15 bg-white text-[#111116] transition-colors hover:border-[#4e3bc9] hover:text-[#4e3bc9]"
+            className="flex h-[36px] w-[36px] items-center justify-center rounded-[6px] border border-[#09090b]/15 bg-white text-[#09090b] transition-colors hover:border-[#4e3bc9] hover:text-[#4e3bc9]"
           >
             <item.icon className="h-[16px] w-[16px]" aria-hidden="true" />
           </a>
@@ -73,7 +73,7 @@ export function HeroResumeAction({
           href={PROFILE.studioUrl}
           target="_blank"
           rel="noreferrer"
-          className="ml-[4px] font-mono text-ui text-[#4e3bc9] uppercase underline decoration-dashed underline-offset-4 hover:text-[#111116]"
+          className="ml-[4px] font-mono text-ui text-[#4e3bc9] uppercase underline decoration-dashed underline-offset-4 hover:text-[#09090b]"
         >
           {copy.studioLink} ↗
         </a>

@@ -83,7 +83,7 @@ function getLinkBadgeMeta(linkType: ProjectLinkType, locale: Locale) {
           locale === 'id'
             ? 'Tautan demo interaktif yang dapat Anda coba langsung di browser.'
             : 'Interactive demo build you can explore directly in your browser.',
-        tone: 'border-[#9285ff]/35 bg-[#9285ff]/12 text-[#c4b5fd]',
+        tone: 'border-[#9285ff]/35 bg-[#121215] text-[#c4b5fd]',
         Icon: ExternalLink,
       };
     default:
@@ -265,7 +265,7 @@ function InnerParallaxFrame({
   overlay?: ReactNode;
 }) {
   return (
-    <div className="relative mb-[14px] aspect-video w-full overflow-hidden rounded-[4px] border border-white/12 bg-[#0e0e14] transition-[border-color,transform] duration-300 group-hover:-translate-y-[2px] group-hover:border-white/35 motion-reduce:group-hover:translate-y-0">
+    <div className="relative mb-[14px] aspect-video w-full overflow-hidden rounded-[4px] border border-white/12 bg-[#09090b] transition-[border-color,transform] duration-300 group-hover:-translate-y-[2px] group-hover:border-white/35 motion-reduce:group-hover:translate-y-0">
       <div className="h-full w-full">{children}</div>
       {overlay}
     </div>
@@ -335,7 +335,7 @@ export function PortfolioSection({
       } ${
         bottomSeam
           ? 'bg-transparent pb-[220px] lg:pb-[300px]'
-          : 'bg-[#111116] pb-[180px] lg:pb-[260px]'
+          : 'bg-[#09090b] pb-[180px] lg:pb-[260px]'
       }`}
     >
       <AmbientDarkBackdrop centerPiece="orb" logoOpacity={0} bottomSeam={bottomSeam} />
@@ -354,7 +354,7 @@ export function PortfolioSection({
 
           <div
             data-ascii-quiet=""
-            className="flex flex-wrap items-center gap-[4px] self-start rounded-[4px] border border-white/14 bg-[#111116]/90 p-[4px] lg:self-auto"
+            className="flex flex-wrap items-center gap-[4px] self-start rounded-[4px] border border-white/14 bg-[#09090b]/90 p-[4px] lg:self-auto"
             role="group"
             aria-label="Filter projects by category"
           >
@@ -368,7 +368,7 @@ export function PortfolioSection({
                   onClick={() => setCategory(cat.id)}
                   className={`relative cursor-pointer rounded-[3px] px-[12px] py-[6px] font-mono text-ui uppercase transition-colors ${
                     active
-                      ? 'font-semibold text-[#111116]'
+                      ? 'font-semibold text-[#09090b]'
                       : 'text-[#c4c7d4] hover:text-white'
                   }`}
                 >
@@ -413,12 +413,12 @@ export function PortfolioSection({
                 <InnerParallaxFrame
                   overlay={
                     <>
-                      <span className="pointer-events-none absolute top-[10px] left-[10px] z-20 rounded-[3px] bg-[#111116]/92 px-[7px] py-[2px] font-mono text-[10px] font-medium tracking-wider text-white/85">
+                      <span className="pointer-events-none absolute top-[10px] left-[10px] z-20 rounded-[3px] bg-[#09090b]/92 px-[7px] py-[2px] font-mono text-[10px] font-medium tracking-wider text-white/85">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
 
                       {project.video ? (
-                        <span className="pointer-events-none absolute right-[10px] bottom-[10px] z-20 inline-flex items-center gap-[5px] rounded-[3px] border border-white/18 bg-[#111116]/94 px-[9px] py-[4px] font-mono text-[10px] text-white">
+                        <span className="pointer-events-none absolute right-[10px] bottom-[10px] z-20 inline-flex items-center gap-[5px] rounded-[3px] border border-white/18 bg-[#09090b]/94 px-[9px] py-[4px] font-mono text-[10px] text-white">
                           <Play
                             className="h-[10px] w-[10px] fill-current text-[#9285ff]"
                             aria-hidden="true"
@@ -429,7 +429,7 @@ export function PortfolioSection({
 
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 bottom-0 h-[18%] bg-gradient-to-t from-[#111116]/50 via-transparent to-transparent"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-[18%] bg-gradient-to-t from-[#09090b]/50 via-transparent to-transparent"
                       />
                     </>
                   }
@@ -449,7 +449,7 @@ export function PortfolioSection({
                       loading="lazy"
                       decoding="async"
                       fetchPriority="low"
-                      className="block h-full w-full bg-[#0e0e14] object-contain"
+                      className="block h-full w-full bg-[#09090b] object-contain"
                     />
                   ) : null}
                   <AsciiShowcaseOverlay
@@ -495,7 +495,7 @@ export function PortfolioSection({
                   }}
                   data-showcase-credits={project.id}
                   aria-haspopup="dialog"
-                  className="group block w-full cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9285ff] focus-visible:ring-offset-4 focus-visible:ring-offset-[#111116]"
+                  className="group block w-full cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9285ff] focus-visible:ring-offset-4 focus-visible:ring-offset-[#09090b]"
                   {...pointerHandlers}
                 >
                   {cardBody}
@@ -542,7 +542,7 @@ export function PortfolioSection({
             style={{ x: springX, y: springY }}
             className="pointer-events-none fixed top-0 left-0 z-50 hidden w-[292px] will-change-transform lg:block"
           >
-            <CheckerFrame innerClassName="bg-[#1a1a22]/95 p-[12px] backdrop-blur-sm">
+            <CheckerFrame innerClassName="bg-[#121215]/95 p-[12px] backdrop-blur-sm">
               <div className="flex items-center justify-between gap-[8px] border-b border-white/10 pb-[6px] font-mono text-[10px] text-white/45 uppercase">
                 <span>{getLinkBadgeMeta(hoveredProject.linkType, locale).label}</span>
                 <span className="text-[#9285ff]">
@@ -586,7 +586,7 @@ export function PortfolioSection({
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   onClick={() => setSelectedProject(null)}
-                  className="fixed inset-0 bg-[#111116]/85 backdrop-blur-sm"
+                  className="fixed inset-0 bg-[#09090b]/85 backdrop-blur-sm"
                 />
 
                 <motion.div
@@ -600,7 +600,7 @@ export function PortfolioSection({
                   transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                   className="relative z-10 max-h-[92svh] w-full max-w-[920px] overflow-y-auto"
                 >
-                  <CheckerFrame innerClassName="bg-[#111116] p-[18px] text-white sm:p-[28px]">
+                  <CheckerFrame innerClassName="bg-[#09090b] p-[18px] text-white sm:p-[28px]">
                     {(() => {
                       const meta = getLinkBadgeMeta(selectedProject.linkType, locale);
                       const MetaIcon = meta.Icon;
@@ -646,7 +646,7 @@ export function PortfolioSection({
                             </button>
                           </div>
 
-                          <div className="aspect-video w-full overflow-hidden rounded-[6px] border border-white/15 bg-[#0e0e14]">
+                          <div className="aspect-video w-full overflow-hidden rounded-[6px] border border-white/15 bg-[#09090b]">
                             {selectedProject.video ? (
                               <video
                                 key={selectedProject.video}
@@ -726,7 +726,7 @@ export function PortfolioSection({
                                   href={liveHref}
                                   target="_blank"
                                   rel="noreferrer"
-                                  className="inline-flex h-[40px] items-center gap-[6px] rounded-[6px] border border-white/25 bg-white/10 px-[16px] font-mono text-caption-10 text-white uppercase transition-colors hover:bg-white hover:text-[#111116]"
+                                  className="inline-flex h-[40px] items-center gap-[6px] rounded-[6px] border border-white/25 bg-white/10 px-[16px] font-mono text-caption-10 text-white uppercase transition-colors hover:bg-white hover:text-[#09090b]"
                                 >
                                   <span>{meta.cta}</span>
                                   <ArrowUpRight className="h-[13px] w-[13px]" aria-hidden="true" />

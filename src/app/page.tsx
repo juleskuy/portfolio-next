@@ -15,7 +15,7 @@ export default function RootRedirectPage() {
   }, [router]);
 
   return (
-    <main className="flex min-h-svh flex-col items-center justify-center bg-[#111116] px-[16px] font-mono text-caption-10 text-white uppercase">
+    <main className="flex min-h-svh flex-col items-center justify-center bg-[#09090b] px-[16px] font-mono text-caption-10 text-white uppercase">
       <noscript>
         <meta httpEquiv="refresh" content="1;url=/en" />
       </noscript>

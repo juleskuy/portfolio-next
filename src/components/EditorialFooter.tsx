@@ -50,8 +50,8 @@ export function EditorialFooter({
   return (
     <footer
       className={`${
-        aboveSurface === 'light' ? 'border-t border-[#111116]/12 ' : ''
-      }bg-[#f4f4f7] text-[#111116]`}
+        aboveSurface === 'light' ? 'border-t border-[#09090b]/12 ' : ''
+      }bg-[#f4f4f7] text-[#09090b]`}
     >
       {aboveSurface === 'dark' ? (
         <div className="pointer-events-none relative z-20 -mt-[140px] -mb-px lg:-mt-[220px]">
@@ -65,7 +65,7 @@ export function EditorialFooter({
             <Link
               href={`/${locale}`}
               aria-label="Zulfan Nurrahman Home"
-              className="inline-flex items-center gap-[12px] font-mono text-[22px] font-semibold tracking-tight text-[#111116] uppercase lg:text-[26px]"
+              className="inline-flex items-center gap-[12px] font-mono text-[22px] font-semibold tracking-tight text-[#09090b] uppercase lg:text-[26px]"
             >
               <BrandMark tone="light" className="h-[36px] w-[36px] lg:h-[42px] lg:w-[42px]" />
               <span>Zulfan Nurrahman</span>
@@ -73,7 +73,7 @@ export function EditorialFooter({
 
             <p className="text-body-10 max-w-[420px] text-[#575a6b]">{PROFILE.about[locale]}</p>
 
-            <div className="space-y-[4px] font-mono text-caption-10 text-[#111116] uppercase">
+            <div className="space-y-[4px] font-mono text-caption-10 text-[#09090b] uppercase">
               <p>
                 {PROFILE.coords} · {PROFILE.location}
               </p>
@@ -142,7 +142,7 @@ export function EditorialFooter({
           </nav>
         </div>
 
-        <div className="flex flex-col gap-[8px] border-t border-[#111116]/15 pt-[24px] font-mono text-caption-20 uppercase lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-[8px] border-t border-[#09090b]/15 pt-[24px] font-mono text-caption-20 uppercase lg:flex-row lg:items-center lg:justify-between">
           <p>
             ©{' '}
             <span suppressHydrationWarning className="inline-block w-[4ch] tabular-nums">
@@ -154,7 +154,7 @@ export function EditorialFooter({
             href={STUDIO_URL}
             target="_blank"
             rel="noreferrer"
-            className="w-fit text-[#575a6b] transition-colors hover:text-[#111116]"
+            className="w-fit text-[#575a6b] transition-colors hover:text-[#09090b]"
           >
             {copy.builtNote}
           </a>

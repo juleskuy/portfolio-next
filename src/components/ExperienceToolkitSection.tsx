@@ -17,7 +17,7 @@ export function ExperienceToolkitSection({
   return (
     <section
       id="experience"
-      className="relative isolate scroll-mt-[72px] overflow-x-clip bg-[#111116] px-[16px] pt-[180px] pb-[72px] text-white lg:px-[80px] lg:pt-[260px] lg:pb-[96px]"
+      className="relative isolate scroll-mt-[72px] overflow-x-clip bg-[#09090b] px-[16px] pt-[180px] pb-[72px] text-white lg:px-[80px] lg:pt-[260px] lg:pb-[96px]"
     >
       <AmbientDarkBackdrop interactive centerPiece="logo3d" />
 
@@ -48,7 +48,7 @@ export function ExperienceToolkitSection({
             <StaircaseRevealItem
               key={exp.id}
               index={idx}
-              className={`pointer-events-auto flex flex-col gap-[10px] rounded-[8px] border border-white/12 bg-[#111116]/85 p-[20px] backdrop-blur-[2px] lg:max-w-[460px] ${
+              className={`pointer-events-auto flex flex-col gap-[10px] rounded-[8px] border border-white/12 bg-[#09090b]/85 p-[20px] backdrop-blur-[2px] lg:max-w-[460px] ${
                 staircaseOffsets[idx % staircaseOffsets.length]
               }`}
             >
@@ -100,7 +100,7 @@ export function ExperienceToolkitSection({
           <div className="grid grid-cols-1 gap-[16px] md:grid-cols-2">
             {EDUCATION.map((edu, idx) => (
               <MotionReveal key={edu.school} delay={idx * 0.08}>
-                <div className="flex h-full flex-col justify-between gap-[12px] rounded-[8px] border border-white/15 bg-[#111116]/90 p-[22px]">
+                <div className="flex h-full flex-col justify-between gap-[12px] rounded-[8px] border border-white/15 bg-[#09090b]/90 p-[22px]">
                   <div className="flex flex-wrap items-baseline justify-between gap-[8px]">
                     <h4 className="text-body-20 font-medium text-white">{edu.degree[locale]}</h4>
                     <span className="font-mono text-ui text-[#9285ff] uppercase">{edu.period}</span>
@@ -130,18 +130,18 @@ export function ExperienceToolkitSection({
                 className="text-headline-10 font-medium text-balance text-white"
               />
             </div>
-            <p className="rounded-[8px] border border-dashed border-white/15 bg-[#111116]/80 p-[16px] text-body-20 text-[#d8dae3] lg:col-span-5 lg:col-start-8">
+            <p className="rounded-[8px] border border-dashed border-white/15 bg-[#09090b]/80 p-[16px] text-body-20 text-[#d8dae3] lg:col-span-5 lg:col-start-8">
               {copy.toolkitSubcopy}
             </p>
           </div>
 
           <MotionReveal>
-            <CheckerFrame innerClassName="bg-[#1a1a22] p-0 text-white">
+            <CheckerFrame innerClassName="bg-[#121215] p-0 text-white">
               <div className="grid grid-cols-1 divide-y divide-white/15 md:grid-cols-2 md:divide-x lg:grid-cols-4 lg:divide-y-0">
                 {TOOLKIT_LAYERS.map((layer) => (
                   <div
                     key={layer.index}
-                    className="flex flex-col justify-between gap-[24px] p-[24px] transition-colors duration-300 hover:bg-[#111116] lg:p-[28px]"
+                    className="flex flex-col justify-between gap-[24px] p-[24px] transition-colors duration-300 hover:bg-[#09090b] lg:p-[28px]"
                   >
                     <div>
                       <div className="flex items-center justify-between font-mono text-caption-10 uppercase">

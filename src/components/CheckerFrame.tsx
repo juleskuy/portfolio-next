@@ -41,7 +41,7 @@ export function CheckerFrame({
         </>
       ) : null}
       <div
-        className={`overflow-hidden bg-[#111116] ring-1 ring-white/12 transition-[border-radius] duration-300 ${
+        className={`overflow-hidden bg-[#09090b] ring-1 ring-white/12 transition-[border-radius] duration-300 ${
           bleed ? 'rounded-none' : 'rounded-[3px]'
         } ${innerClassName}`}
       >

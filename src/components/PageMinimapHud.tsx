@@ -83,9 +83,9 @@ export function PageMinimapHud() {
       bCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      bCtx.fillStyle = '#14141d';
+      bCtx.fillStyle = '#09090b';
       bCtx.fillRect(0, 0, mapW, scaledH);
-      sCtx.fillStyle = '#1f1f2d';
+      sCtx.fillStyle = '#151518';
       sCtx.fillRect(0, 0, mapW, scaledH);
 
       const scrollY = window.scrollY;
@@ -179,11 +179,11 @@ export function PageMinimapHud() {
       aria-hidden="true"
       className="pointer-events-none fixed top-1/2 right-[12px] z-30 hidden -translate-y-1/2 flex-col items-center gap-[5px] xl:flex"
     >
-      <span className="rounded-[4px] border border-[#9285ff]/60 bg-[#171722]/96 px-[6px] py-[2px] font-mono text-[9px] font-bold tracking-wider text-[#b7adff] shadow-[0_4px_14px_rgba(0,0,0,0.45)]">
+      <span className="rounded-[4px] border border-[#9285ff]/60 bg-[#09090b]/96 px-[6px] py-[2px] font-mono text-[9px] font-bold tracking-wider text-[#b7adff] shadow-[0_4px_14px_rgba(0,0,0,0.55)]">
         {'//J'}
       </span>
 
-      <div className="relative h-[168px] w-[44px] overflow-hidden rounded-[6px] border border-[#9285ff]/60 bg-[#171722]/96 ring-1 ring-white/10 ring-inset shadow-[0_12px_30px_rgba(0,0,0,0.58),0_0_20px_-6px_rgba(146,133,255,0.4)]">
+      <div className="relative h-[168px] w-[44px] overflow-hidden rounded-[6px] border border-[#9285ff]/55 bg-[#09090b]/96 ring-1 ring-white/10 ring-inset shadow-[0_12px_30px_rgba(0,0,0,0.72)]">
         <span className="pointer-events-none absolute top-0 left-0 z-20 h-[7px] w-[7px] border-t-2 border-l-2 border-[#9285ff]" />
         <span className="pointer-events-none absolute right-0 bottom-0 z-20 h-[7px] w-[7px] border-r-2 border-b-2 border-[#9285ff]" />
 
@@ -197,7 +197,7 @@ export function PageMinimapHud() {
 
         <div
           ref={viewportBoxRef}
-          className="absolute inset-x-[2px] top-[2px] h-[26px] rounded-[2px] border border-[#9285ff]/85 bg-[#9285ff]/14 will-change-transform"
+          className="absolute inset-x-[2px] top-[2px] h-[26px] rounded-[2px] border border-[#9285ff]/85 bg-white/[0.06] will-change-transform"
           style={{ transform: 'translate3d(0px, 0px, 0px)' }}
         />
 
@@ -226,7 +226,7 @@ export function PageMinimapHud() {
 
       <span
         ref={pctTextRef}
-        className="rounded-[4px] border border-[#9285ff]/45 bg-[#171722]/96 px-[6px] py-[2px] font-mono text-[9px] font-bold tracking-wider text-white tabular-nums shadow-[0_4px_14px_rgba(0,0,0,0.45)]"
+        className="rounded-[4px] border border-[#9285ff]/45 bg-[#09090b]/96 px-[6px] py-[2px] font-mono text-[9px] font-bold tracking-wider text-white tabular-nums shadow-[0_4px_14px_rgba(0,0,0,0.55)]"
       >
         00%
       </span>
