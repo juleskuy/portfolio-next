@@ -167,6 +167,24 @@ body {
   );
 }
 
+/* Frosted dark smoked variant of the 11deg slash-hatch bezel for floating chrome */
+.checker-frame-glass {
+  background-color: rgba(9, 9, 11, 0.56);
+  background-image: repeating-linear-gradient(
+    101deg,
+    rgba(146, 133, 255, 0.26) 0px,
+    rgba(146, 133, 255, 0.26) 1px,
+    transparent 1px,
+    transparent 5px,
+    rgba(255, 255, 255, 0.16) 5px,
+    rgba(255, 255, 255, 0.16) 6px,
+    transparent 6px,
+    transparent 11px
+  );
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+}
+
 /* Chamfered 45deg Diamond Architectural Ticket Notches */
 .ticket-notches {
   --notch: 11px;

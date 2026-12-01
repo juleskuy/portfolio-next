@@ -43,7 +43,7 @@ function IslandBezel({
 }) {
   return (
     <div
-      className={`checker-frame relative rounded-[9px] p-[3px] shadow-[0_14px_34px_rgba(0,0,0,0.68),0_0_20px_-8px_rgba(146,133,255,0.28)] ring-1 ring-[#9285ff]/45 ${className}`}
+      className={`checker-frame-glass relative rounded-[9px] p-[3px] shadow-[0_14px_34px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.14)] ring-1 ring-[#9285ff]/45 ${className}`}
     >
       <span
         aria-hidden="true"
@@ -62,7 +62,7 @@ function IslandBezel({
         className="pointer-events-none absolute -right-px -bottom-px z-20 h-[9px] w-[9px] rounded-br-[9px] border-r-2 border-b-2 border-[#a99dff]"
       />
       <div
-        className={`relative overflow-hidden rounded-[6px] bg-[#09090b]/[0.97] text-white ring-1 ring-inset ring-white/14 ${innerClassName}`}
+        className={`relative overflow-hidden rounded-[6px] bg-[#09090b]/78 bg-[linear-gradient(180deg,rgba(255,255,255,0.09)_0%,rgba(255,255,255,0.015)_45%,transparent_100%)] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] ring-1 ring-inset ring-white/15 ${innerClassName}`}
       >
         {children}
       </div>
