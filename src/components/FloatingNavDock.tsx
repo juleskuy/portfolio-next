@@ -130,11 +130,28 @@ export function FloatingNavDock({ locale, labels, statusTicker }: FloatingNavDoc
     };
   }, [locale, pathname]);
 
+  const isHomeRoute = pathname === `/${locale}` || pathname === `/${locale}/` || pathname === '/';
   const onPortfolioRoute = pathname.startsWith(`/${locale}/portfolio`);
-  const onHomeTop = !onPortfolioRoute && activeAnchor === null;
+  const onHomeTop = isHomeRoute && activeAnchor === null;
   const slotShort = locale === 'id' ? 'Terbuka' : 'Open';
   const homeLabel = locale === 'id' ? 'Beranda' : 'Home';
   const studioTip = `${labels.studio} (juleprod.cloud)`;
+
+  const handleHomeClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!isHomeRoute) return;
+    e.preventDefault();
+    if (window.location.hash) {
+      window.history.replaceState(null, '', `/${locale}`);
+    }
+    const lenis = window.__juleLenis;
+    if (lenis) {
+      lenis.scrollTo(0);
+    } else {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    }
+    setActiveAnchor(null);
+  };
 
   const navTiles = [
     { label: labels.about, href: `/${locale}#about`, anchor: '#about', Icon: User },
@@ -153,6 +170,7 @@ export function FloatingNavDock({ locale, labels, statusTicker }: FloatingNavDoc
         <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-[8px]">
           <Link
             href={`/${locale}`}
+            onClick={handleHomeClick}
             title={statusTicker}
             aria-label="Zulfan Nurrahman Home"
             className="pointer-events-auto inline-flex h-[34px] items-center gap-[8px] rounded-full border border-white/16 bg-[#09090b]/80 px-[11px] font-mono text-[10px] font-bold tracking-[0.06em] text-white uppercase shadow-[0_10px_26px_rgba(0,0,0,0.36),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-xl backdrop-saturate-150 transition-colors hover:border-[#9285ff]/60 sm:h-[38px] sm:gap-[10px] sm:px-[14px] sm:text-[11px]"
@@ -209,6 +227,7 @@ export function FloatingNavDock({ locale, labels, statusTicker }: FloatingNavDoc
           {/* Home Tile (BrandMark //J) */}
           <Link
             href={`/${locale}`}
+            onClick={handleHomeClick}
             aria-label={homeLabel}
             className={`${tileBaseClass} ${
               onHomeTop
