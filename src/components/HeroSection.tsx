@@ -15,7 +15,7 @@ export function HeroSection({
   return (
     <section
       id="hero"
-      className="relative flex min-h-svh flex-col items-center justify-center bg-[#f4f4f7] px-[16px] pt-[104px] pb-[36px] text-center text-[#09090b] lg:px-[80px] lg:pt-[116px] lg:pb-[44px]"
+      className="relative flex min-h-svh flex-col items-center justify-center bg-[#f4f4f7] px-[16px] pt-[84px] pb-[96px] text-center text-[#09090b] lg:px-[80px] lg:pt-[88px] lg:pb-[108px]"
     >
       <div className="mx-auto flex w-full max-w-[760px] flex-col items-center">
         <MotionReveal delay={0.02} y={14}>

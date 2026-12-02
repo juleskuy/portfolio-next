@@ -59,7 +59,7 @@ export function EditorialFooter({
         </div>
       ) : null}
 
-      <div className="flex flex-col gap-[56px] px-[16px] pt-[56px] pb-[64px] lg:gap-[72px] lg:px-[80px] lg:pt-[72px] lg:pb-[88px]">
+      <div className="flex flex-col gap-[56px] px-[16px] pt-[56px] pb-[108px] lg:gap-[72px] lg:px-[80px] lg:pt-[72px] lg:pb-[128px]">
         <div className="grid grid-cols-1 gap-x-[16px] gap-y-[40px] lg:grid-cols-12">
           <div className="flex flex-col items-start gap-[24px] lg:col-span-5">
             <Link
