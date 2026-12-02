@@ -904,7 +904,7 @@ export function AmbientDarkBackdrop({
         ? Array.from(hostSection.querySelectorAll<HTMLElement>('[data-ascii-quiet]'))
         : [];
       const nextQuiets: CachedQuietDocRect[] = [];
-      for (let i = 0; i < nodes.length && nextQuiets.length < MAX_QUIET_RECTS; i++) {
+      for (let i = 0; i < nodes.length; i++) {
         const r = nodes[i].getBoundingClientRect();
         if (r.width < 2 || r.height < 2) continue;
         nextQuiets.push({
@@ -1297,7 +1297,9 @@ export function AmbientDarkBackdrop({
         e.clientY <= cvTop + canvasH;
 
       const targetEl = e.target instanceof HTMLElement ? e.target : null;
-      const overInteractiveUi = Boolean(targetEl?.closest('a, button, input, select, textarea'));
+      const overInteractiveUi = Boolean(
+        targetEl?.closest('header, nav, [role="dialog"], input, select, textarea')
+      );
 
       if (inside) {
         hoverRef.current.targetX = (e.clientX - secLeft) / canvasW;

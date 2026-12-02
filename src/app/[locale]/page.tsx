@@ -6,6 +6,7 @@ import { buildLocaleMetadata } from '@/lib/metadata';
 import { SITE_URL, STUDIO_URL } from '@/lib/request-security';
 import { PageMinimapHud } from '@/components/PageMinimapHud';
 import { SeamTransition } from '@/components/SeamTransition';
+import { AmbientDarkBackdrop } from '@/components/AmbientDarkBackdrop';
 import { FloatingNavDock } from '@/components/FloatingNavDock';
 import { HeroSection } from '@/components/HeroSection';
 import { AboutSection } from '@/components/AboutSection';
@@ -93,9 +94,19 @@ export default async function HomePage({
           <SeamTransition from="light" to="transparent" />
         </div>
 
-        <ExperienceToolkitSection locale={locale} copy={m.experience} />
+        <div className="relative isolate overflow-x-clip bg-transparent">
+          <AmbientDarkBackdrop interactive centerPiece="logo3d" bottomSeam />
 
-        <PortfolioSection locale={locale} copy={m.showcase} showLimit={6} bottomSeam />
+          <ExperienceToolkitSection locale={locale} copy={m.experience} withBackdrop={false} />
+
+          <PortfolioSection
+            locale={locale}
+            copy={m.showcase}
+            showLimit={6}
+            bottomSeam
+            withBackdrop={false}
+          />
+        </div>
 
         <div className="pointer-events-none relative z-20 -mt-[140px] -mb-px lg:-mt-[220px]">
           <SeamTransition from="transparent" to="light" />

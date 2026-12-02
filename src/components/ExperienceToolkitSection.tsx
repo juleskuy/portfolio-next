@@ -8,18 +8,24 @@ import { MotionReveal, SplitLineReveal, StaircaseRevealItem } from './ScrollChor
 export function ExperienceToolkitSection({
   locale,
   copy,
+  withBackdrop = true,
 }: {
   locale: Locale;
   copy: Messages['experience'];
+  withBackdrop?: boolean;
 }) {
   const staircaseOffsets = ['lg:ml-0', 'lg:ml-[10%]', 'lg:ml-[20%]'];
 
   return (
     <section
       id="experience"
-      className="relative isolate scroll-mt-[72px] overflow-x-clip bg-[#09090b] px-[16px] pt-[180px] pb-[72px] text-white lg:px-[80px] lg:pt-[260px] lg:pb-[96px]"
+      className={`relative scroll-mt-[72px] px-[16px] pt-[180px] text-white lg:px-[80px] lg:pt-[260px] ${
+        withBackdrop
+          ? 'isolate overflow-x-clip bg-[#09090b] pb-[72px] lg:pb-[96px]'
+          : 'bg-transparent pb-[64px] lg:pb-[80px]'
+      }`}
     >
-      <AmbientDarkBackdrop interactive centerPiece="logo3d" />
+      {withBackdrop ? <AmbientDarkBackdrop interactive centerPiece="logo3d" /> : null}
 
       <div className="pointer-events-none mx-auto grid max-w-[1440px] grid-cols-1 gap-[16px] lg:grid-cols-12">
         <div

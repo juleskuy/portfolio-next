@@ -278,12 +278,14 @@ export function PortfolioSection({
   showLimit,
   headingAs = 'h2',
   bottomSeam = false,
+  withBackdrop = true,
 }: {
   locale: Locale;
   copy: Messages['showcase'];
   showLimit?: number;
   headingAs?: 'h1' | 'h2';
   bottomSeam?: boolean;
+  withBackdrop?: boolean;
 }) {
   const prefersReduced = useReducedMotion();
   const [category, setCategory] = useState<string>('all');
@@ -330,15 +332,30 @@ export function PortfolioSection({
   return (
     <section
       id="showcase"
-      className={`relative isolate scroll-mt-[84px] overflow-x-clip px-[16px] text-white lg:px-[80px] ${
-        headingAs === 'h1' ? 'pt-[136px] lg:pt-[160px]' : 'pt-[72px] lg:pt-[96px]'
+      className={`relative scroll-mt-[84px] px-[16px] text-white lg:px-[80px] ${
+        headingAs === 'h1'
+          ? 'pt-[136px] lg:pt-[160px]'
+          : withBackdrop
+            ? 'pt-[72px] lg:pt-[96px]'
+            : 'pt-[64px] lg:pt-[80px]'
+      } ${
+        withBackdrop ? 'isolate overflow-x-clip' : ''
       } ${
         bottomSeam
           ? 'bg-transparent pb-[220px] lg:pb-[300px]'
-          : 'bg-[#09090b] pb-[180px] lg:pb-[260px]'
+          : withBackdrop
+            ? 'bg-[#09090b] pb-[180px] lg:pb-[260px]'
+            : 'bg-transparent pb-[180px] lg:pb-[260px]'
       }`}
     >
-      <AmbientDarkBackdrop centerPiece="orb" logoOpacity={0} bottomSeam={bottomSeam} />
+      {withBackdrop ? (
+        <AmbientDarkBackdrop
+          interactive
+          centerPiece="orb"
+          logoOpacity={0}
+          bottomSeam={bottomSeam}
+        />
+      ) : null}
 
       <div className="mx-auto flex max-w-[1440px] flex-col gap-[80px]">
         <div className="flex flex-col justify-between gap-[24px] lg:flex-row lg:items-end">
