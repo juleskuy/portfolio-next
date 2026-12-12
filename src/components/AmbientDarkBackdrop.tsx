@@ -59,6 +59,7 @@ uniform vec2 uViewportCss;
 uniform vec2 uCellOrigin;
 uniform vec2 uCellSize;
 uniform float uScrollY;
+uniform float uTime;
 uniform vec2 uHoverCss;
 uniform float uHoverMix;
 uniform vec2 uPulseOriginCss;
@@ -92,7 +93,7 @@ void main() {
   float scrollShiftY = uScrollY * 0.28;
   vec2 cellScreenCenter = (cell + 0.5) * uCellSize - vec2(0.0, scrollShiftY);
 
-  float cloudPhase = uScrollY * 0.0022 + 0.8;
+  float cloudPhase = uScrollY * 0.0022 + uTime * 0.18 + 0.8;
   float cloud =
     sin(cell.x * 0.065 + cloudPhase) * 0.44 +
     cos(cell.y * 0.095 - cloudPhase * 0.72) * 0.36 +
@@ -101,15 +102,44 @@ void main() {
   float cellRand = hash2d(cell * vec2(1.13, 2.71) + vec2(31.0, 7.3));
   float bgCharRand = hash2d(cell * vec2(7.19, 13.37) + vec2(41.3, 19.7));
 
-  float glint = (cellRand > 0.95 && normCloud > 0.48) ? 0.095 : 0.0;
-  float bgAlpha = (bgCharRand < 0.14)
-    ? 0.0
-    : clamp(0.040 + pow(normCloud, 1.45) * 0.13 + glint, 0.0, 0.21);
+  // Per-column deterministic ASCII Matrix falling stream (cell.y increases downward)
+  float colHash1 = hash2d(vec2(cell.x * 1.37 + 11.7, 3.19));
+  float colHash2 = hash2d(vec2(cell.x * 2.91 + 5.3, 17.41));
+  float colHash3 = hash2d(vec2(cell.x * 0.73 + 23.1, 9.83));
+  float colSpeed = 2.2 + colHash1 * 3.6;
+  float streamCycle = 28.0 + colHash2 * 32.0;
+  float tailLen = 8.0 + colHash3 * 8.0;
+  float headPos = uTime * colSpeed + colHash3 * 64.0;
+  float distBehind = mod(headPos - cell.y, streamCycle);
+  float tailMask = (1.0 - smoothstep(0.0, tailLen, distBehind)) * step(distBehind, tailLen);
+  float trailGlow = tailMask * tailMask;
+  float headGlow = (1.0 - smoothstep(0.0, 1.35, distBehind)) * step(distBehind, 1.35);
 
-  bool bgIsIris = (cellRand > 0.978) || (bgCharRand > 0.45 && bgCharRand < 0.462);
-  vec3 bgCol = bgIsIris ? iris : frost;
-  if (bgIsIris) bgAlpha = min(0.24, bgAlpha * 1.12);
-  float bgCharIdx = floor(bgCharRand * uCharCount);
+  // Constant-rate discrete tick buckets (avoids uTime * variableRate strobe drift at large uTime)
+  float activeTick = (headGlow > 0.25)
+    ? floor(uTime * 6.5 + cellRand * 11.0)
+    : (trailGlow > 0.18
+        ? floor(uTime * 2.6 + cellRand * 13.0)
+        : floor(uTime * 0.85 + cellRand * 17.0));
+  float safeTick = mod(activeTick, 256.0);
+  float animCharRand = hash2d(
+    cell * vec2(7.19, 13.37) + vec2(41.3 + safeTick * 1.73, 19.7 + mod(safeTick, 17.0) * 2.93)
+  );
+
+  float glint = (cellRand > 0.95 && normCloud > 0.48) ? 0.065 : 0.0;
+  float baseBedAlpha = (bgCharRand < 0.14)
+    ? 0.0
+    : clamp(0.032 + pow(normCloud, 1.45) * 0.095 + glint, 0.0, 0.15);
+  float rainAlpha = trailGlow * (0.16 + colHash1 * 0.12) + headGlow * 0.34;
+  float bgAlpha = clamp(max(baseBedAlpha, baseBedAlpha * 0.5 + rainAlpha), 0.0, 0.62);
+
+  bool colIsIris = colHash3 > 0.56;
+  bool bgIsIris = (cellRand > 0.975) || (bgCharRand > 0.45 && bgCharRand < 0.464);
+  vec3 baseCol = bgIsIris ? iris : frost;
+  vec3 streamCol = colIsIris ? iris : frost;
+  vec3 bgCol = mix(baseCol, streamCol, clamp(trailGlow * 1.15, 0.0, 1.0));
+  bgCol = mix(bgCol, vec3(1.0), clamp(headGlow * 0.72, 0.0, 0.72));
+  float bgCharIdx = floor(animCharRand * uCharCount);
 
   float quietMask = 1.0;
   if (uQuietCount > 0) {
@@ -253,7 +283,7 @@ void main() {
   float scrollShiftY = uScrollY * 0.28;
   vec2 cellScreenCenter = (cell + 0.5) * uCellSize - vec2(0.0, scrollShiftY);
 
-  float cloudPhase = uScrollY * 0.0022 + 0.8;
+  float cloudPhase = uScrollY * 0.0022 + uTime * 0.18 + 0.8;
   float cloud =
     sin(cell.x * 0.065 + cloudPhase) * 0.44 +
     cos(cell.y * 0.095 - cloudPhase * 0.72) * 0.36 +
@@ -262,15 +292,44 @@ void main() {
   float cellRand = hash2d(cell * vec2(1.13, 2.71) + vec2(31.0, 7.3));
   float bgCharRand = hash2d(cell * vec2(7.19, 13.37) + vec2(41.3, 19.7));
 
-  float glint = (cellRand > 0.95 && normCloud > 0.48) ? 0.095 : 0.0;
-  float bgAlpha = (bgCharRand < 0.14)
-    ? 0.0
-    : clamp(0.040 + pow(normCloud, 1.45) * 0.13 + glint, 0.0, 0.21);
+  // Per-column deterministic ASCII Matrix falling stream (cell.y increases downward)
+  float colHash1 = hash2d(vec2(cell.x * 1.37 + 11.7, 3.19));
+  float colHash2 = hash2d(vec2(cell.x * 2.91 + 5.3, 17.41));
+  float colHash3 = hash2d(vec2(cell.x * 0.73 + 23.1, 9.83));
+  float colSpeed = 2.2 + colHash1 * 3.6;
+  float streamCycle = 28.0 + colHash2 * 32.0;
+  float tailLen = 8.0 + colHash3 * 8.0;
+  float headPos = uTime * colSpeed + colHash3 * 64.0;
+  float distBehind = mod(headPos - cell.y, streamCycle);
+  float tailMask = (1.0 - smoothstep(0.0, tailLen, distBehind)) * step(distBehind, tailLen);
+  float trailGlow = tailMask * tailMask;
+  float headGlow = (1.0 - smoothstep(0.0, 1.35, distBehind)) * step(distBehind, 1.35);
 
-  bool bgIsIris = (cellRand > 0.978) || (bgCharRand > 0.45 && bgCharRand < 0.462);
-  vec3 bgCol = bgIsIris ? iris : frost;
-  if (bgIsIris) bgAlpha = min(0.24, bgAlpha * 1.12);
-  float bgCharIdx = floor(bgCharRand * uCharCount);
+  // Constant-rate discrete tick buckets (avoids uTime * variableRate strobe drift at large uTime)
+  float activeTick = (headGlow > 0.25)
+    ? floor(uTime * 6.5 + cellRand * 11.0)
+    : (trailGlow > 0.18
+        ? floor(uTime * 2.6 + cellRand * 13.0)
+        : floor(uTime * 0.85 + cellRand * 17.0));
+  float safeTick = mod(activeTick, 256.0);
+  float animCharRand = hash2d(
+    cell * vec2(7.19, 13.37) + vec2(41.3 + safeTick * 1.73, 19.7 + mod(safeTick, 17.0) * 2.93)
+  );
+
+  float glint = (cellRand > 0.95 && normCloud > 0.48) ? 0.065 : 0.0;
+  float baseBedAlpha = (bgCharRand < 0.14)
+    ? 0.0
+    : clamp(0.032 + pow(normCloud, 1.45) * 0.095 + glint, 0.0, 0.15);
+  float rainAlpha = trailGlow * (0.16 + colHash1 * 0.12) + headGlow * 0.34;
+  float bgAlpha = clamp(max(baseBedAlpha, baseBedAlpha * 0.5 + rainAlpha), 0.0, 0.62);
+
+  bool colIsIris = colHash3 > 0.56;
+  bool bgIsIris = (cellRand > 0.975) || (bgCharRand > 0.45 && bgCharRand < 0.464);
+  vec3 baseCol = bgIsIris ? iris : frost;
+  vec3 streamCol = colIsIris ? iris : frost;
+  vec3 bgCol = mix(baseCol, streamCol, clamp(trailGlow * 1.15, 0.0, 1.0));
+  bgCol = mix(bgCol, vec3(1.0), clamp(headGlow * 0.72, 0.0, 0.72));
+  float bgCharIdx = floor(animCharRand * uCharCount);
 
   float quietMask = 1.0;
   if (uQuietCount > 0) {
@@ -838,6 +897,8 @@ export function AmbientDarkBackdrop({
     let visible = false;
     let raf = 0;
     let lastTime = performance.now();
+    let lastRenderTime = -1000;
+    let lastScrollY = -1;
 
     let docH = 900;
     let secLeft = 0;
@@ -935,25 +996,45 @@ export function AmbientDarkBackdrop({
         if (canvasW < 2 || canvasH < 2) return;
       }
 
-      const dt = Math.min(0.05, Math.max(0.004, (now - lastTime) * 0.001));
-      lastTime = now;
-
       const scrollY = window.scrollY;
       const vpW = Math.max(1, window.innerWidth);
       const vpH = Math.max(1, window.innerHeight);
+      const hv = hoverRef.current;
+      const pulse = pulseRef.current;
+
+      const isHighActivity =
+        lastScrollY < 0 ||
+        Math.abs(scrollY - lastScrollY) > 0.5 ||
+        Math.abs(hv.targetX - hv.x) > 0.002 ||
+        Math.abs(hv.targetY - hv.y) > 0.002 ||
+        Math.abs((hv.inside ? 1 : 0) - hv.spotMix) > 0.01 ||
+        pulse.active;
+      const minFrameMs = (ctx2d || vpW < 1024) && !isHighActivity ? 32 : 0;
+      if (minFrameMs > 0 && now - lastRenderTime < minFrameMs) {
+        if (!reduced && visible && renderer) {
+          raf = requestAnimationFrame(draw);
+        } else {
+          raf = 0;
+        }
+        return;
+      }
+      lastRenderTime = now;
+      lastScrollY = scrollY;
+
+      const dt = Math.min(0.05, Math.max(0.004, (now - lastTime) * 0.001));
+      lastTime = now;
+
       const cTop = secTop - scrollY;
       const cBottom = cTop + secHeight;
       const cvTop = Math.min(Math.max(0, cTop), cBottom - canvasH);
       const localSpan = Math.max(1, secHeight - canvasH);
       const localProgress = Math.min(1, Math.max(0, -cTop / localSpan));
 
-      const hv = hoverRef.current;
       const follow = 1 - Math.exp(-dt * 8.5);
       hv.x += (hv.targetX - hv.x) * follow;
       hv.y += (hv.targetY - hv.y) * follow;
       hv.spotMix += ((hv.inside ? 1 : 0) - hv.spotMix) * follow;
 
-      const pulse = pulseRef.current;
       if (pulse.active && !reduced) {
         pulse.progress += dt * 0.92;
         if (pulse.progress >= 1) {
