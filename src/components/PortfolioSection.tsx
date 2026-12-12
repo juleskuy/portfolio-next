@@ -101,7 +101,6 @@ function getLinkBadgeMeta(linkType: ProjectLinkType, locale: Locale) {
 }
 
 const ASCII_RAMP = ' .:-=+*#%@';
-const SHOWCASE_ASCII_EPOCH = typeof performance !== 'undefined' ? performance.now() : 0;
 
 interface ShowcaseRampAtlas {
   canvas: HTMLCanvasElement;
@@ -116,10 +115,10 @@ function getShowcaseRampAtlas(): ShowcaseRampAtlas {
   if (cachedShowcaseAtlas) return cachedShowcaseAtlas;
   const cellW = 14;
   const cellH = 18;
-  const dpr = Math.min(typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1, 2);
+  const dpr = Math.min(typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1, 1.5);
   const atlas = document.createElement('canvas');
   atlas.width = Math.max(1, Math.ceil(ASCII_RAMP.length * cellW * dpr));
-  atlas.height = Math.max(1, Math.ceil(cellH * 2 * dpr));
+  atlas.height = Math.max(1, Math.ceil(cellH * dpr));
   const actx = atlas.getContext('2d');
   if (actx) {
     actx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -130,10 +129,6 @@ function getShowcaseRampAtlas(): ShowcaseRampAtlas {
     actx.fillStyle = '#f1eee7';
     for (let i = 0; i < ASCII_RAMP.length; i++) {
       actx.fillText(ASCII_RAMP[i] ?? ' ', i * cellW + cellW * 0.5, yOff);
-    }
-    actx.fillStyle = '#9285ff';
-    for (let i = 0; i < ASCII_RAMP.length; i++) {
-      actx.fillText(ASCII_RAMP[i] ?? ' ', i * cellW + cellW * 0.5, cellH + yOff);
     }
   }
   cachedShowcaseAtlas = { canvas: atlas, cellW, cellH, dpr };
@@ -164,129 +159,21 @@ function AsciiShowcaseOverlay({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const baseCanvas = document.createElement('canvas');
-    const baseCtx = baseCanvas.getContext('2d');
-    if (!baseCtx) return;
-
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const atlas = getShowcaseRampAtlas();
     const seed = seedHash(seedId);
     const cols = 54;
     const rows = 30;
-    const shimmerCols = [
-      (seed % 11) + 4,
-      ((seed >> 3) % 13) + 18,
-      ((seed >> 7) % 13) + 33,
-      ((seed >> 11) % 7) + 46,
-    ];
-    const FRAME_MS = 125;
 
     let cancelled = false;
     let visible = false;
-    let revealed = false;
     let started = false;
     let raf = 0;
-    let lastPulseMs = -1000;
     let measuredW = 0;
     let measuredH = 0;
     let cachedGrid: Float32Array | null = null;
     let paintedW = 0;
     let paintedH = 0;
-
-    const releaseBase = () => {
-      paintedW = 0;
-      paintedH = 0;
-      baseCanvas.width = 1;
-      baseCanvas.height = 1;
-    };
-
-    const drawShimmerFrame = (now: number) => {
-      raf = 0;
-      if (cancelled || !visible || reduced || !revealed || !cachedGrid || paintedW < 2 || paintedH < 2) {
-        return;
-      }
-      if (now - lastPulseMs < FRAME_MS) {
-        raf = requestAnimationFrame(drawShimmerFrame);
-        return;
-      }
-      lastPulseMs = now;
-
-      const w = paintedW;
-      const h = paintedH;
-      const cellW = w / cols;
-      const cellH = h / rows;
-      const elapsedSec = (now - SHOWCASE_ASCII_EPOCH) * 0.001;
-      const sw = atlas.cellW * atlas.dpr;
-      const sh = atlas.cellH * atlas.dpr;
-
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.globalAlpha = 1;
-      ctx.drawImage(baseCanvas, 0, 0, w, h);
-
-      // Subtle terminal character twinkle on ~24 high-luminance silhouette cells
-      const twinkleTick = Math.floor(elapsedSec * 4.0) % 256;
-      for (let i = 0; i < 24; i++) {
-        const cellSlot = Math.floor(
-          Math.abs(Math.sin(seed * 0.13 + i * 7.19 + twinkleTick * 1.37) * 43758.5453) % (cols * rows)
-        );
-        const lum = cachedGrid[cellSlot] ?? 0;
-        if (lum < 0.25) continue;
-        const r = Math.floor(cellSlot / cols);
-        const c = cellSlot % cols;
-        const idx = Math.min(
-          ASCII_RAMP.length - 1,
-          Math.max(1, Math.round(lum * (ASCII_RAMP.length - 1)) + ((i % 2 === 0 ? 1 : -1)))
-        );
-        ctx.globalAlpha = 1;
-        ctx.fillStyle = '#181818';
-        ctx.fillRect(c * cellW, r * cellH, cellW + 0.5, cellH + 0.5);
-        ctx.globalAlpha = 0.22 + Math.pow(lum, 0.85) * 0.72;
-        ctx.drawImage(atlas.canvas, idx * sw, 0, sw, sh, c * cellW, r * cellH, cellW, cellH);
-      }
-
-      // 4 sparse vertical Matrix accent drops preserving silhouette contrast
-      for (let k = 0; k < shimmerCols.length; k++) {
-        const col = shimmerCols[k] % cols;
-        const speed = 4.2 + ((seed + k * 19) % 5) * 0.65;
-        const head = ((elapsedSec * speed + k * 9.5 + (seed % 17)) % (rows + 8));
-        for (let tail = 0; tail < 7; tail++) {
-          const r = Math.floor(head) - tail;
-          if (r < 0 || r >= rows) continue;
-          const lum = cachedGrid[r * cols + col] ?? 0;
-          const idx = Math.min(
-            ASCII_RAMP.length - 1,
-            Math.max(1, Math.round(lum * (ASCII_RAMP.length - 1)) + (tail === 0 ? 1 : 0))
-          );
-          const isHead = tail === 0;
-          const fade = 1 - tail / 7;
-          ctx.globalAlpha = 1;
-          ctx.fillStyle = '#181818';
-          ctx.fillRect(col * cellW, r * cellH, cellW + 0.5, cellH + 0.5);
-          ctx.globalAlpha = isHead ? 0.92 : Math.max(0.28, (0.35 + lum * 0.55) * fade);
-          ctx.drawImage(
-            atlas.canvas,
-            idx * sw,
-            (isHead ? 0 : 1) * sh,
-            sw,
-            sh,
-            col * cellW,
-            r * cellH,
-            cellW,
-            cellH
-          );
-        }
-      }
-      ctx.globalAlpha = 1;
-
-      if (visible && !cancelled) {
-        raf = requestAnimationFrame(drawShimmerFrame);
-      }
-    };
-
-    const startShimmer = () => {
-      if (reduced || !visible || !revealed || raf) return;
-      raf = requestAnimationFrame(drawShimmerFrame);
-    };
 
     const paintGrid = (grid: Float32Array, animateReveal: boolean) => {
       if (cancelled) return;
@@ -303,20 +190,13 @@ function AsciiShowcaseOverlay({
       paintedH = h;
       canvas.width = w;
       canvas.height = h;
-      baseCanvas.width = w;
-      baseCanvas.height = h;
 
       const cellW = w / cols;
       const cellH = h / rows;
       const sw = atlas.cellW * atlas.dpr;
       const sh = atlas.cellH * atlas.dpr;
 
-      baseCtx.setTransform(1, 0, 0, 1, 0, 0);
-      baseCtx.globalAlpha = 1;
-      baseCtx.fillStyle = '#181818';
-      baseCtx.fillRect(0, 0, w, h);
-
-      for (let r = 0; r < rows; r++) {
+      const drawRow = (r: number) => {
         const y = r * cellH;
         for (let c = 0; c < cols; c++) {
           const lum = grid[r * cols + c] ?? 0;
@@ -325,20 +205,10 @@ function AsciiShowcaseOverlay({
             Math.max(0, Math.round(lum * (ASCII_RAMP.length - 1)))
           );
           if (idx <= 0) continue;
-          baseCtx.globalAlpha = 0.14 + Math.pow(lum, 0.85) * 0.78;
-          baseCtx.drawImage(atlas.canvas, idx * sw, 0, sw, sh, c * cellW, y, cellW, cellH);
+          ctx.globalAlpha = 0.14 + Math.pow(lum, 0.85) * 0.78;
+          ctx.drawImage(atlas.canvas, idx * sw, 0, sw, sh, c * cellW, y, cellW, cellH);
         }
-      }
-      baseCtx.globalAlpha = 1;
-
-      if (reduced || !animateReveal) {
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
-        ctx.globalAlpha = 1;
-        ctx.drawImage(baseCanvas, 0, 0, w, h);
-        revealed = true;
-        startShimmer();
-        return;
-      }
+      };
 
       if (raf) cancelAnimationFrame(raf);
       ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -346,23 +216,32 @@ function AsciiShowcaseOverlay({
       ctx.fillStyle = '#181818';
       ctx.fillRect(0, 0, w, h);
 
+      if (reduced || !animateReveal) {
+        for (let r = 0; r < rows; r++) {
+          drawRow(r);
+        }
+        ctx.globalAlpha = 1;
+        return;
+      }
+
       let curRow = 0;
       const step = () => {
         if (cancelled || !visible) {
           raf = 0;
+          if (!visible && curRow < rows) {
+            paintedW = 0;
+            paintedH = 0;
+          }
           return;
         }
         for (let k = 0; k < 3 && curRow < rows; k++, curRow++) {
-          const sy = Math.floor(curRow * cellH);
-          const shRow = Math.max(1, Math.ceil((curRow + 1) * cellH) - sy);
-          ctx.drawImage(baseCanvas, 0, sy, w, shRow, 0, sy, w, shRow);
+          drawRow(curRow);
         }
         if (curRow < rows) {
           raf = requestAnimationFrame(step);
         } else {
+          ctx.globalAlpha = 1;
           raf = 0;
-          revealed = true;
-          startShimmer();
         }
       };
       raf = requestAnimationFrame(step);
@@ -441,19 +320,12 @@ function AsciiShowcaseOverlay({
         if (visible) {
           if (!started) {
             loadGridOnce();
-          } else if (cachedGrid) {
-            if (paintedW < 2 || paintedH < 2) {
-              paintGrid(cachedGrid, false);
-            } else {
-              startShimmer();
-            }
+          } else if (cachedGrid && (paintedW < 2 || paintedH < 2)) {
+            paintGrid(cachedGrid, false);
           }
-        } else {
-          if (raf) {
-            cancelAnimationFrame(raf);
-            raf = 0;
-          }
-          releaseBase();
+        } else if (raf) {
+          cancelAnimationFrame(raf);
+          raf = 0;
         }
       },
       { rootMargin: '200px 0px' }
@@ -486,7 +358,6 @@ function AsciiShowcaseOverlay({
       ro?.disconnect();
       window.clearTimeout(resizeTimer);
       if (raf) cancelAnimationFrame(raf);
-      releaseBase();
     };
   }, [imageSrc, seedId]);
 
@@ -598,7 +469,6 @@ export function PortfolioSection({
           interactive
           centerPiece="orb"
           logoOpacity={0}
-          bottomSeam={bottomSeam}
         />
       ) : null}
 

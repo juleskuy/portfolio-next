@@ -107,12 +107,14 @@ export function SeamTransition({
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const atlas = getSeamGlyphAtlas();
-    const FRAME_MS = 100;
+    const FRAME_MS = 180;
     let visible = false;
     let raf = 0;
     let lastRenderMs = -1000;
+    let lastScrollMs = -1000;
     let cachedW = 0;
     let cachedH = 0;
+    let cachedCutRow = new Int16Array(0);
     let pendingW = 0;
     let pendingH = 0;
 
@@ -120,7 +122,7 @@ export function SeamTransition({
       const w = Math.max(1, Math.floor(pendingW || cachedW));
       const h = Math.max(1, Math.floor(pendingH || cachedH));
       if (w < 2 || h < 2) return;
-      if (!force && !reduced && now - lastRenderMs < FRAME_MS) {
+      if (!force && !reduced && (now - lastScrollMs < 120 || now - lastRenderMs < FRAME_MS)) {
         if (visible && !raf) {
           raf = requestAnimationFrame((t) => {
             raf = 0;
@@ -130,8 +132,9 @@ export function SeamTransition({
         return;
       }
       lastRenderMs = now;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = 1;
 
+      const sizeChanged = w !== cachedW || h !== cachedH;
       cachedW = w;
       cachedH = h;
 
@@ -154,29 +157,31 @@ export function SeamTransition({
       const wordShift = Math.floor(waveShift * 2);
       const timeDrift = reduced ? 0 : elapsedSec * 0.45;
 
-      const ridgeRow = new Float32Array(cols);
-      const cutRow = new Int16Array(cols);
-      const baseCenter = compact
-        ? rows * 0.5
-        : isTransparentTop
-          ? rows * 0.56
-          : isTransparentBottom
-            ? from === 'dark'
-              ? rows * 0.36
-              : rows * 0.44
-            : rows * 0.5;
-      const hillAmp = compact ? 1.15 : from === 'dark' && isTransparentBottom ? 2.0 : 2.35;
+      if (sizeChanged || cachedCutRow.length !== cols) {
+        cachedCutRow = new Int16Array(cols);
+        const baseCenter = compact
+          ? rows * 0.5
+          : isTransparentTop
+            ? rows * 0.56
+            : isTransparentBottom
+              ? from === 'dark'
+                ? rows * 0.36
+                : rows * 0.44
+              : rows * 0.5;
+        const hillAmp = compact ? 1.15 : from === 'dark' && isTransparentBottom ? 2.0 : 2.35;
 
-      for (let c = 0; c < cols; c++) {
-        const nx = c / Math.max(1, cols);
-        const h1 = Math.sin(nx * Math.PI * 3.6 + waveShift + seed) * hillAmp * 0.62;
-        const h2 = Math.cos(nx * Math.PI * 7.8 - waveShift * 0.55 + seed * 1.4) * hillAmp * 0.38;
-        const cluster =
-          (smoothNoise2d(c * 0.14 + seed, waveShift * 0.4 + seed) - 0.5) * (compact ? 1.1 : 1.65);
-        const val = Math.max(2, Math.min(rows - 2, baseCenter + h1 + h2 + cluster + scrollBias));
-        ridgeRow[c] = val;
-        cutRow[c] = Math.round(val);
+        for (let c = 0; c < cols; c++) {
+          const nx = c / Math.max(1, cols);
+          const h1 = Math.sin(nx * Math.PI * 3.6 + waveShift + seed) * hillAmp * 0.62;
+          const h2 = Math.cos(nx * Math.PI * 7.8 - waveShift * 0.55 + seed * 1.4) * hillAmp * 0.38;
+          const cluster =
+            (smoothNoise2d(c * 0.14 + seed, waveShift * 0.4 + seed) - 0.5) * (compact ? 1.1 : 1.65);
+          const val = Math.max(2, Math.min(rows - 2, baseCenter + h1 + h2 + cluster + scrollBias));
+          cachedCutRow[c] = Math.round(val);
+        }
       }
+
+      const cutRow = cachedCutRow;
 
       if (isTransparentBottom) {
         ctx.clearRect(0, 0, w, h);
@@ -440,9 +445,14 @@ export function SeamTransition({
           raf = 0;
         }
       },
-      { rootMargin: '420px 0px' }
+      { rootMargin: '40px 0px' }
     );
     io.observe(wrap);
+
+    const onScroll = () => {
+      lastScrollMs = performance.now();
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
 
     let resizeTimer = 0;
     const ro =
@@ -466,6 +476,7 @@ export function SeamTransition({
 
     return () => {
       io.disconnect();
+      window.removeEventListener('scroll', onScroll);
       ro?.disconnect();
       window.clearTimeout(resizeTimer);
       if (raf) cancelAnimationFrame(raf);

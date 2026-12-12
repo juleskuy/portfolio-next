@@ -932,7 +932,7 @@ export function AmbientDarkBackdrop({
       const cvRect = canvas.getBoundingClientRect();
       const nw = Math.max(1, Math.floor(cvRect.width));
       const nh = Math.max(1, Math.floor(cvRect.height));
-      const nextDpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const nextDpr = ctx2d ? 1 : Math.min(window.devicePixelRatio || 1, 1.25);
       canvasW = nw;
       canvasH = nh;
       dpr = nextDpr;
@@ -1009,7 +1009,7 @@ export function AmbientDarkBackdrop({
         Math.abs(hv.targetY - hv.y) > 0.002 ||
         Math.abs((hv.inside ? 1 : 0) - hv.spotMix) > 0.01 ||
         pulse.active;
-      const minFrameMs = (ctx2d || vpW < 1024) && !isHighActivity ? 32 : 0;
+      const minFrameMs = !isHighActivity ? (ctx2d ? 45 : 32) : 0;
       if (minFrameMs > 0 && now - lastRenderTime < minFrameMs) {
         if (!reduced && visible && renderer) {
           raf = requestAnimationFrame(draw);

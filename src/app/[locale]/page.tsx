@@ -94,8 +94,8 @@ export default async function HomePage({
           <SeamTransition from="light" to="transparent" />
         </div>
 
-        <div className="relative isolate overflow-x-clip bg-transparent">
-          <AmbientDarkBackdrop interactive centerPiece="logo3d" bottomSeam />
+        <div className="relative isolate overflow-x-clip bg-[#09090b]">
+          <AmbientDarkBackdrop interactive centerPiece="logo3d" />
 
           <ExperienceToolkitSection locale={locale} copy={m.experience} withBackdrop={false} />
 
