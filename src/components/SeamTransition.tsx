@@ -77,6 +77,8 @@ export function getRowChar(col: number, row: number, shift: number): string {
   return SEAM_ALL_CHARS[idx % SEAM_ALL_CHARS.length] ?? '#';
 }
 
+const SEAM_EPOCH = typeof performance !== 'undefined' ? performance.now() : 0;
+
 /**
  * Swiss Typographic GlyphSeam boundary (8x14px grid) with Iris slash accents.
  */
@@ -105,27 +107,36 @@ export function SeamTransition({
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const atlas = getSeamGlyphAtlas();
+    const FRAME_MS = 100;
     let visible = false;
     let raf = 0;
-    let lastStep = -1;
+    let lastRenderMs = -1000;
     let cachedW = 0;
     let cachedH = 0;
     let pendingW = 0;
     let pendingH = 0;
 
-    const drawSeam = (force = false) => {
+    const drawSeam = (now = performance.now(), force = false) => {
       const w = Math.max(1, Math.floor(pendingW || cachedW));
       const h = Math.max(1, Math.floor(pendingH || cachedH));
       if (w < 2 || h < 2) return;
+      if (!force && !reduced && now - lastRenderMs < FRAME_MS) {
+        if (visible && !raf) {
+          raf = requestAnimationFrame((t) => {
+            raf = 0;
+            drawSeam(t, false);
+          });
+        }
+        return;
+      }
+      lastRenderMs = now;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-      const step = 14;
-      if (!force && step === lastStep && w === cachedW && h === cachedH) return;
-      lastStep = step;
       cachedW = w;
       cachedH = h;
 
-      const qP = step / 28;
+      const elapsedSec = reduced ? 0 : (now - SEAM_EPOCH) * 0.001;
+      const qP = 0.5;
       if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
         canvas.width = Math.floor(w * dpr);
         canvas.height = Math.floor(h * dpr);
@@ -138,9 +149,10 @@ export function SeamTransition({
       const cols = Math.ceil(w / cellW);
       const rows = Math.ceil(h / cellH);
       const waveShift = reduced ? 0 : qP * 2.2;
-      const scrollBias = reduced ? 0 : (qP - 0.5) * (rows * 0.14);
+      const scrollBias = 0;
       const seed = from === 'light' ? 3.1 : isTransparentBottom ? 19.7 : 11.3;
       const wordShift = Math.floor(waveShift * 2);
+      const timeDrift = reduced ? 0 : elapsedSec * 0.45;
 
       const ridgeRow = new Float32Array(cols);
       const cutRow = new Int16Array(cols);
@@ -199,12 +211,13 @@ export function SeamTransition({
         surfaceIsDark: boolean,
         x: number,
         y: number,
-        alpha: number
+        alpha: number,
+        overrideRowIdx?: number
       ) => {
         if (ch === ' ') return;
         const idx = atlas.indexMap.get(ch);
         if (idx === undefined) return;
-        const rowIdx = ch === '/' ? (surfaceIsDark ? 2 : 3) : surfaceIsDark ? 1 : 0;
+        const rowIdx = overrideRowIdx ?? (ch === '/' ? (surfaceIsDark ? 2 : 3) : surfaceIsDark ? 1 : 0);
         ctx.globalAlpha = alpha;
         ctx.drawImage(atlas.canvas, idx * sw, rowIdx * sh, sw, sh, x, y, cellW, cellH);
       };
@@ -233,27 +246,52 @@ export function SeamTransition({
         const gxOff = (ambW - cellW) * 0.5;
         const gyOff = (ambH - cellH) * 0.5;
 
-        for (let ar = 0; ar < ambRows; ar++) {
-          const ay = ar * ambH;
-          for (let ac = 0; ac < ambCols; ac++) {
+        for (let ac = 0; ac < ambCols; ac++) {
+          const colHash1 = hash2d(ac * 1.37 + 11.7, 3.19);
+          const colHash2 = hash2d(ac * 2.91 + 5.3, 17.41);
+          const colHash3 = hash2d(ac * 0.73 + 23.1, 9.83);
+          const colSpeed = 2.2 + colHash1 * 3.4;
+          const streamCycle = 24 + colHash2 * 24;
+          const tailLen = 7 + colHash3 * 6;
+          const headPos = elapsedSec * colSpeed + colHash3 * 48;
+          const colIsIris = colHash3 > 0.56;
+
+          for (let ar = 0; ar < ambRows; ar++) {
+            const ay = ar * ambH;
             const cRef = Math.min(cols - 1, Math.floor((ac * ambW) / cellW));
             if (ay >= cutRow[cRef] * cellH) continue;
 
             const charRand = hash2d(ac * 7.19 + 41.3, ar * 13.37 + 19.7);
-            if (charRand < 0.08) continue;
+            const distBehind = (((headPos - ar) % streamCycle) + streamCycle) % streamCycle;
+            const inTail = distBehind <= tailLen;
+            if (charRand < 0.08 && !inTail) continue;
 
             const cloud =
-              Math.sin(ac * 0.065 + 2.3) * 0.44 +
-              Math.cos(ar * 0.095 - 1.65) * 0.36 +
+              Math.sin(ac * 0.065 + 2.3 + elapsedSec * 0.18) * 0.44 +
+              Math.cos(ar * 0.095 - 1.65 - elapsedSec * 0.13) * 0.36 +
               Math.sin((ac + ar * 0.7) * 0.048 + 1.0) * 0.2;
             const cellRand = hash2d(ac * 1.13 + ar * 2.71, 57.1);
             const normCloud = Math.min(1, Math.max(0, (cloud + 1) * 0.5));
-            const glint = cellRand > 0.94 && normCloud > 0.45 ? 0.18 : 0;
-            const ambAlpha = 0.075 + Math.pow(normCloud, 1.35) * 0.21 + glint;
+            const glint = cellRand > 0.94 && normCloud > 0.45 ? 0.12 : 0;
+            const baseAlpha = 0.055 + Math.pow(normCloud, 1.35) * 0.15 + glint;
+
+            const tailNorm = inTail ? 1 - distBehind / tailLen : 0;
+            const trailGlow = tailNorm * tailNorm;
+            const isHead = inTail && distBehind < 1.25;
+            const rainAlpha = inTail ? trailGlow * (0.2 + colHash1 * 0.14) + (isHead ? 0.38 : 0) : 0;
+            const ambAlpha = Math.min(0.66, Math.max(baseAlpha, baseAlpha * 0.5 + rainAlpha));
+
+            const tickRate = isHead ? 6.5 : inTail ? 2.6 : 0.85;
+            const tick = reduced ? 0 : Math.floor(elapsedSec * tickRate + cellRand * 17) % 256;
+            const animRand = hash2d(
+              ac * 7.19 + 41.3 + tick * 1.73,
+              ar * 13.37 + 19.7 + (tick % 17) * 2.93
+            );
             const ch =
-              SEAM_ALL_CHARS[Math.floor(charRand * SEAM_ALL_CHARS.length) % SEAM_ALL_CHARS.length] ??
+              SEAM_ALL_CHARS[Math.floor(animRand * SEAM_ALL_CHARS.length) % SEAM_ALL_CHARS.length] ??
               '#';
-            blitGlyph(ch, true, ac * ambW + gxOff, ay + gyOff, Math.min(0.36, ambAlpha));
+            const rowOverride = isHead ? 1 : inTail && colIsIris ? 2 : undefined;
+            blitGlyph(ch, true, ac * ambW + gxOff, ay + gyOff, ambAlpha, rowOverride);
           }
         }
         ctx.restore();
@@ -268,11 +306,12 @@ export function SeamTransition({
           if (absDist > maxReach) continue;
 
           const x = c * cellW;
-          const ch = getRowChar(c, r, wordShift);
-
-          const blockField = smoothNoise2d(c * 0.16 + seed * 1.3, r * 0.95 + waveShift * 0.25);
-          const glyphField = smoothNoise2d(c * 0.22 + seed * 2.1, r * 0.72 - waveShift * 0.2);
+          const blockField = smoothNoise2d(c * 0.16 + seed * 1.3, r * 0.95 + waveShift * 0.25 + timeDrift);
+          const glyphField = smoothNoise2d(c * 0.22 + seed * 2.1, r * 0.72 - waveShift * 0.2 - timeDrift * 0.75);
           const fine = hash2d(c * 1.17 + r * 3.71, 7 + seed);
+          const cellRate = fine > 0.72 ? 4.2 : fine > 0.35 ? 2.1 : 1.1;
+          const cellTick = reduced ? 0 : Math.floor(elapsedSec * cellRate + fine * 19) % 256;
+          const ch = getRowChar(c, r, wordShift + cellTick);
           const fade = Math.max(0.26, 1 - absDist / (maxReach + 0.9));
 
           if (isTransparentBottom) {
@@ -366,14 +405,20 @@ export function SeamTransition({
         }
       }
       ctx.globalAlpha = 1;
+      if (visible && !reduced && !raf) {
+        raf = requestAnimationFrame((t) => {
+          raf = 0;
+          drawSeam(t, false);
+        });
+      }
     };
 
     const scheduleDraw = (force = false) => {
       if (raf && !force) return;
       if (raf) cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
+      raf = requestAnimationFrame((t) => {
         raf = 0;
-        drawSeam(force);
+        drawSeam(t, force);
       });
     };
 
@@ -386,11 +431,13 @@ export function SeamTransition({
           pendingW = latest.boundingClientRect.width;
           pendingH = latest.boundingClientRect.height;
         }
-        if (
-          visible &&
-          (lastStep === -1 || Math.floor(pendingW) !== cachedW || Math.floor(pendingH) !== cachedH)
-        ) {
-          scheduleDraw(true);
+        if (visible) {
+          if (Math.floor(pendingW) !== cachedW || Math.floor(pendingH) !== cachedH || !reduced) {
+            scheduleDraw(true);
+          }
+        } else if (raf) {
+          cancelAnimationFrame(raf);
+          raf = 0;
         }
       },
       { rootMargin: '420px 0px' }
@@ -411,7 +458,6 @@ export function SeamTransition({
             if (!visible || (nw === cachedW && nh === cachedH)) return;
             window.clearTimeout(resizeTimer);
             resizeTimer = window.setTimeout(() => {
-              lastStep = -1;
               scheduleDraw(true);
             }, 120);
           })

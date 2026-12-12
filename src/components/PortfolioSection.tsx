@@ -101,6 +101,44 @@ function getLinkBadgeMeta(linkType: ProjectLinkType, locale: Locale) {
 }
 
 const ASCII_RAMP = ' .:-=+*#%@';
+const SHOWCASE_ASCII_EPOCH = typeof performance !== 'undefined' ? performance.now() : 0;
+
+interface ShowcaseRampAtlas {
+  canvas: HTMLCanvasElement;
+  cellW: number;
+  cellH: number;
+  dpr: number;
+}
+
+let cachedShowcaseAtlas: ShowcaseRampAtlas | null = null;
+
+function getShowcaseRampAtlas(): ShowcaseRampAtlas {
+  if (cachedShowcaseAtlas) return cachedShowcaseAtlas;
+  const cellW = 14;
+  const cellH = 18;
+  const dpr = Math.min(typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1, 2);
+  const atlas = document.createElement('canvas');
+  atlas.width = Math.max(1, Math.ceil(ASCII_RAMP.length * cellW * dpr));
+  atlas.height = Math.max(1, Math.ceil(cellH * 2 * dpr));
+  const actx = atlas.getContext('2d');
+  if (actx) {
+    actx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    actx.font = '500 13.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+    actx.textAlign = 'center';
+    actx.textBaseline = 'middle';
+    const yOff = cellH * 0.54;
+    actx.fillStyle = '#f1eee7';
+    for (let i = 0; i < ASCII_RAMP.length; i++) {
+      actx.fillText(ASCII_RAMP[i] ?? ' ', i * cellW + cellW * 0.5, yOff);
+    }
+    actx.fillStyle = '#9285ff';
+    for (let i = 0; i < ASCII_RAMP.length; i++) {
+      actx.fillText(ASCII_RAMP[i] ?? ' ', i * cellW + cellW * 0.5, cellH + yOff);
+    }
+  }
+  cachedShowcaseAtlas = { canvas: atlas, cellW, cellH, dpr };
+  return cachedShowcaseAtlas;
+}
 
 function seedHash(str: string): number {
   let h = 2166136261;
@@ -126,66 +164,211 @@ function AsciiShowcaseOverlay({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const baseCanvas = document.createElement('canvas');
+    const baseCtx = baseCanvas.getContext('2d');
+    if (!baseCtx) return;
+
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let cancelled = false;
-    let raf = 0;
+    const atlas = getShowcaseRampAtlas();
+    const seed = seedHash(seedId);
     const cols = 54;
     const rows = 30;
+    const shimmerCols = [
+      (seed % 11) + 4,
+      ((seed >> 3) % 13) + 18,
+      ((seed >> 7) % 13) + 33,
+      ((seed >> 11) % 7) + 46,
+    ];
+    const FRAME_MS = 125;
 
-    const renderLumGrid = (grid: Float32Array) => {
+    let cancelled = false;
+    let visible = false;
+    let revealed = false;
+    let started = false;
+    let raf = 0;
+    let lastPulseMs = -1000;
+    let measuredW = 0;
+    let measuredH = 0;
+    let cachedGrid: Float32Array | null = null;
+    let paintedW = 0;
+    let paintedH = 0;
+
+    const releaseBase = () => {
+      paintedW = 0;
+      paintedH = 0;
+      baseCanvas.width = 1;
+      baseCanvas.height = 1;
+    };
+
+    const drawShimmerFrame = (now: number) => {
+      raf = 0;
+      if (cancelled || !visible || reduced || !revealed || !cachedGrid || paintedW < 2 || paintedH < 2) {
+        return;
+      }
+      if (now - lastPulseMs < FRAME_MS) {
+        raf = requestAnimationFrame(drawShimmerFrame);
+        return;
+      }
+      lastPulseMs = now;
+
+      const w = paintedW;
+      const h = paintedH;
+      const cellW = w / cols;
+      const cellH = h / rows;
+      const elapsedSec = (now - SHOWCASE_ASCII_EPOCH) * 0.001;
+      const sw = atlas.cellW * atlas.dpr;
+      const sh = atlas.cellH * atlas.dpr;
+
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.globalAlpha = 1;
+      ctx.drawImage(baseCanvas, 0, 0, w, h);
+
+      // Subtle terminal character twinkle on ~24 high-luminance silhouette cells
+      const twinkleTick = Math.floor(elapsedSec * 4.0) % 256;
+      for (let i = 0; i < 24; i++) {
+        const cellSlot = Math.floor(
+          Math.abs(Math.sin(seed * 0.13 + i * 7.19 + twinkleTick * 1.37) * 43758.5453) % (cols * rows)
+        );
+        const lum = cachedGrid[cellSlot] ?? 0;
+        if (lum < 0.25) continue;
+        const r = Math.floor(cellSlot / cols);
+        const c = cellSlot % cols;
+        const idx = Math.min(
+          ASCII_RAMP.length - 1,
+          Math.max(1, Math.round(lum * (ASCII_RAMP.length - 1)) + ((i % 2 === 0 ? 1 : -1)))
+        );
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = '#181818';
+        ctx.fillRect(c * cellW, r * cellH, cellW + 0.5, cellH + 0.5);
+        ctx.globalAlpha = 0.22 + Math.pow(lum, 0.85) * 0.72;
+        ctx.drawImage(atlas.canvas, idx * sw, 0, sw, sh, c * cellW, r * cellH, cellW, cellH);
+      }
+
+      // 4 sparse vertical Matrix accent drops preserving silhouette contrast
+      for (let k = 0; k < shimmerCols.length; k++) {
+        const col = shimmerCols[k] % cols;
+        const speed = 4.2 + ((seed + k * 19) % 5) * 0.65;
+        const head = ((elapsedSec * speed + k * 9.5 + (seed % 17)) % (rows + 8));
+        for (let tail = 0; tail < 7; tail++) {
+          const r = Math.floor(head) - tail;
+          if (r < 0 || r >= rows) continue;
+          const lum = cachedGrid[r * cols + col] ?? 0;
+          const idx = Math.min(
+            ASCII_RAMP.length - 1,
+            Math.max(1, Math.round(lum * (ASCII_RAMP.length - 1)) + (tail === 0 ? 1 : 0))
+          );
+          const isHead = tail === 0;
+          const fade = 1 - tail / 7;
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = '#181818';
+          ctx.fillRect(col * cellW, r * cellH, cellW + 0.5, cellH + 0.5);
+          ctx.globalAlpha = isHead ? 0.92 : Math.max(0.28, (0.35 + lum * 0.55) * fade);
+          ctx.drawImage(
+            atlas.canvas,
+            idx * sw,
+            (isHead ? 0 : 1) * sh,
+            sw,
+            sh,
+            col * cellW,
+            r * cellH,
+            cellW,
+            cellH
+          );
+        }
+      }
+      ctx.globalAlpha = 1;
+
+      if (visible && !cancelled) {
+        raf = requestAnimationFrame(drawShimmerFrame);
+      }
+    };
+
+    const startShimmer = () => {
+      if (reduced || !visible || !revealed || raf) return;
+      raf = requestAnimationFrame(drawShimmerFrame);
+    };
+
+    const paintGrid = (grid: Float32Array, animateReveal: boolean) => {
       if (cancelled) return;
       const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = Math.max(1, Math.round(rect.width * dpr));
-      const h = Math.max(1, Math.round(rect.height * dpr));
+      const baseW = measuredW > 1 ? measuredW : rect.width;
+      const baseH = measuredH > 1 ? measuredH : rect.height;
+      if (baseW < 2 || baseH < 2) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const w = Math.max(1, Math.round(baseW * dpr));
+      const h = Math.max(1, Math.round(baseH * dpr));
+      if (w === paintedW && h === paintedH && !animateReveal) return;
+
+      paintedW = w;
+      paintedH = h;
       canvas.width = w;
       canvas.height = h;
+      baseCanvas.width = w;
+      baseCanvas.height = h;
 
       const cellW = w / cols;
       const cellH = h / rows;
+      const sw = atlas.cellW * atlas.dpr;
+      const sh = atlas.cellH * atlas.dpr;
 
-      ctx.fillStyle = '#181818';
-      ctx.fillRect(0, 0, w, h);
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.font = `500 ${Math.max(8, Math.round(cellH * 0.92))}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+      baseCtx.setTransform(1, 0, 0, 1, 0, 0);
+      baseCtx.globalAlpha = 1;
+      baseCtx.fillStyle = '#181818';
+      baseCtx.fillRect(0, 0, w, h);
 
-      const drawRow = (r: number) => {
-        const cy = (r + 0.5) * cellH;
+      for (let r = 0; r < rows; r++) {
+        const y = r * cellH;
         for (let c = 0; c < cols; c++) {
           const lum = grid[r * cols + c] ?? 0;
           const idx = Math.min(
             ASCII_RAMP.length - 1,
             Math.max(0, Math.round(lum * (ASCII_RAMP.length - 1)))
           );
-          const ch = ASCII_RAMP[idx];
-          if (!ch || ch === ' ') continue;
-          const alpha = 0.14 + Math.pow(lum, 0.85) * 0.78;
-          ctx.fillStyle = `rgba(241, 238, 231, ${alpha.toFixed(3)})`;
-          ctx.fillText(ch, (c + 0.5) * cellW, cy);
+          if (idx <= 0) continue;
+          baseCtx.globalAlpha = 0.14 + Math.pow(lum, 0.85) * 0.78;
+          baseCtx.drawImage(atlas.canvas, idx * sw, 0, sw, sh, c * cellW, y, cellW, cellH);
         }
-      };
+      }
+      baseCtx.globalAlpha = 1;
 
-      if (reduced) {
-        for (let r = 0; r < rows; r++) drawRow(r);
+      if (reduced || !animateReveal) {
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.globalAlpha = 1;
+        ctx.drawImage(baseCanvas, 0, 0, w, h);
+        revealed = true;
+        startShimmer();
         return;
       }
 
+      if (raf) cancelAnimationFrame(raf);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = '#181818';
+      ctx.fillRect(0, 0, w, h);
+
       let curRow = 0;
       const step = () => {
-        if (cancelled) return;
+        if (cancelled || !visible) {
+          raf = 0;
+          return;
+        }
         for (let k = 0; k < 3 && curRow < rows; k++, curRow++) {
-          drawRow(curRow);
+          const sy = Math.floor(curRow * cellH);
+          const shRow = Math.max(1, Math.ceil((curRow + 1) * cellH) - sy);
+          ctx.drawImage(baseCanvas, 0, sy, w, shRow, 0, sy, w, shRow);
         }
         if (curRow < rows) {
           raf = requestAnimationFrame(step);
+        } else {
+          raf = 0;
+          revealed = true;
+          startShimmer();
         }
       };
       raf = requestAnimationFrame(step);
     };
 
     const buildSyntheticGrid = () => {
-      const seed = seedHash(seedId);
       const phaseA = (seed % 100) * 0.0628;
       const phaseB = ((seed >> 4) % 100) * 0.0628;
       const grid = new Float32Array(cols * rows);
@@ -203,45 +386,107 @@ function AsciiShowcaseOverlay({
           grid[r * cols + c] = Math.min(1, Math.max(0.06, 0.38 + wave * 0.42 + frame + badge));
         }
       }
-      renderLumGrid(grid);
+      cachedGrid = grid;
+      paintGrid(grid, true);
     };
 
-    if (imageSrc) {
-      const img = new Image();
-      img.crossOrigin = 'anonymous';
-      img.onload = () => {
-        if (cancelled) return;
-        try {
-          const off = document.createElement('canvas');
-          off.width = cols;
-          off.height = rows;
-          const octx = off.getContext('2d');
-          if (!octx) {
+    const loadGridOnce = () => {
+      if (started || cancelled) return;
+      started = true;
+      if (imageSrc) {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.decoding = 'async';
+        img.onload = () => {
+          if (cancelled) return;
+          try {
+            const off = document.createElement('canvas');
+            off.width = cols;
+            off.height = rows;
+            const octx = off.getContext('2d');
+            if (!octx) {
+              buildSyntheticGrid();
+              return;
+            }
+            octx.drawImage(img, 0, 0, cols, rows);
+            const data = octx.getImageData(0, 0, cols, rows).data;
+            const grid = new Float32Array(cols * rows);
+            for (let i = 0; i < cols * rows; i++) {
+              const p = i * 4;
+              const lum = (0.2126 * data[p] + 0.7152 * data[p + 1] + 0.0722 * data[p + 2]) / 255;
+              grid[i] = Math.min(1, Math.pow(lum * 1.18, 0.92));
+            }
+            cachedGrid = grid;
+            paintGrid(grid, true);
+          } catch {
             buildSyntheticGrid();
-            return;
           }
-          octx.drawImage(img, 0, 0, cols, rows);
-          const data = octx.getImageData(0, 0, cols, rows).data;
-          const grid = new Float32Array(cols * rows);
-          for (let i = 0; i < cols * rows; i++) {
-            const p = i * 4;
-            const lum = (0.2126 * data[p] + 0.7152 * data[p + 1] + 0.0722 * data[p + 2]) / 255;
-            grid[i] = Math.min(1, Math.pow(lum * 1.18, 0.92));
-          }
-          renderLumGrid(grid);
-        } catch {
-          buildSyntheticGrid();
+        };
+        img.onerror = buildSyntheticGrid;
+        img.src = imageSrc;
+      } else {
+        buildSyntheticGrid();
+      }
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        const latest = entries[entries.length - 1];
+        if (!latest) return;
+        visible = latest.isIntersecting;
+        if (latest.boundingClientRect.width > 1 && latest.boundingClientRect.height > 1) {
+          measuredW = latest.boundingClientRect.width;
+          measuredH = latest.boundingClientRect.height;
         }
-      };
-      img.onerror = buildSyntheticGrid;
-      img.src = imageSrc;
-    } else {
-      buildSyntheticGrid();
-    }
+        if (visible) {
+          if (!started) {
+            loadGridOnce();
+          } else if (cachedGrid) {
+            if (paintedW < 2 || paintedH < 2) {
+              paintGrid(cachedGrid, false);
+            } else {
+              startShimmer();
+            }
+          }
+        } else {
+          if (raf) {
+            cancelAnimationFrame(raf);
+            raf = 0;
+          }
+          releaseBase();
+        }
+      },
+      { rootMargin: '200px 0px' }
+    );
+    io.observe(canvas);
+
+    let resizeTimer = 0;
+    const ro =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver((entries) => {
+            const entry = entries[entries.length - 1];
+            if (!entry) return;
+            const nw = entry.contentRect.width;
+            const nh = entry.contentRect.height;
+            if (nw < 2 || nh < 2) return;
+            measuredW = nw;
+            measuredH = nh;
+            if (!visible || !cachedGrid) return;
+            window.clearTimeout(resizeTimer);
+            resizeTimer = window.setTimeout(() => {
+              if (visible && cachedGrid) paintGrid(cachedGrid, false);
+            }, 120);
+          })
+        : null;
+    ro?.observe(canvas);
 
     return () => {
       cancelled = true;
+      io.disconnect();
+      ro?.disconnect();
+      window.clearTimeout(resizeTimer);
       if (raf) cancelAnimationFrame(raf);
+      releaseBase();
     };
   }, [imageSrc, seedId]);
 

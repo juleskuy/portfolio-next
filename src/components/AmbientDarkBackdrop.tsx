@@ -1204,6 +1204,7 @@ export function AmbientDarkBackdrop({
           const baseCenter = rows * 0.44;
           const hillAmp = vpW >= 1024 ? 2.15 : 1.45;
           const waveShift = reduced ? 0 : localProgress * 1.4;
+          const timeDrift = reduced ? 0 : elapsedSec * 0.42;
           const seed = 19.7;
           const cutRow = new Int16Array(cols);
 
@@ -1232,7 +1233,7 @@ export function AmbientDarkBackdrop({
             for (let d = -1; d >= -3; d--) {
               const r = cutRow[c] + d;
               if (r < 1) continue;
-              const bf = smoothNoise2d(c * 0.16 + seed * 1.3, r * 0.95 + waveShift * 0.2);
+              const bf = smoothNoise2d(c * 0.16 + seed * 1.3, r * 0.95 + waveShift * 0.2 + timeDrift);
               if ((d === -1 && bf > 0.52) || (d === -2 && bf > 0.65) || (d === -3 && bf > 0.76)) {
                 const wy = Math.floor(seamTopY + r * cellH);
                 ctx2d.fillRect(c * cellW, wy, cellW + 0.5, cellH + 0.5);
@@ -1252,14 +1253,16 @@ export function AmbientDarkBackdrop({
               if (r < 1 || r >= rows - 1) continue;
               const wy = Math.floor(seamTopY + r * cellH);
               if (wy + cellH < 0 || wy > canvasH) continue;
-              const ch = getRowChar(c, r, wordShift);
+              const bf = smoothNoise2d(c * 0.16 + seed * 1.3, r * 0.95 + waveShift * 0.2 + timeDrift);
+              const gf = smoothNoise2d(c * 0.22 + seed * 2.1, r * 0.72 - waveShift * 0.18 - timeDrift * 0.7);
+              const fine = hash2d(c * 1.17 + r * 3.71, 7 + seed);
+              const cellRate = fine > 0.72 ? 4.2 : fine > 0.35 ? 2.1 : 1.1;
+              const cellTick = reduced ? 0 : Math.floor(elapsedSec * cellRate + fine * 19) % 256;
+              const ch = getRowChar(c, r, wordShift + cellTick);
               if (ch === ' ') continue;
               const idx = atlas.indexMap.get(ch);
               if (idx === undefined) continue;
               const rowIdx = ch === '/' ? 2 : 1;
-              const bf = smoothNoise2d(c * 0.16 + seed * 1.3, r * 0.95 + waveShift * 0.2);
-              const gf = smoothNoise2d(c * 0.22 + seed * 2.1, r * 0.72 - waveShift * 0.18);
-              const fine = hash2d(c * 1.17 + r * 3.71, 7 + seed);
 
               if (d >= 0) {
                 const wantPill =
