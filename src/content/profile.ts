@@ -76,22 +76,22 @@ export const EXPERIENCES: ExperienceItem[] = [
     location: 'Bandung',
     period: { en: 'Jan 2026 - Present', id: 'Jan 2026 - Sekarang' },
     summary: {
-      en: 'Architecting REST webservices and an 8+ module admin CMS powering the Rensa ID mobile and web ecosystem at 100% production uptime.',
-      id: 'Merancang REST webservice dan admin CMS 8+ modul yang menopang ekosistem mobile dan web Rensa ID dengan 100% uptime produksi.',
+      en: 'Architecting Laravel 12 REST webservices and a 12-module admin CMS powering the Rensa ID mobile and web ecosystem at 100% production uptime.',
+      id: 'Merancang REST webservice Laravel 12 dan admin CMS 12 modul yang menopang ekosistem mobile dan web Rensa ID dengan 100% uptime produksi.',
     },
     deliverables: {
       en: [
-        'Architected 12-15 scalable REST API endpoints powering the Rensa ID mobile app.',
-        'Built a comprehensive Web CMS Admin panel for catalog, series, banners, and user orchestration.',
-        'Designed normalized MySQL database schemas for seamless mobile-to-web synchronization.',
+        'Architected paginated REST API endpoints and per-category wallpanel calculation APIs powering the Rensa ID mobile app.',
+        'Built a 12-module Web CMS Admin panel for catalog, series, formulas, tutorials, survey requests, banners, and stores.',
+        'Designed normalized MySQL database schemas with Firebase integration for seamless mobile-to-web synchronization.',
       ],
       id: [
-        'Merancang 12-15 endpoint REST API terstruktur untuk menopang aplikasi mobile Rensa ID.',
-        'Membangun Web CMS Admin panel lengkap untuk katalog, seri produk, banner, dan manajemen pengguna.',
-        'Menyusun struktur database MySQL ternormalisasi demi sinkronisasi data web dan mobile yang stabil.',
+        'Merancang endpoint REST API berpaginasi dan API rumus hitung material wallpanel per kategori untuk aplikasi mobile Rensa ID.',
+        'Membangun Web CMS Admin 12 modul untuk katalog, seri produk, rumus material, tutorial foto/video, survei, banner, dan toko.',
+        'Menyusun struktur database MySQL ternormalisasi dengan integrasi Firebase demi sinkronisasi web dan mobile yang stabil.',
       ],
     },
-    stack: ['Laravel', 'PHP', 'MySQL', 'REST API'],
+    stack: ['Laravel 12', 'PHP', 'MySQL', 'REST API', 'Firebase'],
   },
   {
     id: 'pancaran-kasih-2025',
@@ -130,22 +130,22 @@ export const EXPERIENCES: ExperienceItem[] = [
     location: 'Bandung',
     period: { en: 'Apr 2025 - Sep 2025', id: 'Apr 2025 - Sep 2025' },
     summary: {
-      en: 'Shipped Rensa ID’s high-converting Laravel landing page and Vuex admin dashboard serving 1,500+ monthly visitors under 2s.',
-      id: 'Merilis landing page Laravel Rensa ID dan dashboard admin Vuex untuk 1.500+ pengunjung/bulan dengan waktu muat di bawah 2 detik.',
+      en: 'Shipped Rensa ID’s multi-branch Laravel catalog website, interactive 360° showroom tour, and role-based admin CMS serving 1,500+ monthly visitors under 2s.',
+      id: 'Merilis website katalog Laravel multi-cabang Rensa ID, tur showroom 360° interaktif, dan panel admin berbasis peran untuk 1.500+ pengunjung/bulan di bawah 2 detik.',
     },
     deliverables: {
       en: [
-        'Developed responsive Laravel landing pages achieving a 2.5% conversion rate and sub-2s loads.',
-        'Built Vuex-powered admin dashboard bridging web views with backend catalog APIs.',
-        'Collaborated directly with stakeholders across 5+ on-schedule delivery milestones.',
+        'Developed responsive Laravel catalog and material calculator pages achieving a 2.5% conversion rate and sub-2s loads.',
+        'Integrated interactive Pannellum 360° showroom panorama tours with hotspots manager, Quill rich-text CMS, and dynamic theme presets.',
+        'Collaborated directly with stakeholders across 5+ on-schedule multi-branch delivery milestones.',
       ],
       id: [
-        'Mengembangkan landing page Laravel responsif dengan tingkat konversi 2,5% dan loading di bawah 2 detik.',
-        'Membangun dashboard admin berbasis Vuex yang terintegrasi penuh dengan API katalog backend.',
-        'Berkolaborasi langsung bersama pemangku kepentingan di 5+ milestone rilis tepat waktu.',
+        'Mengembangkan halaman katalog dan kalkulator kebutuhan material Laravel dengan tingkat konversi 2,5% dan loading di bawah 2 detik.',
+        'Mengintegrasikan tur panorama showroom 360° Pannellum dengan pengelola hotspot, editor konten Quill, serta preset tema dinamis.',
+        'Berkolaborasi langsung bersama pemangku kepentingan di 5+ milestone rilis lintas cabang tepat waktu.',
       ],
     },
-    stack: ['Laravel', 'Vue (Vuex)', 'Bootstrap', 'MySQL'],
+    stack: ['Laravel 10', 'Bootstrap 5', 'Pannellum 360°', 'MySQL'],
   },
   {
     id: 'jaeda-2024',
@@ -254,6 +254,7 @@ export const TOOLKIT_LAYERS: ToolkitLayer[] = [
     },
     items: [
       'Cloudflare Workers',
+      'Hono',
       'Node.js',
       'Laravel',
       'PHP (MVC)',

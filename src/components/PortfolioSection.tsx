@@ -410,11 +410,17 @@ export function PortfolioSection({
 
   useEffect(() => {
     if (!selectedProject) return;
+    window.dispatchEvent(new CustomEvent('jule:backdrop-pause', { detail: true }));
+    window.__juleLenis?.stop();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setSelectedProject(null);
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.dispatchEvent(new CustomEvent('jule:backdrop-pause', { detail: false }));
+      window.__juleLenis?.start();
+    };
   }, [selectedProject]);
 
   const rawX = useMotionValue(-400);
@@ -718,7 +724,7 @@ export function PortfolioSection({
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   onClick={() => setSelectedProject(null)}
-                  className="fixed inset-0 bg-[#09090b]/85 backdrop-blur-sm"
+                  className="fixed inset-0 bg-[#09090b]/92"
                 />
 
                 <motion.div
@@ -784,12 +790,14 @@ export function PortfolioSection({
                                 key={selectedProject.video}
                                 src={selectedProject.video}
                                 poster={selectedProject.image || undefined}
+                                preload="auto"
+                                disablePictureInPicture
                                 autoPlay
                                 loop
                                 muted
                                 playsInline
                                 controls
-                                className="block h-full w-full object-contain"
+                                className="block h-full w-full object-contain [transform:translateZ(0)]"
                               />
                             ) : selectedProject.image ? (
                               <img

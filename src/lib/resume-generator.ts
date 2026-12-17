@@ -39,7 +39,21 @@ export function buildResumeSections(locale: Locale): {
 } {
   const isId = locale === 'id';
 
-  const topProjects = projectsRaw.projects.slice(0, 6).map((p) => ({
+  const RESUME_PROJECT_IDS = [
+    'manpower-event',
+    'publikasi-in',
+    'rensa-id-cms',
+    'noir-studio',
+    'sman23-pkg',
+    'passly',
+  ];
+  const byId = new Map(projectsRaw.projects.map((p) => [p.id, p]));
+  const selectedProjects = RESUME_PROJECT_IDS.map((id) => byId.get(id)).filter(
+    (p): p is (typeof projectsRaw.projects)[number] => Boolean(p)
+  );
+  const topProjects = (
+    selectedProjects.length === 6 ? selectedProjects : projectsRaw.projects.slice(0, 6)
+  ).map((p) => ({
     title: p.name,
     meta: p.metric[locale],
     text: `${p.result[locale]} [${p.stack.join(', ')}]`,

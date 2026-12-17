@@ -55,10 +55,12 @@ describe('Juleskuy Portfolio Contracts', () => {
     expect(serialized).not.toMatch(/[—–―]/);
   });
 
-  it('contains curated projects with valid linkTypes, safeHref targets, and existing media assets', () => {
-    expect(projectsRaw.projects.length).toBeGreaterThanOrEqual(10);
+  it('contains 12 curated projects with valid linkTypes, safeHref targets, and existing media assets', () => {
+    expect(projectsRaw.projects).toHaveLength(12);
     const ids = new Set(projectsRaw.projects.map((p) => p.id));
-    expect(ids.size).toBe(projectsRaw.projects.length);
+    expect(ids.size).toBe(12);
+    expect(ids.has('manpower-event')).toBe(true);
+    expect(ids.has('sman23-pkg')).toBe(true);
 
     const allowedLinkTypes = new Set(['client', 'live', 'app-store', 'demo', 'internal']);
 

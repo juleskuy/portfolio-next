@@ -118,8 +118,8 @@ export function ProfileReadmeModal({
       heading: locale === 'id' ? '002 / REKAM JEJAK NYATA' : '002 / PRODUCTION TRACK RECORD',
       body:
         locale === 'id'
-          ? 'Telah merilis 35+ proyek dan 12+ sistem produksi: website katalog & 12-15 REST API CMS 8+ modul Rensa ID (100% uptime), redesign portal Publikasi.in, toko drop Noir Studio & Passly di Cloudflare D1, purwarupa SMAN 23 Bandung, SpendSense (1.200+ MAU), platform 16 cabang Pancaran Kasih Abadi, hingga peta PLN Bandung.'
-          : 'Delivered 35+ projects and 12+ production systems: Rensa ID’s live catalog, 12-15 REST APIs & 8+ module CMS (100% uptime), Publikasi.in portal redesign, Noir Studio & Passly on Cloudflare D1, SMAN 23 Bandung prototype, SpendSense (1,200+ MAU), 16-branch Pancaran Kasih Abadi platform, and PLN Bandung Maps.',
+          ? 'Telah merilis 35+ proyek dan 12+ sistem produksi: revamp platform event & 6 konsol Show Tools FOH Manpower Event (timer D1 5 peran), website katalog 360° & CMS Laravel 12 12-modul Rensa ID (100% uptime), redesign portal Publikasi.in (Scopus & SINTA), toko Monochrome Drop 01 Noir Studio (AI Fitting CMS) & Passly multi-tier di Cloudflare D1, portal 14-modul & aplikasi PKG anonim SMAN 23 Bandung, SpendSense (1.200+ MAU), platform 16 cabang Pancaran Kasih Abadi, hingga peta PLN Bandung.'
+          : 'Delivered 35+ projects and 12+ production systems: Manpower Event’s interactive showcase & 6 FOH Show Tools (5-role D1 timer rooms), Rensa ID’s live 360° catalog & 12-module Laravel 12 CMS (100% uptime), Publikasi.in Scopus & SINTA portal redesign, Noir Studio Monochrome Drop 01 (AI Fitting CMS) & Passly multi-tier on Cloudflare D1, SMAN 23 Bandung 14-module portal & live anonymous PKG evaluation app, SpendSense (1,200+ MAU), 16-branch Pancaran Kasih Abadi platform, and PLN Bandung Maps.',
     },
     {
       id: '003' as const,

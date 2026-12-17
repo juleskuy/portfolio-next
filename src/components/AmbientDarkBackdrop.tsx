@@ -895,6 +895,7 @@ export function AmbientDarkBackdrop({
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let visible = false;
+    let modalPaused = false;
     let raf = 0;
     let lastTime = performance.now();
     let lastRenderTime = -1000;
@@ -991,6 +992,10 @@ export function AmbientDarkBackdrop({
     };
 
     const draw = (now = performance.now()) => {
+      if (modalPaused) {
+        raf = 0;
+        return;
+      }
       if (canvasW < 2 || canvasH < 2) {
         measureLayout();
         if (canvasW < 2 || canvasH < 2) return;
@@ -1011,7 +1016,7 @@ export function AmbientDarkBackdrop({
         pulse.active;
       const minFrameMs = !isHighActivity ? (ctx2d ? 45 : 32) : 0;
       if (minFrameMs > 0 && now - lastRenderTime < minFrameMs) {
-        if (!reduced && visible && renderer) {
+        if (!reduced && visible && !modalPaused && renderer) {
           raf = requestAnimationFrame(draw);
         } else {
           raf = 0;
@@ -1292,7 +1297,7 @@ export function AmbientDarkBackdrop({
         }
       }
 
-      if (!reduced && visible && renderer) {
+      if (!reduced && visible && !modalPaused && renderer) {
         raf = requestAnimationFrame(draw);
       } else {
         raf = 0;
@@ -1300,7 +1305,7 @@ export function AmbientDarkBackdrop({
     };
 
     const schedule = () => {
-      if (raf) return;
+      if (raf || modalPaused) return;
       lastTime = performance.now();
       raf = requestAnimationFrame((now) => {
         raf = 0;
@@ -1369,7 +1374,7 @@ export function AmbientDarkBackdrop({
     };
 
     const onPointerMove = (e: PointerEvent) => {
-      if (!interactive || !visible || e.pointerType !== 'mouse' || canvasW < 2 || canvasH < 2) return;
+      if (modalPaused || !interactive || !visible || e.pointerType !== 'mouse' || canvasW < 2 || canvasH < 2) return;
       const sy = window.scrollY;
       const cTop = secTop - sy;
       const cBottom = cTop + secHeight;
@@ -1398,7 +1403,7 @@ export function AmbientDarkBackdrop({
     };
 
     const onSectionClick = (e: MouseEvent) => {
-      if (!interactive || reduced || !visible || canvasW < 2 || canvasH < 2) return;
+      if (modalPaused || !interactive || reduced || !visible || canvasW < 2 || canvasH < 2) return;
       const targetEl = e.target instanceof HTMLElement ? e.target : null;
       if (targetEl?.closest('a, button, input, select, textarea')) return;
       const sy = window.scrollY;
@@ -1428,8 +1433,24 @@ export function AmbientDarkBackdrop({
     ro?.observe(container);
     if (document.body) ro?.observe(document.body);
 
+    const onBackdropPause = (e: Event) => {
+      const nextPaused = Boolean((e as CustomEvent<boolean>).detail);
+      if (nextPaused === modalPaused) return;
+      modalPaused = nextPaused;
+      if (modalPaused) {
+        if (raf) {
+          cancelAnimationFrame(raf);
+          raf = 0;
+        }
+      } else if (visible) {
+        lastTime = performance.now();
+        schedule();
+      }
+    };
+
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize, { passive: true });
+    window.addEventListener('jule:backdrop-pause', onBackdropPause);
     if (interactive) {
       window.addEventListener('pointermove', onPointerMove, { passive: true });
       window.addEventListener('pointerdown', onSectionClick, { passive: true });
@@ -1444,6 +1465,7 @@ export function AmbientDarkBackdrop({
       mo?.disconnect();
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
+      window.removeEventListener('jule:backdrop-pause', onBackdropPause);
       if (interactive) {
         window.removeEventListener('pointermove', onPointerMove);
         window.removeEventListener('pointerdown', onSectionClick);

@@ -1,31 +1,59 @@
 {
   "projects": [
     {
+      "id": "manpower-event",
+      "name": "Manpower Event",
+      "category": "web-app",
+      "categoryLabel": { "en": "Event Platform & Show Tools", "id": "Platform Event & Show Tools" },
+      "linkType": "demo",
+      "stack": ["Next.js 16", "Cloudflare D1", "Three.js", "GSAP", "Tailwind CSS 4"],
+      "metric": {
+        "en": "Interactive Demo · 6 Show Tools · Multi-Device D1 Timer",
+        "id": "Demo Interaktif · 6 Show Tools · Timer D1 Multi-Layar"
+      },
+      "image": "/images/projects/manpower-event.webp",
+      "video": "/videos/projects/manpower-event.webm",
+      "url": "https://manpower.juleprod.cloud/",
+      "github": null,
+      "challenge": {
+        "en": "An event and show production team needed an authentic Obsidian FOH web identity alongside reliable browser stage tools, multi-device show timer sync, and unified CMS control for 45+ event portfolios.",
+        "id": "Tim produksi event dan panggung membutuhkan identitas web Obsidian FOH yang lebih berwibawa sekaligus perangkat Show Tools browser, sinkronisasi timer panggung multi-perangkat, dan CMS terpadu untuk 45+ portofolio acara."
+      },
+      "result": {
+        "en": "Full-stack Next.js 16 & Cloudflare D1 interactive revamp demo featuring 3D brand emblems, 45+ portfolio showcases, 6 FOH broadcast Show Tools, 5-role synced Show Timer Matador rooms with Q&A, and a 3-panel RBAC CMS.",
+        "id": "Demo revamp full-stack Next.js 16 & Cloudflare D1 dengan emblem 3D, 45+ dokumentasi portofolio, 6 konsol Show Tools FOH, ruang Show Timer Matador 5 peran tersinkronisasi + Q&A, serta CMS RBAC 3 panel."
+      },
+      "description": {
+        "en": "Interactive revamp preview for Manpower Event on Next.js 16, Cloudflare Workers, and Cloudflare D1 combining a public event & AKAP TECH showcase (45+ projects), 6 FOH Show Tools (Matador Timer, Spin Wheel, Teleprompter, Stage Clock, Number Picker, Soundboard), multi-device D1 room outputs (Viewer, Operator, Moderator, Agenda, Audience Q&A), WhatsApp/Email OTP sandbox, and 3-panel RBAC Admin CMS.",
+        "id": "Pratinjau revamp interaktif Manpower Event berbasis Next.js 16, Cloudflare Workers, dan Cloudflare D1 yang menyatukan web publik & AKAP TECH (45+ proyek), 6 konsol Show Tools FOH (Show Timer Matador, Spin Wheel, Teleprompter, Stage Clock, Number Picker, Soundboard), ruang multi-layar D1 5 peran (Viewer, Operator, Moderator, Agenda, Q&A Audiens), sandbox OTP WA/Email, dan CMS Admin RBAC 3 panel."
+      }
+    },
+    {
       "id": "publikasi-in",
       "name": "Publikasi.in",
       "category": "web-app",
       "categoryLabel": { "en": "Web App & Portal", "id": "Aplikasi Web & Portal" },
       "linkType": "demo",
-      "stack": ["Next.js", "Laravel", "SQLite / MySQL", "Tailwind CSS"],
+      "stack": ["Next.js 15", "Laravel 12", "Cloudflare Workers", "Tailwind CSS 4"],
       "metric": {
-        "en": "Interactive Demo · Academic Portal Redesign",
-        "id": "Demo Interaktif · Portal Publikasi Ilmiah"
+        "en": "Interactive Demo · Scopus & SINTA Portal",
+        "id": "Demo Interaktif · Portal Jurnal Scopus & SINTA"
       },
       "image": "/images/projects/publikasi-in.webp",
       "video": "/videos/projects/publikasi-in.webm",
       "url": "https://publikasi.juleprod.cloud/",
       "github": null,
       "challenge": {
-        "en": "An academic publishing consultancy needed a refined Deep Navy public portal and faster SINTA 1-6 journal discovery for researchers and lecturers.",
-        "id": "Konsultan pendampingan publikasi ilmiah membutuhkan portal publik yang lebih berwibawa serta pencarian katalog jurnal SINTA 1-6 yang praktis untuk dosen dan peneliti."
+        "en": "An academic publishing consultancy needed an authoritative Deep Navy public portal and faster Scopus Q1-Q4 and SINTA 1-6 journal discovery for researchers and lecturers.",
+        "id": "Konsultan pendampingan publikasi ilmiah membutuhkan portal publik yang lebih berwibawa serta pencarian katalog jurnal Scopus Q1-Q4 dan SINTA 1-6 yang praktis untuk dosen dan peneliti."
       },
       "result": {
-        "en": "Redesigned public portal with responsive Deep Navy branding, crisp SINTA 1-6 filtering, bilingual navigation, and a structured internal workflow interface.",
-        "id": "Redesign penuh bertema Deep Navy yang nyaman dibaca di laptop maupun ponsel, lengkap dengan filter SINTA 1-6, navigasi dua bahasa, dan antarmuka operasional yang rapi."
+        "en": "Redesigned bilingual EN/ID public portal on Cloudflare Workers with Scopus Q1-Q4 and SINTA 1-6 filtering, a 7-module public CMS, and a Laravel 12 internal workflow backend.",
+        "id": "Redesign portal publik bilingual ID/EN bertema Deep Navy di Cloudflare Workers dengan filter jurnal Scopus Q1-Q4 & SINTA 1-6, CMS publik 7 modul, serta backend operasional Laravel 12."
       },
       "description": {
-        "en": "Interactive redesign preview featuring an authoritative public portal, structured journal database filtering, and streamlined staff screens.",
-        "id": "Pratinjau pembaruan portal publik modern bertema Deep Navy dengan pencarian database jurnal terstruktur serta penyempurnaan tata letak halaman kerja internal."
+        "en": "Interactive redesign preview combining a Next.js 15 public portal, curated Scopus & SINTA journal directory, mentor & service pages, public content CMS, and Laravel 12 back-office manuscript workflows.",
+        "id": "Pratinjau pembaruan portal publik Next.js 15 bertema Deep Navy lengkap dengan direktori jurnal Scopus & SINTA terkurasi, halaman mentor dan layanan, CMS konten publik, serta alur kerja naskah Laravel 12."
       }
     },
     {
@@ -34,26 +62,26 @@
       "category": "landing-page",
       "categoryLabel": { "en": "Website & Catalog", "id": "Website & Katalog" },
       "linkType": "client",
-      "stack": ["Laravel", "Vue (Vuex)", "Bootstrap", "MySQL"],
+      "stack": ["Laravel 10", "Bootstrap 5", "Pannellum 360°", "MySQL"],
       "metric": {
-        "en": "Live Client · 1,500+ Visitors/Mo",
-        "id": "Website Klien Aktif · 1.500+ Pengunjung/Bln"
+        "en": "Live Client · 1,500+ Visitors/Mo · 360° Tour",
+        "id": "Website Klien Aktif · 1.500+ Pengunjung/Bln · Tur 360°"
       },
       "image": "/images/projects/rensa-id.webp",
       "video": null,
       "url": "https://rensa.id/",
       "github": null,
       "challenge": {
-        "en": "An interior design and wallpaper business needed an attractive public catalog website where staff could update products and installation galleries themselves.",
-        "id": "Bisnis interior dan pelapis dinding membutuhkan website resmi yang cepat dibuka, lengkap dengan galeri hasil pasang dan panel admin untuk pembaruan katalog mandiri."
+        "en": "An interior design and wallpanel business needed a fast multi-branch catalog website where staff could manage products, installation galleries, virtual showroom tours, and articles themselves.",
+        "id": "Bisnis interior dan pelapis dinding membutuhkan website katalog resmi lintas cabang yang cepat dibuka, lengkap dengan tur showroom virtual, galeri hasil pasang, dan panel admin mandiri."
       },
       "result": {
-        "en": "Official live client site serving 1,500+ monthly visitors, fast page loads under 2 seconds, and 100% uptime backed by an internal admin panel.",
-        "id": "Website resmi klien yang aktif di rensa.id dengan 1.500+ pengunjung per bulan, akses cepat di bawah 2 detik, dan panel admin internal untuk update katalog secara mandiri."
+        "en": "Official live client site serving 1,500+ monthly visitors under 2 seconds, upgraded with an interactive 360° showroom panorama tour, hotspots manager, Quill rich-text CMS, and material calculator.",
+        "id": "Website resmi klien di rensa.id dengan 1.500+ pengunjung per bulan, kini dilengkapi tur showroom panorama 360° interaktif, pengelola hotspot, editor konten Quill, tema warna dinamis, dan kalkulator kebutuhan."
       },
       "description": {
-        "en": "Official customer-facing interior catalog and consultation website for Rensa ID with integrated admin content management.",
-        "id": "Website resmi klien untuk Rensa ID yang menampilkan katalog produk interior, kalkulator kebutuhan, galeri pemasangan, dan tombol konsultasi langsung."
+        "en": "Official customer-facing interior catalog and multi-branch consultation website for Rensa ID featuring interactive 360° showroom tours, room material calculator, installation gallery, and role-based admin CMS.",
+        "id": "Website resmi klien untuk Rensa ID yang menampilkan katalog produk interior, tur showroom 360°, kalkulator kebutuhan material, galeri pemasangan, artikel, dan panel admin berbasis peran."
       }
     },
     {
@@ -62,26 +90,26 @@
       "category": "web-app",
       "categoryLabel": { "en": "Backend & Admin CMS", "id": "Backend & Panel Admin" },
       "linkType": "app-store",
-      "stack": ["Laravel", "PHP", "REST API", "MySQL"],
+      "stack": ["Laravel 12", "REST API", "MySQL", "Firebase"],
       "metric": {
-        "en": "Live Client · 8+ Admin Modules · 100% Uptime",
-        "id": "Sistem Klien · 8+ Modul Admin · 100% Uptime"
+        "en": "Live Client · 12 Admin Modules · 100% Uptime",
+        "id": "Sistem Klien · 12 Modul Admin · 100% Uptime"
       },
       "image": "/images/projects/rensa-cms.webp",
       "video": null,
       "url": "https://play.google.com/store/apps/details?id=id.rensa.app",
       "github": null,
       "challenge": {
-        "en": "Rensa ID needed one centralized admin panel so product updates immediately sync across both their website and their mobile app.",
-        "id": "Tim Rensa membutuhkan satu pusat kendali data agar perubahan harga, seri produk, dan promo langsung tersinkronisasi ke aplikasi mobile maupun website."
+        "en": "Rensa ID needed one centralized backend and admin CMS so products, wallpanel calculation formulas, tutorials, and customer survey requests stay synced across web and mobile.",
+        "id": "Tim Rensa membutuhkan satu pusat backend dan panel admin agar data produk, rumus hitung material wallpanel, panduan pemasangan, hingga permintaan survei tersinkronisasi ke aplikasi mobile dan web."
       },
       "result": {
-        "en": "Delivered an 8+ module admin CMS and 12-15 versioned APIs powering their published Google Play app at 100% uptime.",
-        "id": "Membangun CMS admin 8+ modul dan jalur data API terpadu yang menopang aplikasi resmi Rensa di Google Play Store secara stabil."
+        "en": "Upgraded to Laravel 12 with 12 admin modules, paginated catalog APIs, a per-category wallpanel calculator API, survey request intake, and image/video tutorials powering their Google Play app at 100% uptime.",
+        "id": "Diperbarui ke Laravel 12 dengan 12 modul admin, API katalog berpaginasi, API rumus hitung batang wallpanel per kategori, manajemen permintaan survei, serta tutorial gambar/video untuk aplikasi Google Play Rensa."
       },
       "description": {
-        "en": "Centralized Laravel backend and 8-module catalog CMS powering Rensa ID's web storefront and mobile app (mobile client built by a separate team).",
-        "id": "Sistem backend dan dashboard admin terpusat untuk mengelola produk, kategori, banner promo, hingga seri interior yang dipakai aplikasi Google Play resmi Rensa ID."
+        "en": "Centralized Laravel 12 backend and 12-module admin CMS (categories, series, products, material formulas, banners, stores, articles, photo/video tutorials, installations, and survey requests) powering Rensa ID's Google Play app (mobile client built by a separate team).",
+        "id": "Sistem backend Laravel 12 dan dashboard admin 12 modul terpusat (produk, seri, kategori, rumus material, banner, toko, artikel, tutorial foto/video, hasil pasang, dan permintaan survei) yang menopang aplikasi Google Play resmi Rensa ID."
       }
     },
     {
@@ -90,54 +118,82 @@
       "category": "web-app",
       "categoryLabel": { "en": "Online Store", "id": "Toko Online & Drop" },
       "linkType": "demo",
-      "stack": ["Next.js 16", "Cloudflare D1", "Tailwind CSS", "TypeScript"],
+      "stack": ["Next.js 15", "Cloudflare D1", "AI Fitting Studio", "TypeScript"],
       "metric": {
-        "en": "Interactive Demo · Runway & Counter Modes",
-        "id": "Demo Interaktif · Toko Fashion & Drop"
+        "en": "Interactive Demo · 10 Looks · AI Fitting CMS",
+        "id": "Demo Interaktif · 10 Look · AI Fitting CMS"
       },
       "image": "/images/projects/noir-studio.webp",
       "video": "/videos/projects/noir-studio.webm",
       "url": "https://noir.juleprod.cloud/",
       "github": null,
       "challenge": {
-        "en": "Streetwear labels running limited drops need an editorial storefront that builds excitement while handling sizes, stock, and order management smoothly.",
-        "id": "Brand fashion edisi terbatas butuh etalase berkarakter editorial yang memudahkan pembeli memilih satu set pakaian per look sekaligus mengelola stok dari panel admin."
+        "en": "Streetwear labels running limited drops need an editorial storefront that showcases full outfits smoothly while giving their team stock control, order tracking, and rapid lookbook production.",
+        "id": "Brand fashion edisi terbatas butuh etalase editorial yang memudahkan pembeli melihat detail satu set pakaian sekaligus memberi tim internal kontrol stok, pelacakan pesanan, dan produksi lookbook yang cepat."
       },
       "result": {
-        "en": "Full-stack monochrome commerce demo on Cloudflare edge database with instant Runway and Contact Sheet view toggles, quick shopping bag, and admin dashboard.",
-        "id": "Toko online full-stack berdesain editorial monokrom dengan mode Runway & Contact Sheet, pilihan ukuran instan, keranjang belanja, serta dashboard kelola pesanan."
+        "en": "Monochrome Drop 01 full-stack commerce demo on Cloudflare D1 with 10 men & women looks (19 official pieces), Runway & Contact Sheet modes, dedicated product pages, order tracking, and a 6-module CMS with AI Fitting Studio.",
+        "id": "Toko online full-stack Monochrome Drop 01 di Cloudflare D1 berisi 10 look pria & wanita (19 item resmi), mode Runway & Contact Sheet, halaman detail produk, pelacakan pesanan, serta CMS 6 modul lengkap dengan AI Fitting Studio."
       },
       "description": {
-        "en": "Interactive streetwear drop storefront with edge cloud database, simulated checkout workflow, and back-office catalog admin.",
-        "id": "Demo toko online fashion edisi terbatas lengkap dengan database cloud dan panel admin pengelola koleksi di noir.juleprod.cloud."
+        "en": "Interactive Bandung streetwear drop storefront on Next.js 15 & Cloudflare D1 featuring a drag-to-browse perspective Runway with 2x weave loupe, filterable catalog & product pages, full-look bag bundles, checkout & order lookup, plus an admin CMS with AI virtual try-on and browser auto-cutout.",
+        "id": "Demo toko online streetwear Bandung berbasis Next.js 15 & Cloudflare D1 dengan panggung Runway interaktif dan kaca pembesar tekstur 2x, katalog & halaman detail produk, klaim satu set look, checkout & lacak pesanan, plus CMS admin dengan AI Fitting Studio dan auto-cutout di browser."
       }
     },
     {
       "id": "sman23-bandung",
-      "name": "SMAN 23 Bandung",
+      "name": "SMAN 23 Bandung (Portal & CMS)",
       "category": "landing-page",
-      "categoryLabel": { "en": "School Portal", "id": "Portal Sekolah" },
+      "categoryLabel": { "en": "School Portal & CMS", "id": "Portal & CMS Sekolah" },
       "linkType": "demo",
-      "stack": ["Next.js", "TypeScript", "Cloudflare Workers", "Tailwind CSS"],
+      "stack": ["Next.js 16", "Cloudflare Workers", "Cloudflare KV", "Tailwind CSS 4"],
       "metric": {
-        "en": "Interactive Demo · 5-Zone Campus Explorer",
-        "id": "Demo Interaktif · Portal & Layanan Siswa"
+        "en": "Interactive Demo · Portal + 14-Module Studio CMS",
+        "id": "Demo Interaktif · Portal + Studio CMS 14 Modul"
       },
       "image": "/images/projects/sman23-bandung.webp",
       "video": "/videos/projects/sman23-bandung.webm",
       "url": "https://sman23bdg.juleprod.cloud/",
       "github": null,
       "challenge": {
-        "en": "Parents, prospective students, and alumni often struggle when admissions schedules, lab facilities, and school services are buried inside outdated templates.",
-        "id": "Calon siswa, orang tua, dan alumni sering kesulitan mencari info jadwal PPDB, fasilitas lab, serta status layanan tata usaha pada website sekolah konvensional yang kurang tertata."
+        "en": "Parents, prospective students, and school staff often struggle when admissions schedules (SPMB), facilities, faculty directories, and administrative ticket services are scattered across outdated templates.",
+        "id": "Calon siswa, orang tua, dan staf sekolah sering kesulitan ketika info SPMB, fasilitas lab, data PTK, dan layanan tata usaha tersebar pada template website sekolah yang kaku dan sulit diperbarui."
       },
       "result": {
-        "en": "Built a fast, dignified school portal concept with interactive campus explorer, Fase-F curriculum planner, and live service ticket tracking simulation.",
-        "id": "Konsep portal sekolah modern dengan penjelajahan 5 zona kampus, simulasi perencanaan kurikulum, agenda resmi, dan pelacakan nomor tiket layanan TU."
+        "en": "Built a complete Next.js 16 school portal and 14-module Studio CMS on Cloudflare Workers & KV with Portal SPMB, 5-zone Antapani campus explorer, Fase-F curriculum planner, Dapodik stats, PPKSP reporting, and live service ticket tracking.",
+        "id": "Membangun portal sekolah Next.js 16 lengkap dengan Studio CMS 14 modul di Cloudflare Workers & KV, mencakup Portal SPMB, eksplorasi 5 zona kampus Antapani, simulasi kurikulum Fase F, statistik Dapodik, kanal PPKSP/ROOTS, dan pelacakan tiket TU."
       },
       "description": {
-        "en": "Comprehensive high school portal prototype integrating school profile showcase, digital desk ticket simulation, accreditation stats, and fast mobile navigation.",
-        "id": "Purwarupa portal sekolah menengah lengkap mencakup profil institusi, info akreditasi & statistik PTN, kalender akademik, serta simulasi pelacakan layanan digital."
+        "en": "Comprehensive high school portal and Studio CMS prototype integrating SPMB admissions, interactive campus tour, Fase-F curriculum planner, digital service desk ticket tracking, global Ctrl+K search, and a full back-office CMS with media library, bulk news ops, audit log, and backup export.",
+        "id": "Purwarupa portal sekolah menengah dan Studio CMS terpadu mencakup informasi SPMB, tur kampus interaktif, perencana kurikulum Fase F, meja layanan & pelacakan tiket digital, pencarian cepat Ctrl+K, serta CMS admin lengkap dengan pustaka media, log audit, dan ekspor cadangan."
+      }
+    },
+    {
+      "id": "sman23-pkg",
+      "name": "PKG SMAN 23 Bandung",
+      "category": "web-app",
+      "categoryLabel": { "en": "School Evaluation System", "id": "Sistem Evaluasi Sekolah" },
+      "linkType": "live",
+      "stack": ["React 19", "Hono", "Cloudflare D1", "Tailwind CSS 4"],
+      "metric": {
+        "en": "Live Edge App · 42 Indicators · 100% Anonymous",
+        "id": "Aplikasi Live · 42 Indikator · 100% Anonim"
+      },
+      "image": "/images/projects/sman23-pkg.webp",
+      "video": null,
+      "url": "https://pkg-sman23bdg.juleprod.cloud/",
+      "github": null,
+      "challenge": {
+        "en": "Running official 42-indicator teacher performance evaluations (PKG) across 28 classes with manual forms risks duplicate submissions, slow score recaps, and students hesitating to answer honestly.",
+        "id": "Pelaksanaan Penilaian Kinerja Guru (PKG) resmi 42 indikator lintas 28 rombel secara manual rentan duplikasi pengisian, rekap nilai yang lambat, serta keraguan siswa untuk menilai secara objektif."
+      },
+      "result": {
+        "en": "Live Cloudflare Workers & D1 evaluation app enforcing 100% response anonymity via decoupled atomic submission locks, NIS verification, Kurikulum Merdeka elective handling, Excel bulk import, real-time class monitoring, and official printable PDF/CSV reports.",
+        "id": "Aplikasi PKG live di Cloudflare Workers & D1 dengan jaminan anonimitas 100% melalui pemisahan kunci submisi atomik, verifikasi NIS, dukungan mapel pilihan/agama Kurikulum Merdeka, impor Excel massal, pantauan progres per kelas real-time, serta cetak laporan resmi PDF/CSV."
+      },
+      "description": {
+        "en": "Production Teacher Performance Evaluation (PKG) platform built for SMA Negeri 23 Bandung on React 19, Hono, and Cloudflare D1. Implements the official 42-statement Cadisdikwil VII instrument across 28 classes with strictly anonymous score storage, admin progress dashboard, and printable official recap reports.",
+        "id": "Platform Penilaian Kinerja Guru (PKG) produksi untuk SMA Negeri 23 Bandung berbasis React 19, Hono, dan Cloudflare D1. Mengimplementasikan instrumen resmi 42 pernyataan Cadisdikwil VII untuk 28 kelas dengan penyimpanan nilai terpisah tanpa identitas siswa, dashboard progres admin, dan laporan rekap siap cetak."
       }
     },
     {
@@ -146,10 +202,10 @@
       "category": "web-app",
       "categoryLabel": { "en": "Streaming Access Platform", "id": "Platform Akses Streaming" },
       "linkType": "live",
-      "stack": ["Next.js 16", "Cloudflare D1", "QRIS & PayPal", "WebGL", "AES-256"],
+      "stack": ["Next.js 16", "Cloudflare D1", "QRIS & PayPal", "Google OAuth", "WebGL"],
       "metric": {
-        "en": "Live Edge Platform · 1-Click 4K Access & 24/7 Auto-Probing",
-        "id": "Platform Live · Akses 4K 1-Klik & Cek Otomatis 24 Jam"
+        "en": "Live Edge Platform · Free 1080p & Premium 4K",
+        "id": "Platform Live · Gratis 1080p & Premium 4K"
       },
       "image": "/images/projects/passly-live.webp",
       "video": "/videos/projects/passly-live.webm",
@@ -160,12 +216,12 @@
         "id": "Pengguna layanan streaming berbagi sering terganggu pesan layar penuh, password berubah, serta antrean panjang menunggu admin membalas saat akun bermasalah."
       },
       "result": {
-        "en": "Full-stack Cloudflare Workers & D1 platform with 1-click passwordless handoff, instant QRIS and PayPal activation, hourly automated pool health probing, and a monochrome 3D WebGL orbital interface.",
-        "id": "Platform full-stack di Cloudflare Workers & D1 dengan akses 1-klik tanpa ketik password, aktivasi instan lewat QRIS dan PayPal, pengecekan kesehatan pool otomatis tiap jam, serta antarmuka 3D WebGL monokrom."
+        "en": "Full-stack Cloudflare Workers & D1 platform offering both Standard Free (1080p sponsor-supported) and Premium 4K plans, 1-click passwordless access, instant QRIS & PayPal checkout, Google OAuth with single-session protection, and tier-aware 24/7 pool health probing.",
+        "id": "Platform full-stack di Cloudflare Workers & D1 dengan pilihan Standard Gratis (1080p bersponsor) maupun Premium 4K, akses 1-klik tanpa ketik password, pembayaran instan QRIS & PayPal, login Google OAuth dengan proteksi satu sesi aktif, serta cek kesehatan pool otomatis per tier 24 jam."
       },
       "description": {
-        "en": "Live 4K streaming account pool and session delivery platform built on Next.js 16, Cloudflare D1, AES-256 token encryption, instant QRIS/PayPal checkout, and automated self-healing account rotation.",
-        "id": "Platform manajemen pool akun dan pengiriman sesi streaming 4K live yang dibangun di Next.js 16, Cloudflare D1, enkripsi token AES-256, pembayaran QRIS/PayPal instan, serta rotasi akun otomatis."
+        "en": "Live multi-tier streaming access platform built on Next.js 16, Cloudflare D1, AES-256 encryption, Google OAuth & OTP verification, instant QRIS/PayPal activation with refund handling, sponsor-backed free pass flow, and automated self-healing account rotation.",
+        "id": "Platform akses streaming multi-tier live berbasis Next.js 16, Cloudflare D1, enkripsi AES-256, login Google OAuth & verifikasi OTP, aktivasi instan QRIS/PayPal dengan penanganan refund, alur akses gratis bersponsor, serta rotasi akun otomatis."
       }
     },
     {
@@ -174,26 +230,26 @@
       "category": "web-app",
       "categoryLabel": { "en": "Online Store", "id": "Toko Fashion" },
       "linkType": "demo",
-      "stack": ["React", "TypeScript", "Zustand", "Tailwind CSS"],
+      "stack": ["React 19", "Vite", "TypeScript", "Zustand", "Tailwind CSS 4"],
       "metric": {
-        "en": "Interactive Demo · Editorial Commerce",
-        "id": "Demo Interaktif · Konsep Brand Mewah"
+        "en": "Interactive Demo · Editorial Lookbook & Fit Finder",
+        "id": "Demo Interaktif · Lookbook & Fit Finder"
       },
       "image": "/images/projects/nusa-noir.webp",
       "video": null,
       "url": "https://demo-nusanoir.vercel.app/",
       "github": null,
       "challenge": {
-        "en": "Local fashion brands aiming upscale need a boutique storefront lookbook that feels refined rather than like a generic marketplace clone.",
-        "id": "Brand fashion lokal yang membidik segmen premium butuh tampilan toko online yang berkelas seperti butik editorial agar produknya terasa eksklusif."
+        "en": "Local fashion brands aiming upscale need an editorial boutique storefront with reliable size guidance so buyers order confidently instead of hesitating over fit.",
+        "id": "Brand fashion lokal yang membidik segmen premium butuh tampilan toko online bergaya butik editorial lengkap dengan panduan ukuran akurat agar pembeli yakin saat checkout."
       },
       "result": {
-        "en": "High-contrast fashion lookbook demo featuring liquid-glass product panels, interactive size guide assistant, and fluid shopping bag flow.",
-        "id": "Konsep e-commerce fashion premium (proyek terpisah dari Noir Studio) lengkap dengan panduan ukuran interaktif, animasi mulus, dan alur keranjang belanja instan."
+        "en": "Bilingual EN/ID archipelago streetwear lookbook demo featuring an interactive cm/inch Fit Finder calculator, Ken Burns hero motion, Quick Add modal, wishlist, search overlay, and WhatsApp checkout.",
+        "id": "Konsep e-commerce fashion lokal bilingual EN/ID (proyek terpisah dari Noir Studio) dilengkapi kalkulator Fit Finder cm/inci, animasi hero Ken Burns, modal Quick Add, wishlist, pencarian cepat, dan checkout WhatsApp."
       },
       "description": {
-        "en": "Interactive luxury local fashion storefront demonstration with smooth transitions, lookbook filtering, and instant checkout simulation.",
-        "id": "Demo antarmuka toko fashion lokal mewah yang menonjolkan visual lookbook elegan, asisten pemilihan ukuran, dan keranjang belanja interaktif."
+        "en": "Interactive luxury local streetwear storefront demo built on React 19, Zustand, and Tailwind CSS 4 with editorial lookbook transitions, interactive size Fit Finder for tops & bottoms, wishlist, and instant checkout simulation.",
+        "id": "Demo antarmuka toko streetwear lokal mewah berbasis React 19, Zustand, dan Tailwind CSS 4 yang menonjolkan visual lookbook editorial, kalkulator ukuran Fit Finder untuk atasan & bawahan, wishlist, dan alur keranjang belanja interaktif."
       }
     },
     {
@@ -202,7 +258,7 @@
       "category": "web-app",
       "categoryLabel": { "en": "Travel & Booking", "id": "Travel & Pemesanan" },
       "linkType": "demo",
-      "stack": ["React", "TypeScript", "Tailwind CSS", "Framer Motion"],
+      "stack": ["React", "Vite", "TypeScript", "Tailwind CSS", "Framer Motion"],
       "metric": {
         "en": "Interactive Demo · Bilingual EN + ID Travel",
         "id": "Demo Interaktif · Web Travel 2 Bahasa"
@@ -212,16 +268,16 @@
       "url": "https://demo-spiceroute.vercel.app/",
       "github": null,
       "challenge": {
-        "en": "Boutique tour operators need editorial storytelling and a clean bilingual booking request flow to convert international travelers.",
-        "id": "Penyedia paket wisata kurasi membutuhkan website bercerita dua bahasa yang mampu meyakinkan wisatawan mancanegara agar langsung mengirim permintaan booking."
+        "en": "Boutique tour operators need editorial storytelling and a transparent bilingual booking calculator to convert international travelers into confirmed inquiries.",
+        "id": "Penyedia paket wisata kurasi membutuhkan website bercerita dua bahasa dengan kalkulator pemesanan yang jelas agar wisatawan mancanegara langsung mengirim permintaan tur."
       },
       "result": {
-        "en": "Bilingual Indonesian travel showcase featuring warm heritage aesthetics, curated destination collections, and an easy trip inquiry builder.",
-        "id": "Website konsep wisata nusantara dengan nuansa visual hangat, koleksi destinasi terkurasi, pergantian bahasa EN/ID instan, dan formulir pemesanan tur interaktif."
+        "en": "Bilingual Indonesian heritage travel showcase with curated destination filtering, synced traveler-count & package pricing calculator, smooth hero motion, and direct WhatsApp inquiry handoff.",
+        "id": "Website konsep wisata nusantara dua bahasa dengan filter destinasi terkurasi, formulir booking yang menyinkronkan jumlah peserta & tarif paket secara otomatis, animasi hero mulus, dan handoff langsung ke WhatsApp."
       },
       "description": {
-        "en": "Interactive bilingual tour showcase and trip booking concept designed for high-trust boutique travel brands.",
-        "id": "Demo aplikasi web travel 2 bahasa untuk agen perjalanan kurasi dengan katalog destinasi dinamis dan alur permintaan tur yang praktis."
+        "en": "Interactive bilingual tour showcase and trip booking concept designed for boutique Indonesian travel brands, featuring dynamic destination collections, instant EN/ID switching, and synchronized package pricing forms.",
+        "id": "Demo aplikasi web travel 2 bahasa untuk agen perjalanan kurasi nusantara dengan katalog destinasi dinamis, pergantian bahasa EN/ID instan, serta formulir perhitungan paket wisata otomatis."
       }
     },
     {
@@ -230,7 +286,7 @@
       "category": "web-app",
       "categoryLabel": { "en": "Finance App", "id": "Aplikasi Keuangan" },
       "linkType": "demo",
-      "stack": ["Next.js", "Firebase", "TypeScript", "Tailwind CSS"],
+      "stack": ["Next.js 15", "Firebase", "Google Genkit AI", "Recharts", "TypeScript"],
       "metric": {
         "en": "Live Web Demo · 1,200+ Users · AI Advisor",
         "id": "Demo Aplikasi Web · 1.200+ Pengguna · AI"
@@ -244,12 +300,12 @@
         "id": "Mencatat pemasukan dan pengeluaran harian di spreadsheet terasa rumit sehingga banyak orang cepat berhenti mencatat keuangannya."
       },
       "result": {
-        "en": "Real-time cloud income and expense tracker paired with AI budget guidance, serving 1,200+ users smoothly with public open-source code.",
-        "id": "Aplikasi pencatat keuangan real-time dengan grafik bulanan dan saran penghematan berbasis AI. Dipakai 1.200+ pengguna dengan kode sumber terbuka."
+        "en": "Real-time Firestore income and expense tracker with Financial Health & Spending Trends charts, Google Genkit AI budget advisor, and PDF/Excel report exports serving 1,200+ users with open-source code.",
+        "id": "Aplikasi pencatat keuangan real-time di Firestore dengan grafik Financial Health & tren pengeluaran per kategori, penasihat budget Google Genkit AI, serta ekspor laporan PDF/Excel. Dipakai 1.200+ pengguna dengan kode sumber terbuka."
       },
       "description": {
-        "en": "Personal finance companion featuring instant cloud sync, clean monthly analytics cards, and an AI budgeting assistant.",
-        "id": "Aplikasi pengelola keuangan pribadi yang menampilkan ringkasan pemasukan dan pengeluaran bulanan secara langsung beserta rekomendasi budget AI."
+        "en": "Open-source personal finance companion on Next.js 15 & Firebase featuring instant cloud sync, interactive category drill-down analytics, multi-currency compact formatting, PDF/Excel export, and an AI budgeting assistant.",
+        "id": "Aplikasi pengelola keuangan pribadi open-source berbasis Next.js 15 & Firebase dengan sinkronisasi cloud langsung, grafik analisis per kategori, format multi-mata uang ringkas, ekspor PDF/Excel, serta asisten budget AI."
       }
     },
     {
